@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Addestrare un Percettrone – Neuroni Artificiali</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-172ba59bd5e0b52282274ba0c0cc16fc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/quizdown-1.3.2/quizdown.js"></script>
+<script src="../../site_libs/quarto-contrib/quizdown-1.3.2/quizdownKatex.js"></script>
+<script src="../../site_libs/quarto-contrib/quizdown-1.3.2/quizdownHighlight.js"></script>
+<script src="../../site_libs/quarto-contrib/quizdown-1.3.2/quizdown-init.js"></script>
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="../../jsAssets/plotly.js"></script>
+<script src="../../jsAssets/introToError.js"></script>
+<script src="../../jsAssets/notes_3.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../Lectures/variables.css">
+<link rel="stylesheet" href="../../Lectures/graphs.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Neuroni Artificiali</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../Lectures/0_Intro/lessonsIndex.html"> 
+<span class="menu-text">Elenco Lezioni</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../Lectures/0_Intro/Prerequisiti.html"> 
+<span class="menu-text">Prerequisiti</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../Lectures/8_Interactive_Material/resourceIndex.html"> 
+<span class="menu-text">Risorse e Materiali</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content column-page" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Addestrare un Percettrone</h1>
+</div>
+
+
+
+<div class="quarto-title-meta column-page">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="cosa-significa-addestrare-un-percettrone" class="level2">
+<h2 class="anchored" data-anchor-id="cosa-significa-addestrare-un-percettrone">Cosa Significa Addestrare un Percettrone</h2>
+<p>Fino a questo momento, per risolvere Problemi Linearmente Separabili abbiamo sempre stabilito noi quale retta utilizzare per determinare il risultato. Alcuni problemi potrebbero però costringerci a determinare quale retta usare sulla base di dati preesistenti. Considera ad esempio il seguente problema:<br>
+</p>
+<div class="callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>La Tradizionale Gita alla Sagra del Formaggio
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Marco ed i suoi amici hanno una tradizione: tutti gli anni si recano ad una Sagra del Formaggio locale. Ovviamente “tutti gli anni” non è esattamente corretto: alcuni anni piove ed altri anni vari impegni impediscono al gruppo di trovarsi.<br>
+</p>
+<p>Marco ha tenuto traccia ciascun anno delle condizioni meteo il giorno della sagra, il numero di suoi amici disponibili e se il gruppo sia andato o meno alla Sagra del Formaggio. Questo storico lo ha tenuto su un file sul suo computer, usando il formato <code>[condizioni_meteo, numero_di_amici, decisione_andati_o_non_andati]</code>.<br>
+Nello specifico, le condizioni meteo sono espresse in una scala da 0 a 5, con 0 che equivale ad un intenso temporale e 5 che corrisponde ad un cielo limpido, il numero di amici è espresso con un numero intero e la decisione presa, ovverosia se il gruppo sia andato oppure no, è espressa come <code>True</code> o <code>False</code>.</p>
+<p>Marco vuole provare a prevedere se quest’anno la tradizione della Sagra del Formaggio verrà mantenuta e per fare ciò ci chiede di scrivere un programma che, preso in considerazione lo storico, determini se quest’anno il gruppo andrà o meno .<br>
+</p>
+</div>
+</div>
+<p>Analizziamo quali sono le differenze tra questa versione del problema e quelle precedenti.<br>
+</p>
+<ul>
+<li>Vengono forniti dei dati che rappresentano il comportamento che la nostra soluzione deve seguire, ovverosia ci forniscono informazioni su in quali situazioni dobbiamo dare un risultato piuttosto che l’altro.</li>
+<li>Anzichè poter decidere liberamente quale retta usare nel nostro Percettrone, ci viene richiesto di identificarne una che rispetti dei dati forniti.</li>
+</ul>
+<p>La domanda che ci poniamo è: come possiamo trasformare i dati che ci vengono forniti nei parametri della retta che verrà usata dal percettrone?<br>
+Partiamo da un’idea semplice: se per ciascun elemento <code>[condizioni_meteo, numero_di_amici, decisione_andati_o_non_andati]</code> dello storico abbiamo già a disposizione il valore <code>decisione_andati_o_non_andati</code>. Ciò significa che possiamo confrontarlo con il risultato che ci viene fornito dal nostro Percettrone.<br>
+Chiameremo la misura di questo confronto Errore del Percettrone da qui in avanti. Vogliamo che il nostro errore sia uguale a 0 quando il Percettrone da un risultato corretto secondo lo storico e che ci permetta di distinguere quando il Percettrone restituisce come risultato un Falso Positivo e quando restituisce un Falso Negativo. La tabella sottostante mostra i valori che useremo per l’Errore del Percettrone in base allo storico ed al risultato del Percettrone.<br>
+</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Falsi Positivi e Negativi
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Abbiamo appena usato i termini Falso Positivo e Falso Negativo. Si tratta di due termini che fanno parte di un quartetto di concetti collegati: Vero Positivo, Falso Positivo, Vero Negativo e Falso Negativo.<br>
+Si tratta di termini utilizzati in una varietà di ambiti, tra cui l’informatico, il medico ed il chimico, e che hanno le loro origini nella Statistica. Vengono utilizzati per indicare il rapporto con la realtà dei risultati di sistemi o procedure che provano ad “indovinare” o “predirre” un fatto.<br>
+Nel nostro caso, il Percettrone sta tentando di “indovinare” il risultato presente nello storico e può ottenere uno di 4 risultati:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Storico</th>
+<th>Percettrone</th>
+<th>Risultato</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>True</td>
+<td>True</td>
+<td>Vero Positivo</td>
+</tr>
+<tr class="even">
+<td>True</td>
+<td>False</td>
+<td>Falso Positivo</td>
+</tr>
+<tr class="odd">
+<td>False</td>
+<td>False</td>
+<td>Vero Negativo</td>
+</tr>
+<tr class="even">
+<td>False</td>
+<td>True</td>
+<td>Falso Negativo</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<table class="table-striped table-hover caption-top table">
+<caption>Valori desiderati per l’Errore del Percettrone</caption>
+<thead>
+<tr class="header">
+<th>Storico</th>
+<th>Percettrone</th>
+<th>Errore del Percettrone</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>True</td>
+<td>True</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>True</td>
+<td>False</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>False</td>
+<td>False</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>False</td>
+<td>True</td>
+<td>-1</td>
+</tr>
+</tbody>
+</table>
+<p>Per ottenere un risultato di questo tipo nel calcolo del nostro errore necessitiamo di trasformare i valori <code>True</code> e <code>False</code> rispettivamente nei numeri interi 1 e 0. Una volta fatto ciò la formula del nostro Errore diventa semplicemente:<br>
+<span class="math inline">\(Errore = RisultatoStorico - RisultatoPercettrone\)</span><br>
+Il grafico sottostante mostra il comportamento del nostro Errore al variare dei risultati ottenuti dallo storico e dal Percettrone.</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Convertire tra Booleani ed Interi in Python
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>In Python possiamo convertire facilmente valori Booleani, ovverosia <code>True</code> e <code>False</code>, in numeri interi. Lo strumento che si utilizza per fare ciò si chiama Type Casting e ci permette di convertire i valori da un tipo di dato ad un altro.<br>
+</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>x = True</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>print(x)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>y = int(x)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>print(y)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Il codice qua sopra è un esempio di utilizzo del Type Casting: <code>int()</code> prende il dato fornito come argomento, ovvero <code>x</code> e lo converte nel tipo desiderato, ovverosia un numero intero.<br>
+Il Type Casting è possibile tra tutti i tipi “base” forniti da Python e per ciascuno esiste la corrispettiva funzione di casting: <code>int()</code>, <code>float()</code>, <code>str()</code>, etc…<br>
+In determinate circostanze, come nel codice sottostante, Python provvederà automaticamente ad usare il Type Casting sui tuoi valori.<br>
+</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>x = 5</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>y = 2.2</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>z = x+y</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>print(z)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<div id="introError" class="visual-container">
+  <div id="graphError" class="graph-plot"></div>
+  <div class="controls-box controls-arrange4">
+      <label class="slider-control">
+        a:
+        <input id="w1-slider" class="slider-range" type="range" min="-2" max="2" step="0.1" value="1">
+        <span id="w1-value" class="slider-value">1.0</span>
+      </label>
+      <label class="slider-control">
+        b:
+        <input id="w2-slider" class="slider-range" type="range" min="-2" max="2" step="0.1" value="1">
+        <span id="w2-value" class="slider-value">1.0</span>
+      </label>
+      <label class="slider-control">
+        c:
+        <input id="b-slider" class="slider-range" type="range" min="-8" max="8" step="0.2" value="0">
+        <span id="b-value" class="slider-value">0.0</span>
+      </label>
+      <button id="toggle-points" class="custom-button">Cambia Punto</button>
+  </div>
+  <div class="controls-box controls-arrange4">
+      <p class="equation-display">
+        Equazione della Retta:
+        <strong id="equation">x + y = 0</strong>
+      </p>
+      <p class="equation-display">
+        Valore Calcolato dal Percettrone:
+        <strong id="equationPerceptron"> </strong>
+      </p>
+      <p class="equation-display">
+        Valore Preso dallo Storico:
+        <strong id="equationHistory"> </strong>
+      </p>
+      <p class="equation-display">
+        Errore:
+        <strong id="equationError"> </strong>
+      </p>
+  </div>
+</div>
+</section>
+<section id="formula-di-aggiornamento" class="level2">
+<h2 class="anchored" data-anchor-id="formula-di-aggiornamento">Formula di Aggiornamento</h2>
+<p>Ora che sappiamo come calcolare l’Errore, dobbiamo trovare un modo per modificare i parametri della nostra retta in modo da correggerne il risultato. In modo simile a come hai sperimentato con i grafici interattivi, dobbiamo essere in grado di modificare l’inclinazione e la posizione della nostra retta. Introduciamo dunque due concetti matematici necessari per ottenere questo risultato: la traslazione e la rotazione delle rette.<br>
+</p>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Traslazione di una Retta
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Traslare una retta significa spostarla nel piano senza modificarne l’inclinazione. Prendi ad esempio le seguenti rette:</p>
+<ol type="1">
+<li><span class="math inline">\(x + y - 1 = 0\)</span></li>
+<li><span class="math inline">\(x + y - 3 = 0\)</span></li>
+<li><span class="math inline">\(2x + 2y - 2\)</span></li>
+<li><span class="math inline">\(2x + 2y - 6\)</span></li>
+</ol>
+<p>Tutte queste rette hanno la stessa pendenza, calcolabile con la formula <span class="math inline">\(m = a/b\)</span>. Inoltre, come mostrato nel video sottostante, possiamo variare il valore di <span class="math inline">\(c\)</span> da <span class="math inline">\(-1\)</span> a <span class="math inline">\(-3\)</span> traslare la retta numero 1 nel piano fino a trasformarla nella retta numero 2. Noterai anche che le rette numero 1 e 3 e le rette numero 3 e 4 sono identiche, ma che, quando proviamo a traslarle la variazione di <span class="math inline">\(c\)</span> che applichiamo alla retta numero 3 per trasformarla nella retta numero 4 è il doppio di quello usato precedentemente.<br>
+</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><video src="ComparazioneRette2.mp4" class="img-fluid" controls=""><a href="ComparazioneRette2.mp4">Video</a></video></p>
+<figcaption>Traslare rette nel piano</figcaption>
+</figure>
+</div>
+<p>La necessità di variare maggiormente il valore di <span class="math inline">\(c\)</span> per le rette rosse deriva dal valore di <span class="math inline">\(b\)</span>. La misura della traslazione di una retta lungo l’asse Y può infatti essere calcolato con la semplice formula: <span class="math inline">\(q = c/b\)</span><br>
+Ne deriva che, maggiore il valore di <span class="math inline">\(b\)</span> meno influente sarà la variazione di <span class="math inline">\(c\)</span>.<br>
+Variare il valore di <span class="math inline">\(c\)</span> non è il modo matematicamente corretto di eseguire la traslazione di una qualunque relazione (l’equazione della retta rappresenta una funzione, la quale è un tipo particolare di relazione), ma è una scorciatoia che funziona mentre manipoliamo esclusivamente le rette e di conseguenza ce lo faremo bastare.</p>
+<p>Immaginiamo ora di avere una retta <span class="math inline">\(x + y - 1 = 0\)</span>.<br>
+Se riduciamo il valore del parametro <span class="math inline">\(c\)</span>, ad esempio da -1 a -3, la nostra retta traslerà nel piano e si riposizionerà più in “alto” rispetto alla posizione iniziale, mentre se aumentiamo il valore di <span class="math inline">\(c\)</span>, ad esempio da -1 a 1, la retta si “abbasserà”.<br>
+La conseguenza di alzare ed abbassare una retta traslandola in questo modo è quello che alcuni punti passano da essere “sopra” la retta ad essere “sotto” o viceversa. Ad esempio:<br>
+</p>
+<p>Per <span class="math inline">\(x + y - 1 = 0\)</span> :<br>
+I punti <span class="math inline">\((1,1)\)</span> e <span class="math inline">\((2,2)\)</span> sono “sopra” la retta.<br>
+Il punto <span class="math inline">\((0,0)\)</span> è “sotto” la retta.<br>
+</p>
+<p>Per <span class="math inline">\(x + y - 3 = 0\)</span> :<br>
+Il punto <span class="math inline">\((2,2)\)</span> è “sopra” la retta.<br>
+I punti <span class="math inline">\((0,0)\)</span> e <span class="math inline">\((1,1)\)</span> sono “sotto” la retta.<br>
+</p>
+<p>Per <span class="math inline">\(x + y + 1 = 0\)</span> :<br>
+I punti <span class="math inline">\((0,0)\)</span>, <span class="math inline">\((1,1)\)</span> e <span class="math inline">\((2,2)\)</span> sono tutti “sopra” la retta.<br>
+</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Rotazione di una Retta
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Come hai già potuto sperimentare, modificare i valori dei parametri <span class="math inline">\(a\)</span> e <span class="math inline">\(b\)</span> permette di modificare l’inclinazione di una retta. Come seconda conferma di questo fatto considera la formula per il calcolo dell’inclinazione <span class="math inline">\(m = a/b\)</span>.<br>
+</p>
+<p>Immaginiamo di avere una retta <span class="math inline">\(x + y - 1 = 0\)</span> ed un punto <span class="math inline">\((1,-2)\)</span>, il quale si posiziona “sotto” la retta.<br>
+Il nostro obbiettivo sarà ruotare la nostra retta in modo che il punto si trovi “sopra” la retta.<br>
+</p>
+<p>L’approccio più semplice per risolvere questo problema consiste nel modificare i valori di <span class="math inline">\(a\)</span> e <span class="math inline">\(b\)</span> usando i valori di <span class="math inline">\(x\)</span> e <span class="math inline">\(y\)</span> del punto. Se infatti usiamo:<br>
+<span class="math inline">\(a \leftarrow a + x\)</span><br>
+<span class="math inline">\(b \leftarrow b + y\)</span><br>
+La retta che abbiamo preso ad esempio diventa <span class="math inline">\(2x - 1y - 1 = 0\)</span>. Rispetto a questa retta ruotata, il nostro punto <span class="math inline">\((1,
+-2)\)</span> si trova effettivamente “sopra” la retta.<br>
+</p>
+<p>Questa operazione che abbiamo appena eseguito rappresenta il caso di un Falso Negativo, ovverosia un caso nel quale vogliamo ruotare la retta in modo che un punto “sotto” la retta passi ad essere “sopra” la retta. Prendiamo ora in considerazione il caso opposto: il Falso Positivo.<br>
+</p>
+<p>Immaginiamo di avere una retta <span class="math inline">\(x + y - 1 = 0\)</span> ed un punto <span class="math inline">\((2,3)\)</span>, il quale si trova “sopra” la retta. Ci poniamo il problema di ruotare la retta in modo che il nostro punto passi da essere “sopra” ad essere “sotto”. Proviamo ad usare l’operazione opposta rispetto al caso precedente:<br>
+<span class="math inline">\(a \leftarrow a - x\)</span><br>
+<span class="math inline">\(b \leftarrow b - y\)</span><br>
+La retta che abbiamo preso ad esempio diventa <span class="math inline">\(3x - 2y - 1 = 0\)</span>. Rispetto a questa retta ruotata, il nostro punto <span class="math inline">\((2,
+3)\)</span> si trova effettivamente “sotto” la retta.<br>
+</p>
+<p>La rotazione di una qualunque relazione (la retta è una funzione, un tipo particolare di relazione) è un problema matematico con delle soluzioni più corrette e complesse del semplice manipolare i valori di <span class="math inline">\(a\)</span> e <span class="math inline">\(b\)</span>, ma questa scorciatoia che abbiamo trovato è uno strumento sufficiente per i nostri scopi.</p>
+</div>
+</div>
+</div>
+<p>Poniamo di avere un Percettrone che rappresenta la retta <span class="math inline">\(2x + y - 10 = 0\)</span> e il seguente elemento nello storico fornito dal problema: <code>[2, 5, True]</code>, corrispondente ad un meteo piovoso, 5 amici disponibili ad andare e la decisione presa di andare alla Sagra del Formaggio.<br>
+</p>
+<p>Calcoliamo l’Errore del Percettrone:<br>
+</p>
+<ul>
+<li>Sostituiamo in <span class="math inline">\(2x + y - 10 &gt; 0\)</span> il punto <span class="math inline">\((2,5)\)</span>, ottenendo <span class="math inline">\(2*2 + 5 - 10 &gt; 0\)</span>, ovverosia <span class="math inline">\(-1 &gt; 0\)</span>. Siccome la disequazione è falsa ne segue che il Percettrone determina di non andare alla sagra, ossia <span class="math inline">\(risultatoPercettrone = 0\)</span>.</li>
+<li><span class="math inline">\(Errore = risultatoStorico - risultatoPercettron = 1 - 0 = 1\)</span></li>
+</ul>
+<p>Vogliamo ora ruotare e traslare la retta rappresentata dal nostro Percettrone in modo da correggere il suo errore.<br>
+Proviamo ad utilizzare questo procedimento:</p>
+<ul>
+<li><span class="math inline">\(a \leftarrow a + Errore * x\)</span></li>
+<li><span class="math inline">\(b \leftarrow b + Errore * y\)</span></li>
+<li><span class="math inline">\(c \leftarrow c + Errore\)</span></li>
+</ul>
+<p>Ed applichiamolo alla nostra retta:<br>
+</p>
+<ul>
+<li><span class="math inline">\(a \leftarrow 2 + 1 * 2\)</span></li>
+<li><span class="math inline">\(b \leftarrow 1 + 1 * 5\)</span></li>
+<li><span class="math inline">\(c \leftarrow -10 + 1\)</span></li>
+</ul>
+<p>Otteniamo quindi i parametri di una nuova retta, ovverosia <span class="math inline">\(a = 6\)</span>, <span class="math inline">\(b = 6\)</span> e <span class="math inline">\(c = -9\)</span>. Controlliamo se questo procedimento ha corretto l’errore precedente. Ricalcoliamo l’Errore del Percettrone:<br>
+</p>
+<ul>
+<li>Sostituiamo in <span class="math inline">\(6x + 6y - 9 &gt; 0\)</span> il punto <span class="math inline">\((2,5)\)</span>, ottenendo <span class="math inline">\(6*2 + 5*5 - 8 &gt; 0\)</span>, ovverosia <span class="math inline">\(29 &gt; 0\)</span>. Siccome la disequazione è vera ne segue che il Percettrone determina di andare alla sagra, ossia <span class="math inline">\(risultatoPercettrone = 1\)</span>.<br>
+</li>
+<li><span class="math inline">\(Errore = risultatoStorico - risultatoPercettron = 1 - 1 = 0\)</span></li>
+</ul>
+<p>Ripetiamo questa operazione per un’altro elemento dello storico, ad esempio: <code>[1,2,False]</code>.<br>
+</p>
+<div class="callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>ESERCIZIO : Prova Te a Fare i Calcoli
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Prova a fare te i calcoli necessari per l’elemento dello storico <code>[1,2,False]</code> e specificatamente il calcolo dell’Errore e dell’aggiornamento dei parametri.<br>
+Come parametri della retta, utilizza i valori che abbiamo appena calcolato, ovverosia <span class="math inline">\(a = 6\)</span>, <span class="math inline">\(b = 6\)</span> e <span class="math inline">\(c = -9\)</span>.<br>
+Una volta finito, puoi confrontare il tuo procedimento ed i tuoi risultati con quelli nel blocco sottostante, il cui titolo è “Calcolo Errore ed Aggiornamento Parametri”.</p>
+<div class="notes-area">
+  <label for="my-notes0"><strong>I tuoi appunti:</strong></label>
+
+  <textarea id="my-notes0" placeholder="Scrivi qui i tuoi appunti..."></textarea>
+
+  <p id="save-status0">Appunti salvati automaticamente.</p>
+</div>
+<style>
+.notes-area {
+  margin: 20px 0;
+}
+
+.notes-area textarea {
+  display: block;
+  width: 100%;
+  min-height: 100px;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  resize: vertical;
+  font-family: inherit;
+  font-size: 1rem;
+  background-color: var(--bs-body-bg);
+  color: var(--bs-body-color);
+}
+
+#save-status0 {
+  font-size: 0.8rem;
+  color: gray;
+  margin-top: 5px;
+}
+</style>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Calcolo Errore ed Aggiornamento Parametri
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Calcoliamo l’Errore del Percettrone:</p>
+<ul>
+<li>Sostituiamo in <span class="math inline">\(6x + 6y - 9 &gt; 0\)</span> il punto <span class="math inline">\((1,2)\)</span>, ottenendo <span class="math inline">\(6*1 + 6*2 - 9 &gt; 0\)</span>, ovverosia <span class="math inline">\(9 &gt; 0\)</span>. Siccome la disequazione è vera ne segue che il Percettrone determina di andare alla sagra, ossia <span class="math inline">\(risultatoPercettrone = 1\)</span>.</li>
+<li><span class="math inline">\(Errore = risultatoStorico - risultatoPercettron = 0 - 1 = -1\)</span></li>
+</ul>
+<p>Modifichiamo i parametri della retta:<br>
+</p>
+<ul>
+<li><span class="math inline">\(a \leftarrow 6 - 1 * 1\)</span></li>
+<li><span class="math inline">\(b \leftarrow 6 - 1 * 2\)</span></li>
+<li><span class="math inline">\(c \leftarrow -9 - 1\)</span></li>
+</ul>
+</div>
+</div>
+</div>
+<p>Eseguendo i calcoli, otteniamo i nuovi parametri: <span class="math inline">\(a = 5\)</span>, <span class="math inline">\(b = 4\)</span> e <span class="math inline">\(c = -10\)</span>. Verifichiamo abbiano corretto l’errore.</p>
+<ul>
+<li>Sostituiamo in <span class="math inline">\(5x + 4y - 10 &gt; 0\)</span> il punto <span class="math inline">\((1,2)\)</span>, ottenendo <span class="math inline">\(5*1 + 4*2 - 10 &gt; 0\)</span>, ovverosia <span class="math inline">\(3 &gt; 0\)</span>. Siccome la disequazione è vera ne segue che il Percettrone determina di andare alla sagra, ossia <span class="math inline">\(risultatoPercettrone = 1\)</span>.</li>
+<li><span class="math inline">\(Errore = risultatoStorico - risultatoPercettron = 0 - 1 = -1\)</span></li>
+</ul>
+<p>Sembra che abbiamo incontrato un problema con il nostro procedimento: la correzione applicata con il primo valore è troppo grande ed impedisce alla successiva correzione di essere efficace. Correggere questo difetto sarà il nostro ultimo passo prima di poter implementare un Percettrone che “impari” da solo.</p>
+</section>
+<section id="addestrare-un-percettrone" class="level2">
+<h2 class="anchored" data-anchor-id="addestrare-un-percettrone">Addestrare un Percettrone</h2>
+<p>Dobbiamo dunque trovare un modo per rendere l’aggiornamento del nostro Percettrone progressivo, ovvero trovare un modo per ridurre la “quantità” dell’aggiornamento. Prendiamo ad esempio la formula di aggiornamento del parametro <span class="math inline">\(a\)</span>.<br>
+</p>
+<p><span class="math inline">\(a \leftarrow a + Errore * x\)</span><br>
+</p>
+<p>Nel quale, la “quantità” dell’aggiornamento è <span class="math inline">\(Errore * x\)</span>.<br>
+Per limitare questa “quantità” uno dei metodi più semplici è moltiplicarla per un valore reale <span class="math inline">\(\eta\)</span> tale per cui <span class="math inline">\(0 &lt;
+\eta &lt;1\)</span>. Le nostre formule di aggiornamento diventerebbero dunque:<br>
+</p>
+<ul>
+<li><span class="math inline">\(a \leftarrow a + \eta * Errore * x\)</span></li>
+<li><span class="math inline">\(b \leftarrow b + \eta * Errore * y\)</span></li>
+<li><span class="math inline">\(c \leftarrow c + \eta * Errore\)</span></li>
+</ul>
+<p>Il valore <span class="math inline">\(\eta\)</span> è noto come Rateo di Apprendimento (o più comunemente, learning rate) ed il suo specifico valore può essere scelto da te. Se tale valore sarà sufficientemente piccolo (ad esempio <span class="math inline">\(\eta = 0.05\)</span>) impedirà al problema che abbiamo trovato per gli aggiornamenti di presentarsi.<br>
+</p>
+<div class="quizdown">
+## Qual'è la conseguenza di scegliere un valore di $\eta$ troppo piccolo?
+
+- [x] La retta si traslerà e ruotera poco e dovremo addestrare il Percettrone su più elementi.
+&gt; Avere un valore troppo piccolo di $\eta$ significa che ciascun aggiornamento ruoterà e traslerà la retta di poco. La
+conseguenza di ciò è il fatto che avremo bisogno di aggiornarla più volte e quindi di addestrare il Percettrone con più
+elementi dello storico. Questo influenza anche il tempo necessario per raggiungere la retta corretta.
+- [ ] La retta si ruoterà e traslerà nella direzione sbagliata, invertendo il "sopra" ed il "sotto" della retta
+&gt; Il valore di $\eta$ influenza il modo in cui la retta si sposta nel piano, ma non modificherà mai la direzione della
+traslazione o della rotazione. La quantità di spostamento è l'unico fattore che aumenta/diminuisce al
+crescere/decrescere di $\eta$.
+- [ ] La retta non verrà traslata o ruotata, risultando in un Percettrone non addestrabile.
+&gt; L'unico caso in cui la retta smetterebbe di ruotare o traslare è se $\eta = 0$. Abbiamo precedentemente definito
+$\eta$ specificando che $0 &lt; \eta &lt; 1$. Un valore abbastanza piccolo di $\eta$ ridurrebbe effettivamente questo
+spostamento a valori molto piccoli, ma mai esattamente 0.
+</div>
+<p>Prova dunque ad utilizzare un percettrone addestrabile per risolvere il problema della Tradizionale Gita alla Sagra del Formaggio.</p>
+<div class="callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>La Tradizionale Gita alla Sagra del Formaggio
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Marco ed i suoi amici hanno una tradizione: tutti gli anni si recano ad una Sagra del Formaggio locale. Ovviamente “tutti gli anni” non è esattamente corretto: alcuni anni piove ed altri anni vari impegni impediscono al gruppo di trovarsi.<br>
+</p>
+<p>Marco ha tenuto traccia ciascun anno delle condizioni meteo il giorno della sagra, il numero di suoi amici disponibili e se il gruppo sia andato o meno alla Sagra del Formaggio. Questo storico lo ha tenuto su un file sul suo computer, usando il formato <code>[condizioni_meteo, numero_di_amici, decisione_andati_o_non_andati]</code>.<br>
+Nello specifico, le condizioni meteo sono espresse in una scala da 0 a 5, con 0 che equivale ad un intenso temporale e 5 che corrisponde ad un cielo limpido, il numero di amici è espresso con un numero intero e la decisione presa, ovverosia se il gruppo sia andato oppure no, è espressa come <code>True</code> o <code>False</code>.</p>
+<p>Marco vuole provare a prevedere se quest’anno la tradizione della Sagra del Formaggio verrà mantenuta e per fare ciò ci chiede di scrivere un programma che, preso in considerazione lo storico, determini se quest’anno il gruppo andrà o meno .<br>
+</p>
+<p>Per creare questo programma, implementa un Percettrone che sia in grado di aggiornarsi ed utilizza lo storico per addestrarlo a prevedere se Marco andrà con i suoi amici alla Sagra del Formaggio.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Le Capacità del Percettrone Addestrabile
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Ricorda che il Percettrone Addestrabile deve avere le seguenti capacità:</p>
+<ul>
+<li>Rappresentare una retta con parametri <code>a</code>, <code>b</code> e <code>c</code></li>
+<li>Valutare se un punto sia “sopra” o “sotto” la retta.</li>
+<li>Venire addestrato sulla base di un singolo input <code>[numeroAmici, condizioniMeteo,risultato]</code> dallo storico.</li>
+</ul>
+<p>In particolare il processo di addestramento segue questi passaggi:</p>
+<ol type="1">
+<li>Prende in input un elemento dallo storico</li>
+<li>Il Percettrone valuta in input e determina il proprio risultato</li>
+<li>Calcola l’errore</li>
+<li>Aggiorna i parametri <code>a</code>, <code>b</code> e <code>c</code> in base ai valori di <code>x</code> e <code>y</code> dallo storico, il valore dell’errore ed il Rateo di Apprendimento.</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Generare i dati in input
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Per generare dati in input puoi utilizzare:<br>
+<code>import sagraFormaggio as sF</code><br>
+</p>
+<p>Il quale offre le seguenti funzioni per generare i dati in input:<br>
+</p>
+<p><em><code>sF.genMeteo()</code>, genera un valore da 0 a 5 per rappresentare il meteo.<br>
+</em><code>sF.genAmici()</code>, genera un numero da 0 a 10 per rappresentare il numero di amici.<br>
+<em><code>sF.genElemento()</code>, genera un singolo elemento dello storico: una lista contenente <code>[numeroAmici, condizioniMeteo, risultato]</code>.<br>
+</em><code>sF.genStorico()</code>, genera una lista contenente 50 elementi dello storico.<br>
+*<code>sF.genStorico(numeroElementi)</code>, genera una lista contenente il numero specificato di elementi dello storico.<br>
+</p>
+</div>
+</div>
+</div>
+<iframe src="../../jupyterlite/repl/index.html?toolbar=1&amp;kernel=python" width="100%" height="500">
+</iframe>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Scarica il tuo lavoro prima di continuare
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Nella Toolbar posizionata nella parte superiore della console che hai usato per affrontare il problema è presente un tasto Download per scaricare il codice da te scritto.<br>
+Il codice verrà altrimenti cancellato.<br>
+</p>
+</div>
+</div>
+</div>
+<p><a href="../../Lectures/4_FunzioniAttivazione/lec4.html">Vai alla Prossima Lezione →</a></p>
+<p><a href="../../Lectures/0_Intro/lessonsIndex.html">⟵ Ritorna all’Elenco delle Lezioni</a></p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="../../Lectures/0_Intro/Materials.html">
+<p>Strumenti e Licenze</p>
+</a>
+  </li>  
+</ul>
+    </div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

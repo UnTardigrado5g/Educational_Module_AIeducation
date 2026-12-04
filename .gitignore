@@ -1,7 +1,7 @@
 # Deployment Building on Development Directory
 
-/Deployment/_site
-/Deployment/start_static.bat
+Development/_site
+Development/start_static.bat
 Development/jupyterlite/
 Development/jupyter/_output
 
@@ -14,12 +14,14 @@ __pycache__/
 
 # Catch Pycharm files
 
-/.idea
+.idea
 
 # Unnecessary Tensorflow Playground files
 
-/Deployment/node_modules
-/Deployment/src
+Development/Playground/node_modules
+Development/Playground/src
+Deployment/Playground/node_modules
+Deployment/PLayground/src
 
 # Large JupyterLite/Pyodide distribution archives
 

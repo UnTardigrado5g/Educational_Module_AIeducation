@@ -1,0 +1,12 @@
+{
+  "@jupyterlab/console-extension:tracker": {
+    "toolbar": [
+      { "name": "copyShareableLink", "disabled": true },
+      {
+        "name": "download-repl",
+        "label": "Download",
+        "command": "download-repl:download"
+      }
+    ]
+  }
+}
