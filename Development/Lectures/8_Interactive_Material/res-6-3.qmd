@@ -1,0 +1,12 @@
+---
+title: "Immagine #5"
+---
+
+## Immagine : Semplice Rete Neurale per la Risoluzione dello XOR
+
+Questa immagine mostra una semplice rete neurale, usata in [una visualizzazione interattiva](res-6-4.qmd) per risolvere
+il problema dello XOR. \
+
+![Organizzazione dei Neuroni](../6_IntroduzioneReti/Xor_3Neurons_ManimCE_v0.21.0.png)
+
+[Ritorna all'elenco dei materiali](resourceIndex.qmd)

@@ -1,0 +1,149 @@
+---
+title: "Esercizio di Programmazione #6"
+---
+
+## Esercizio di Programmazione : Programmare un Neurone Modulare
+
+Questo esercizio propone l'implementazione di un neurone modulare, che può essere inizializzato di volta in volta con
+differenti funzioni di attivazione e di errore. \
+Per aiutare durante questa implementazione, l'esercizio è suddiviso in quattro task. \
+
+:::{.callout-warning icon=false collapse=true}
+# TASK 1: Implementare Funzioni di Attivazione e di Errore
+
+Implementa le Funzioni di Attivazione e le formule di Errore. Per iniziare implementa almeno una di ciascuna di queste
+due categorie.\
+Per fare ciò, utilizza delle funzioni di Python. \
+Le Funzioni di Attivazione dovrebbero ricevere un solo input, nella forma di un parametro della funzione. La tua
+funzione dovrebbe assomigliare a:
+```python
+def nomeFunzione (parametroInput):
+    risultato = # Inserisci qua il calcolo della tua funzione di attivazione
+    return risultato
+```
+Per il calcolo dell'Errore, puoi utilizzare nuovamente le funzioni di Python, questa volta con due parametri in input.
+Uno sarà il Label presente nei Dati di Addestramento, l'altro sarà la predizione del Neurone Artificiale.
+```python
+def nomeFunzione (parametroInput1, parametroInput2):
+    errore = # Inserisci qua il calcolo dell'errore
+    return errore
+```
+:::
+
+:::{.callout-warning icon=false collapse=true}
+# TASK 2: Usa un Neurone Modulare da una libreria
+
+Prova ad utilizzare un Neurone Artificiale dalla libreria `neuroneModulare`.\
+
+Utilizza le funzioni da te create e controlla se funzionano.\
+
+Per usare la libreria prova:
+```python
+import neuroneModulare as nm
+
+weights = [1, 2, -3] # Pesi iniziali per il Neurone
+bias = -2 # Bias iniziale
+learning_rate = 0.05 # Learning Rate
+activation = # Inserisci qua il nome della tua funzione di attivazione senza "()"
+error = #inserisci qua il nome della tua funzione di calcolo dell'errore senza "()"
+
+neuron = nm.neuroneModulare(weights, bias, learning_rate, activation, error)
+
+input = [8,1,-2] # Valori in input per predizione
+neuron.predizione(input) # Fai predirre al Neurone il label.
+neuron.predizione(input, verbose=True) # verbose permette di vedere i passaggi svolti
+
+inputTraining = [2, 1, 2] # Valori in input per addestramento
+labelTraining = 1 # Label per addestramento
+neuron.addestramento(inputTraining, labelTraining) # Addestra il neurone su di un punto
+neuron.addestramento(inputTraining, labelTraining, verbose=True) # verbose permette di vedere i passaggi svolti
+```
+:::
+
+:::{.callout-warning icon=false collapse=true}
+# TASK 3: Implementa un Neurone Modulare non-addestrabile
+
+Implementa un Neurone Artificiale Modulare con le seguenti caratteristiche:
+
+* Memorizza i Pesi ed il Bias
+* Capace di Prevedere il Label, ma non di essere Addestrato
+* Capace di Prevedere usando una Funzione di Attivazione qualunque
+:::
+
+:::{.callout-warning icon=false collapse=true}
+# TASK 4: Aggiungere l'Addestramento
+
+Al risultato della TASK 3, aggiungi le seguenti capacità:
+
+* Capace di Essere Addestrato
+* Usa una funzione qualunque per il calcolo dell'Errore
+
+:::
+
+:::{.callout-important icon=false collapse=true}
+
+# Generare i dati in input
+
+Per generare dati in input puoi utilizzare le librerie usate nelle lezioni precedenti: \
+`import sagraFormaggio as sF` \
+`import meteoDati as mD` \
+
+Che offrono: \
+
+* `sF.genMeteo()`, genera un valore da 0 a 5 per rappresentare il meteo.
+* `sF.genAmici()`, genera un numero da 0 a 10 per rappresentare il numero di amici.
+* `sF.genElemento()`, genera un singolo elemento dello storico: una lista contenente `[numeroAmici, condizioniMeteo,
+risultato]`.
+* `sF.genStorico()`, genera una lista contenente 50 elementi dello storico.
+* `sF.genStorico(numeroElementi)`, genera una lista contenente il numero specificato di elementi dello storico.
+
+e: \
+
+* `mD.genUmidita()`, genera un valore reale da 0 a 1 per rappresentare l'umidità dell'aria.
+* `mD.genCopertura()`, genera un numero intero da 0 a 8 per rappresentare la copertura nuvolosa.
+* `mD.genDatiGiornata`, genera i dati raccolti per una singola giornata: una lista contenente `[umidita,
+copertura, risultato]`.
+* `mD.genMultipleGiornate()`, genera una lista contenente dati corrispondenti a 30 giornate. Ciascuna giornata è
+rappresentata da una lista contenente `[umidita, copertura, risultato]`.
+* `mD.genMultipleGiornate(numeroGiornate)`, genera una lista contenente dati di un numero di giornate pari al numero
+specificato.
+
+:::
+
+:::{.callout-important icon=false collapse=true}
+
+# Utilizzare i Nomi delle Funzioni come Parametri in Python
+
+In python, i nomi delle funzioni da te definite o importate dalle librerie possono essere usate come argomenti per altre
+ funzioni (e non solo). Considera:
+
+```python
+def my_function(argomenti)
+    # la tua funzione va qua
+
+fun = my_function
+arg = # inserisci un valore da usare come argomento per my_function
+
+print(fun)
+print(fun(arg))
+```
+:::
+
+<iframe
+  src="../../jupyterlite/repl/index.html?toolbar=1&kernel=python"
+  width="100%"
+  height="500">
+</iframe>
+
+:::{.callout-important icon=false collapse=true}
+
+# Scarica il tuo lavoro prima di continuare
+
+Nella Toolbar posizionata nella parte superiore della console che hai usato per affrontare il problema è presente un
+tasto Download per scaricare il codice da te scritto. \
+Il codice verrà altrimenti cancellato. \
+
+:::
+
+[Ritorna all'elenco dei materiali](resourceIndex.qmd)
+

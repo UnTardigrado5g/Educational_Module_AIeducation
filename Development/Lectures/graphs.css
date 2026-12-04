@@ -1,0 +1,524 @@
+/* GENERAL CONTAINER FOR GRAPHS */
+
+.visual-container {
+  width: var(--width-full);
+  margin: var(--spacing-container) auto;
+  padding: var(--spacing-padding);
+
+  background-color: var(--color-background);
+  border: var(--border-container);
+  border-left: var(--border-container-left);
+  border-radius: var(--radius-container);
+
+  box-sizing: border-box;
+}
+
+/* HEADER : DROP DOWN MENU */
+
+.header-dropdown {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-elements);
+
+  background-color: var(--color-accent-light);
+  border: var(--border-controls);
+  border-radius: var(--radius-container);
+
+  width: 100%;
+  margin: 0 auto var(--spacing-header-bottom);
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.header-dropdown label {
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-label);
+  color: var(--color-text-primary);
+}
+
+/* CONTROLS CONTAINER */
+
+.controls-box {
+  width: var(--width-full);
+  margin: var(--spacing-header-bottom) auto;
+  padding: var(--spacing-padding);
+
+  background-color: var(--color-accent-light);
+  border: var(--border-controls);
+  border-radius: var(--radius-container);
+
+  box-sizing: border-box;
+}
+
+.controls-arrange3 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--spacing-elements);
+
+  width: var(--width-full);
+}
+
+.controls-arrange4 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  justify-items: center;
+  align-items: center;
+  gap: var(--spacing-elements);
+
+  width: var(--width-full);
+}
+
+.controls-arrange4 > :nth-child(4) {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+
+.controls-arrangeSquare {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  justify-items: center;
+  align-items: center;
+  gap: var(--spacing-elements);
+
+  width: var(--width-full);
+}
+
+.controls-arrange6 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  justify-items: center;
+  align-items: center;
+  gap: var(--spacing-elements);
+
+  width: var(--width-full);
+}
+
+/* JAVASCRIPT GRAPH CONTAINER */
+.graph-plot {
+  width: var(--width-full);
+  height: var(--height-graph);
+  max-width: var(--width-graph);
+
+  margin: 0 auto;
+
+  box-sizing: border-box;
+}
+
+.shared-plot {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacing-elements);
+
+  width: var(--width-full);
+}
+
+.shared-plot > div {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.shared-plot h5 {
+  text-align: center;
+}
+
+.shared-plot .graph-plot {
+  width: 100%;
+  max-width: none;
+  height: var(--height-graph);
+
+  margin: 0;
+  box-sizing: border-box;
+}
+
+@media (max-width: 750px) {
+
+  .shared-plot {
+    flex-direction: column;
+  }
+
+  .shared-plot > div {
+    width: 100%;
+  }
+
+}
+
+/* DROP DOWN MENU */
+
+.graph-dropdown {
+  padding: var(--spacing-select-vertical) var(--spacing-select-horizontal);
+
+  font-size: var(--font-size-select);
+  font-weight: var(--font-weight-select);
+  color: var(--color-text-primary);
+
+  background-color: var(--color-background);
+  border: var(--border-element);
+  border-radius: var(--radius-element);
+
+  cursor: pointer;
+  transition: var(--transition-select);
+}
+
+.graph-dropdown:hover {
+  background-color: var(--color-hover);
+}
+
+.graph-dropdown:focus {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+
+/* SLIDERS */
+
+.slider-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-label);
+  color: var(--color-text-primary);
+}
+
+.slider-range {
+  width: 150px;
+  cursor: pointer;
+
+  accent-color: var(--color-accent);
+}
+
+.slider-value {
+  min-width: 35px;
+
+  font-size: var(--font-size-select);
+  font-weight: var(--font-weight-select);
+  color: var(--color-text-primary);
+
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* EQUATIONS */
+
+.equation-display {
+  margin: var(--spacing-header-bottom) 0 0;
+
+  font-size: var(--font-size-label);
+  color: var(--color-text-primary);
+
+  text-align: center;
+}
+
+.equation-display strong {
+  font-weight: var(--font-weight-label);
+}
+
+/*
+NEURAL NETWORK FOR LEC6 :
+*/
+
+/* NEURAL NETWORK GRAPHS CONTAINER */
+
+.graphs-container2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-elements);
+
+  width: var(--width-full);
+  height: 90vh;
+  max-height: 90vh;
+}
+
+/* INDIVIDUAL GRAPH CONTAINERS */
+
+.single_graph {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  min-width: 0;
+  min-height: 0;
+}
+
+.single_graph h5 {
+  text-align: center;
+  margin: 5px 0;
+}
+
+/* GRAPHS */
+
+.single_graph .graph-plot {
+  width: 100%;
+  max-width: none;
+  height: auto;
+  flex: 1;
+  min-height: 0;
+}
+
+/* NEURON CONTROLS AREA */
+
+.neuron-controls-area {
+  min-width: 0;
+  min-height: 0;
+}
+
+.neuron-controls-box {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: var(--spacing-padding);
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+/* BUTTONS */
+
+.custom-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+
+  padding: 10px 18px;
+
+  background-color: var(--color-accent);
+  color: #FFFFFF;
+
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius-element);
+
+  font-size: var(--font-size-select);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition:
+    background-color var(--transition-duration),
+    border-color var(--transition-duration),
+    box-shadow var(--transition-duration),
+    transform var(--transition-duration);
+}
+
+.custom-button:hover {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+.custom-button:active {
+  transform: translateY(0);
+}
+
+.custom-button:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+
+.custom-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* THREE NEURON CONTROL PANELS */
+
+.neuron-controls-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-elements);
+
+  width: 100%;
+  height: 100%;
+}
+
+.neuron-control {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 6px;
+
+  width: 100%;
+  min-width: 0;
+  padding: 8px;
+
+  background-color: var(--color-background);
+  border: var(--border-element);
+  border-radius: var(--radius-element);
+  box-sizing: border-box;
+}
+
+/* First row: heading */
+.neuron-control h5 {
+  grid-column: 1 / -1;
+  text-align: center;
+  margin: 5px 0;
+}
+
+/* Second row: activation function */
+.neuron-control > label[for^="act"] {
+  grid-column: 1;
+}
+
+.neuron-control > select {
+  grid-column: 2;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Slider labels */
+.neuron-control > label:not([for]) {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* Sliders occupy the available width */
+.neuron-control input[type="range"] {
+  width: 60%;
+  min-width: 0;
+  margin: 0;
+}
+
+/* Last slider centered on its own row */
+.neuron-control > label:last-child {
+  grid-column: 1 / -1;
+  width: 50%;
+  justify-self: center;
+}
+
+.neuron-control label {
+  color: #000000;
+}
+
+/* RESPONSIVE LAYOUT */
+
+@media (max-width: 750px) {
+
+  .graphs-container2 {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    height: auto;
+    max-height: none;
+  }
+
+  .single_graph {
+    min-height: 350px;
+  }
+
+  .single_graph .graph-plot {
+    min-height: 250px;
+  }
+
+  .neuron-controls-area {
+    min-height: auto;
+  }
+
+  .neuron-controls-box {
+    height: auto;
+  }
+
+  .neuron-controls-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+}
+
+/* MNIST DIGIT */
+
+#mnist-viewer {
+    width: 100%;
+    margin: 1rem 0;
+}
+.mnist-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+}
+.mnist-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+.mnist-image-section,
+.mnist-feature-section {
+    min-width: 0;
+}
+#mnist-image {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    image-rendering: pixelated;
+    cursor: crosshair;
+    background: black;
+}
+.pixel-preview {
+    width: 100px;
+    height: 100px;
+    border: 1px solid #888;
+    background: black;
+    margin: 1rem 0;
+}
+#feature-label {
+    font-size: 1.3rem;
+}
+#mnist-status {
+    margin-top: 1rem;
+    color: #b45309;
+}
+
+@media (max-width: 600px) {
+    .mnist-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* NEURON CONTROLS SCROLLBAR */
+
+/* Chrome, Edge, Safari */
+.neuron-controls-box::-webkit-scrollbar {
+  width: 10px;
+}
+
+.neuron-controls-box::-webkit-scrollbar-track {
+  background-color: var(--color-accent-light);
+  border-radius: var(--radius-element);
+}
+
+.neuron-controls-box::-webkit-scrollbar-thumb {
+  background-color: var(--color-accent);
+  border-radius: var(--radius-element);
+  border: 2px solid var(--color-accent-light);
+}
+
+.neuron-controls-box::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-primary);
+}
+
+/* Firefox */
+.neuron-controls-box {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-accent) var(--color-accent-light);
+}
+
+
+
+
+

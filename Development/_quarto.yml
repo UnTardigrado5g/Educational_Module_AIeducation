@@ -1,0 +1,56 @@
+project:
+  type: website
+
+  resources:
+    - jupyterlite/**
+    - Playground/dist/**
+    - Playground/CONTRIBUTING.md
+    - Playground/LICENSE
+    - Playground/package.json
+    - Playground/package-lock.json
+    - Playground/README.md
+    - Lectures/variables.css
+    - Lectures/graphs.css
+    - Lectures/2_Perceptron/ClassicPerceptron_ManimCE_v0.21.0.png
+    - Lectures/2_Perceptron/SimplePerceptron_ManimCE_v0.21.0.png
+    - Lectures/2_Perceptron/ComparazioneRette_ManimCE_v0.21.0.png
+    - Lectures/3_Addestramento/ComparazioneRette2_ManimCE_v0.21.0.png
+    - Lectures/3_Addestramento/NeuronError_ManimCE_v0.21.0.png
+    - Lectures/3_Addestramento/ComparazioneRette2.mp4
+    - Lectures/4_FunzioniAttivazione/SimplePerceptron_ManimCE_v0.21.0.png
+    - Lectures/5_NeuroneArtificiale/Neuron_ManimCE_v0.21.0.png
+    - Lectures/5_NeuroneArtificiale/NeuronError_ManimCE_v0.21.0.png
+    - Lectures/6_IntroduzioneReti/Xor_3Neurons_ManimCE_v0.21.0.png
+    - jsAssets/**
+
+website:
+  title: "Neuroni Artificiali"
+
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: Lectures/0_Intro/lessonsIndex.qmd
+        text: Elenco Lezioni
+
+    right:
+      - href: Lectures/0_Intro/Prerequisiti.qmd
+        text: Prerequisiti
+      - href: Lectures/8_Interactive_Material/resourceIndex.qmd
+        text: Risorse e Materiali
+
+  page-footer:
+    center:
+      - text: Strumenti e Licenze
+        href: Lectures/0_Intro/Materials.qmd
+
+format:
+  html:
+    theme: cosmo
+    toc: false
+    toc-location: body
+    toc-title: "In questa Lezione:"
+    page-layout: full
+    css:
+      - Lectures/variables.css
+      - Lectures/graphs.css

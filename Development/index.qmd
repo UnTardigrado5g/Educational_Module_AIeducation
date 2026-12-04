@@ -1,0 +1,34 @@
+---
+title: "Intelligenza Artificiale"
+subtitle: "Una Introduzione ai Neuroni Artificiali e al loro Utilizzo"
+---
+
+Benvenuto,
+il sito nel quale stai navigando è il risultato di un progetto che mira alla creazione di una risorsa in
+lingua italiana per l'insegnamento di uno degli elementi fondamentali delle moderne Intelligenze Artificiali: il Neurone
+ Artificiale. \
+
+Le lezioni che trovarei tra queste pagine sono pensate per essere fruibili per studenti di terza o quarta superiore
+dotati della conoscenza di alcuni argomenti matematici tipici dei primi due anni delle superiori e della capacità di
+realizzare alcuni semplici programmi in Python. Per una lista completa dei prerequisiti, puoi visitare questa [apposita
+pagina](Lectures/0_Intro/Prerequisiti.qmd). \
+Inoltre, i materiali su questo sito possono essere seguiti in autonomia, senza la presenza di un insegnante. La guida di
+ un docente può comunque rappresentare un valore aggiunto per l'esperienza di apprendimento.\
+
+Seguendo le attività che troverai nelle pagine di questo sito imparerai:\
+
+* Cosa sono i Problemi di Separazione Lineare (Lezione 1)
+* Cos'è e come funziona un Percettrone (Lezioni 2 e 3)
+* Cos'è un Neurone Artificiale e quali differenze ha con un Percettrone (Lezioni 4 e 5)
+* Quali sono le potenzialità del combinare assieme più Neuroni Artificiali (Lezione 6)
+* Come risolvere problemi complessi usando una rete di Neuroni Artificiali (Lezione 7)
+
+Per iniziare a seguire questo percorso, puoi accedere direttamente alla
+[Lezione 1](Lectures/1_LinearSeparability/lec1.qmd). \
+Se invece devi continuare da dove ti eri fermato oppure vuoi saltare argomenti che già conosci, puoi usare
+l'[Elenco delle Lezioni](Lectures/0_Intro/lessonsIndex.qmd). \
+
+Se tu volessi sapere di più su quali strumenti e materiali sono stati utilizzati per realizzare questo sito, puoi
+consultare questa [apposita pagina](Lectures/0_Intro/Materials.qmd).
+
+

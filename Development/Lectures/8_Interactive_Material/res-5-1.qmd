@@ -1,0 +1,42 @@
+---
+title: "Visualizzazione Interattiva #7"
+format:
+    html:
+        css:
+          - ../graphs.css
+          - ../variables.css
+        include-in-header:
+            text: |
+                <script src="../../jsAssets/plotly.js"></script>
+                <script src="../../jsAssets/separazione.js"></script>
+---
+
+## Visualizzazione Interattiva : Esempi di Iper-Piani per la Separazione Lineare
+
+Questa visualizzazione mostra tre esempi di iper-piani ed il loro ruolo nel determinare insiemi linearmente separabili
+in multiple dimensioni. \
+
+
+```{=html}
+<div class="visual-container">
+    <div class="header-dropdown">
+      <label for="dimensioni"><strong>Numero di dimensioni:</strong></label>
+      <select id="dimensioni" class="graph-dropdown">
+        <option value="2" selected>2 Dimensioni — Retta</option>
+        <option value="3">3 Dimensioni — Piano</option>
+        <option value="4">4 Dimensioni — IperPiano</option>
+      </select>
+    </div>
+    <div id="grafico-separazione" class="graph-plot"></div>
+</div>
+```
+
+:::{.callout-note .modText0 icon=false}
+
+```{=html}
+<p id="text0">
+  Select a function to see its description.
+</p>
+```
+
+[Ritorna all'elenco dei materiali](resourceIndex.qmd)

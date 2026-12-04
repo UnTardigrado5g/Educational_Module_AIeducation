@@ -1,0 +1,26 @@
+# Deployment Building on Development Directory
+
+/Deployment/_site
+/Deployment/start_static.bat
+Development/jupyterlite/
+Development/jupyter/_output
+
+# Python and Jupyter caches
+
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.cache/
+
+# Catch Pycharm files
+
+/.idea
+
+# Unnecessary Tensorflow Playground files
+
+/Deployment/node_modules
+/Deployment/src
+
+# Large JupyterLite/Pyodide distribution archives
+
+Development/jupyter/pyodide/*.tar.bz2

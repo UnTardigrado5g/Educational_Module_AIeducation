@@ -1,0 +1,106 @@
+---
+title: "Materiali e Strumenti Interattivi"
+---
+
+In questo modulo vengono utilizzate una varietà di visualizzazioni, esercizi e strumenti interattivi. \
+Il seguente elenco raccoglie, divisi per categorie, tutti questi strumenti e li rende disponibili individualmente e
+indipendentemente dai contenuti didattici testuali. \
+
+## Classificazione, Separabilità Lineare e Separabilità Non-Lineare
+
+Materiali che affrontano il tema dei problemi di classificazione e più precisamente la distinzione tra problemi
+linearmente separabili e problemi non-linearmente separabili.\
+
+### Problemi ed Esercizi
+
+* [Problema della Sagra del Formaggio - Classificazione](res-1-1.qmd)
+
+### Visualizzazioni Interattive
+
+* [Diverse Soluzioni allo stesso Problema](res-1-2.qmd)
+* [Separabilità Lineare in 2D](res-1-3.qmd)
+* [Distinguere Insiemi Linearmente Separabili e Non-Linearmente Separabili](res-1-4.qmd)
+* [Comparazione tra Problemi Linearmente Separabili e Non-Linearmente Separabili](res-6-1.qmd)
+
+### Immagini e Animazioni
+
+* [I Concetti di "Sopra" e "Sotto" una Retta](res-2-1.qmd)
+
+## Il Percettrone
+
+Materiali che illustrano ed affrontano il tema del percettrone, un semplice modello capace di risolvere problemi di
+classificazione linearmente separabili. Nella versione da noi presentata, è limitato a problemi con due feature.
+
+### Problemi ed Esercizi
+
+* [La Sagra del Formaggio usando un Percettrone](res-2-2.qmd)
+* [Implementare un Percettrone senza Addestramento](res-2-4.qmd)
+* [Implementare un Percettrone Completo](res-3-3.qmd)
+
+### Visualizzazioni Interattive
+
+* [Errore della Predizione di un Percettrone](res-3-1.qmd)
+
+### Immagini e Animazioni
+
+* [I Componenti di un Percettrone con Due Feature e il suo Processo di Predizione](res-2-3.qmd)
+* [Animazione della Tralsazione delle Rette](res-3-2.qmd)
+
+## Dal Percettrone al Neurone Artificiale
+
+Questi materiali trattano alcuni concetti che aiutano nella progressione dai percettroni ai neuroni artificiali.\
+
+### Problemi ed Esercizi
+
+* [Semplici Revisioni Meteorologiche. Modificare il Percettrone usando le Funzioni di
+Attivazione](res-4-3.qmd)
+
+### Visualizzazioni Interattive
+
+* [Distanza dalla Retta e Combinazione Lineare](res-4-1.qmd)
+* [Funzioni di Attivazione](res-4-2.qmd)
+* [Esempi di Iper-Piani per la Separazione Lineare](res-5-1.qmd)
+
+## Neurone Artificiale
+
+Questi materiali trattano il neurone artificiale come modello. Nelle modalità da noi trattate, il neurone artificiale è
+presentato come una evoluzione del percettrone e non presenta alcune caratteristiche come la possibilità di utilizzare
+tecniche di ottimizzazione (come gradient descent) per il suo addestramento.
+
+### Problemi ed Esercizi
+
+* [Programmare un Neurone Modulare](res-5-4.qmd)
+
+### Immagini e Animazioni
+
+* [Componenti e Predizione di un Neurone Artificiale](res-5-2.qmd)
+* [Componenti e Addestramento di un Neurone Artificiale](res-5-3.qmd)
+
+## Reti Neurali
+
+Questi materiali affrontano l'utilizzo delle reti neurali come strumento di risoluzione di problemi di classificazione
+non-linearmente separabili.
+
+### Problemi ed Esercizi
+
+* [Affrontare la Classificazione di Cifre Scritte a Mano](res-7-2.qmd)
+* [Migliorare la Classificazione di Cifre Scritte a Mano](res-7-3.qmd)
+
+### Visualizzazioni Interattive
+
+* [Esempi di Dati Non-Linearmente Separabili e Combinazioni di Separatori Lineari.](res-6-2.qmd)
+* [Risoluzione del Problema dello XOR](res-6-4.qmd)
+
+### Immagini e Animazioni
+
+* [Semplice Rete Neurale per la Risoluzione dello XOR](res-6-3.qmd)
+
+### Risorsa Esterna Localmente Installata
+
+* [Tensorflow Playground](res-6-5.qmd)
+
+### Visualizzazione MNIST Dataset
+
+* [Cifre Scritte a Mano - Dati MNIST](res-7-1.qmd)
+
+

@@ -1,0 +1,34 @@
+---
+title: "Visualizzazione Interattiva #9"
+format:
+    html:
+        css:
+          - ../graphs.css
+          - ../variables.css
+        include-in-header:
+            text: |
+                <script src="../../jsAssets/plotly.js"></script>
+                <script src="../../jsAssets/linSep_Review1.js"></script>
+---
+
+## Visualizzazione Interattiva : Esempi di Dati Non-Linearmente Separabili e Combinazioni di Separatori Lineari.
+
+Questa visualizzazione fornisce due esempi di dati non-linearmente separabili e mostra possibili combinazioni di
+separatori lineari che intuitivamente possono essere usati per risolvere questi problemi. \
+Può essere utilizzata come introduzione all'idea di combinare più separatori lineari per risolvere problemi complessi.\
+
+```{=html}
+<div class="visual-container">
+    <div class="header-dropdown">
+      <label for="selector"><strong>Scegli l'Esempio:</strong></label>
+      <select id="selector" class="graph-dropdown">
+        <option value="V-shape" selected>Dati a V</option>
+        <option value="square" >Dati "Quadrati"</option>
+      </select>
+    </div>
+
+    <div id="plot" style="width: 100%; height: 600px;"></div>
+</div>
+```
+
+[Ritorna all'elenco dei materiali](resourceIndex.qmd)

@@ -1,0 +1,130 @@
+---
+title: "Risorsa Esterna #1"
+format:
+    html:
+        include-in-header:
+            text: |
+                <script src="../../Playground/dist/lib.js"></script>
+                <script src="../../Playground/dist/bundle.js"></script>
+---
+
+## Risorsa Esterna : Tensorflow Playground
+
+Questa è una installazione locale della risorsa [Tensorflow Playground](https://playground.tensorflow.org/). \
+Questa versione è stata modificata graficamente per non presentare certi concetti più avanzati agli utenti. \
+Quattro Task sono proposte per guidare attraverso la sperimentazione di questo strumento. \
+
+
+:::{.callout-warning icon=false collapse=true}
+# TASK 1: Separazione Semplice
+
+Seleziona come Dati di Addestramento l'opzione in basso a sinistra tra quelle disponibili. \
+
+Prova ad addestrare la Rete Neurale usando questi dati e variando Funzione di Attivazione e Learning Rate.\
+Prova a prendere degli appunti riguardo le tue osservazioni.\
+
+:::
+
+:::{.callout-warning icon=false collapse=true}
+# TASK 2: I 4 Quadranti
+
+Seleziona come Dati di Addestramento l'opzione in alto a destra tra quelle disponibili. Dovrebbe fornirti dei dati che
+formani 4 "quadranti" di punti. Due quadranti dovrebbero essere arancioni e due dovrebbero essere blu.\
+
+Prova ad addestrare la Rete Neurale usando questi dati e variando Funzione di Attivazione e Learning Rate.\
+Se ti sembra necessario, aggiungi Layer di Neuroni e prova a trovare una soluzione. \
+Prova a prendere degli appunti riguardo le tue osservazioni.\
+
+:::
+
+:::{.callout-warning icon=false collapse=true}
+# TASK 3: Il Cerchio
+
+Seleziona come Dati di Addestramento l'opzione in alto a sinistra tra quelle disponibili. Dovrebbe fornirti dei dati
+disposti "a cerchio", ovvero con un insieme di punti blu al centro ed una corona di dati arancioni attorno.
+.\
+
+Prova ad addestrare la Rete Neurale usando questi dati e variando Funzione di Attivazione, Learning Rate, numero di
+Layer e numero di Neuroni in ciascun Layer.\
+Quanti Layer sono necessari per risolvere questo caso? Che "aspetto" ha la soluzione? Ricorda una forma geometrica? Se
+sì, che relazione c'è tra i numeri di Neuroni e Layer utilizzati? Ci sono altri fattori che ne influenzano l'aspetto?\
+Prova a prendere degli appunti riguardo le tue osservazioni.\
+
+:::
+
+:::{.callout-warning icon=false collapse=true}
+# TASK 4: La Spirale
+
+Seleziona come Dati di Addestramento l'opzione in basso a destra tra quelle disponibili. Dovrebbe fornirti dei dati
+disposti "a spirale", ovvero con i due gruppi di punti colorati disposti in curve distinte tra di loro.\
+
+Prova ad addestrare la Rete Neurale usando questi dati e variando Funzione di Attivazione, Rateo di Addestramento,
+numero di Layer e numero di Neuroni in ciascun Layer.\
+Mentre addestri la rete, se vedi che la visualizzazione dell'output inizia a "scattare", prova a diminuire il Rateo di
+Addestramento. \
+Prova a trovare la Funzione di Attivazione che meglio funziona per questi Dati. Perchè pensi funzioni bene? \
+Quanti Neuroni e quanti Layer servono per trovare una soluzione? Può essercene una che usa meno Neuroni? \
+Prova a passare il mouse sui Neuroni dell'ultimo Layer. Se le visualizzazioni di questi Neuroni sono molto simili al
+risultato finale, ci serve tenerli?\
+
+Prova a prendere degli appunti riguardo le tue osservazioni.\
+
+:::
+
+:::{.callout-warning icon=false collapse=true}
+
+# Spazio per gli appunti
+
+Durante lo svolgimento delle TASK, prova a prendere appunti su quello che noti. Quando hai finito, ricordati di salvare
+gli appunti che hai preso su qualche strumento apposito. Se non li salverai altrove, verranno persi quando chiuderai il
+sito.
+
+
+```{=html}
+<div class="notes-area">
+  <label for="my-notes"><strong>I tuoi appunti:</strong></label>
+
+  <textarea
+    id="my-notes"
+    placeholder="Scrivi qui i tuoi appunti..."
+  ></textarea>
+
+  <p id="save-status">Appunti salvati automaticamente.</p>
+</div>
+<style>
+.notes-area {
+  margin: 20px 0;
+}
+
+.notes-area textarea {
+  display: block;
+  width: 100%;
+  min-height: 100px;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  resize: vertical;
+  font-family: inherit;
+  font-size: 1rem;
+  background-color: var(--bs-body-bg);
+  color: var(--bs-body-color);
+}
+
+#save-status {
+  font-size: 0.8rem;
+  color: gray;
+  margin-top: 5px;
+}
+</style>
+```
+
+:::
+
+<iframe
+  src="../../Playground/dist/index.html?#activation=relu&batchSize=1&dataset=gauss&regDataset=reg-plane&learningRate=0.03&regularizationRate=0&noise=0&networkShape=&seed=0.57418&showTestData=false&discretize=false&percTrainData=50&percTrainData_hide=true&x=true&y=true&xTimesY_hide=true&xSquared_hide=true&ySquared_hide=true&cosX_hide=true&sinX_hide=true&cosY_hide=true&sinY_hide=true&collectStats=false&problem=classification&initZero=false&hideText=false&showTestData_hide=true&discretize_hide=true&regularizationRate_hide=true&regularization_hide=true&problem_hide=true&noise_hide=true&batchSize_hide=true"
+  width="100%"
+  height="800"
+  style="border: none;">
+</iframe>
+
+[Ritorna all'elenco dei materiali](resourceIndex.qmd)

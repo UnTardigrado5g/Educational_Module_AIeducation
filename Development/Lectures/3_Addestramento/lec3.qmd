@@ -1,0 +1,500 @@
+---
+title: "Addestrare un Percettrone"
+filters:
+  - quizdown
+format:
+    html:
+        include-in-header:
+            text: |
+                <script src="../../jsAssets/plotly.js"></script>
+                <script src="../../jsAssets/introToError.js"></script>
+                <script src="../../jsAssets/notes_3.js"></script>
+---
+
+## Cosa Significa Addestrare un Percettrone
+
+Fino a questo momento, per risolvere Problemi Linearmente Separabili abbiamo sempre stabilito noi quale retta utilizzare
+ per determinare il risultato. Alcuni problemi potrebbero però costringerci a determinare quale retta usare sulla base
+ di dati preesistenti. Considera ad esempio il seguente problema: \
+
+::: {.callout-warning icon=false}
+
+# La Tradizionale Gita alla Sagra del Formaggio
+
+Marco ed i suoi amici hanno una tradizione: tutti gli anni si recano ad una Sagra del Formaggio locale. Ovviamente
+"tutti gli anni" non è esattamente corretto: alcuni anni piove ed altri anni vari impegni impediscono al gruppo di
+trovarsi. \
+
+Marco ha tenuto traccia ciascun anno delle condizioni meteo il giorno della sagra, il numero di suoi amici disponibili e
+ se il gruppo sia andato o meno alla Sagra del Formaggio. Questo storico lo ha tenuto su un file sul suo computer,
+usando il formato `[condizioni_meteo, numero_di_amici, decisione_andati_o_non_andati]`. \
+Nello specifico, le condizioni meteo sono espresse in una scala da 0 a 5, con 0 che equivale ad un intenso temporale e 5
+ che corrisponde ad un cielo limpido, il numero di amici è espresso con un numero intero e la decisione presa, ovverosia
+  se il gruppo sia andato oppure no, è espressa come `True` o `False`.
+
+Marco vuole provare a prevedere se quest'anno la tradizione della Sagra del Formaggio verrà mantenuta e per fare ciò ci
+chiede di scrivere un programma che, preso in considerazione lo storico, determini se quest'anno il gruppo andrà o meno
+.\
+
+:::
+
+Analizziamo quali sono le differenze tra questa versione del problema e quelle precedenti. \
+
+* Vengono forniti dei dati che rappresentano il comportamento che la nostra soluzione deve seguire, ovverosia ci
+forniscono informazioni su in quali situazioni dobbiamo dare un risultato piuttosto che l'altro.
+* Anzichè poter decidere liberamente quale retta usare nel nostro Percettrone, ci viene richiesto di identificarne una
+che rispetti dei dati forniti.
+
+La domanda che ci poniamo è: come possiamo trasformare i dati che ci vengono forniti nei parametri della retta che verrà
+ usata dal percettrone? \
+Partiamo da un'idea semplice: se per ciascun elemento `[condizioni_meteo, numero_di_amici,
+decisione_andati_o_non_andati]` dello storico abbiamo già a disposizione il valore `decisione_andati_o_non_andati`.
+Ciò significa che possiamo confrontarlo con il risultato che ci viene fornito dal nostro Percettrone. \
+Chiameremo la misura di questo confronto Errore del Percettrone da qui in avanti. Vogliamo che il nostro errore sia
+uguale a 0 quando il Percettrone da un risultato corretto secondo lo storico e che ci permetta di distinguere quando il
+Percettrone restituisce come risultato un Falso Positivo e quando restituisce un Falso Negativo. La tabella sottostante
+mostra i valori che useremo per l'Errore del Percettrone in base allo storico ed al risultato del Percettrone. \
+
+::: {.callout-important collapse=true icon=false}
+
+# Falsi Positivi e Negativi
+
+Abbiamo appena usato i termini Falso Positivo e Falso Negativo. Si tratta di due termini che fanno parte di un quartetto
+ di concetti collegati: Vero Positivo, Falso Positivo, Vero Negativo e Falso Negativo. \
+ Si tratta di termini utilizzati in una varietà di ambiti, tra cui l'informatico, il medico ed il chimico, e che
+ hanno le loro origini nella Statistica.
+ Vengono utilizzati per indicare il rapporto con la realtà dei risultati di sistemi o procedure che provano ad
+ "indovinare" o "predirre" un fatto. \
+Nel nostro caso, il Percettrone sta tentando di "indovinare" il risultato presente nello storico e può ottenere uno di 4
+ risultati:
+
+ | Storico | Percettrone | Risultato |
+|--------|--------|--------|
+| True   | True   | Vero Positivo      |
+| True   | False  | Falso Positivo      |
+| False  | False  | Vero Negativo      |
+| False  | True   | Falso Negativo     |
+
+:::
+
+| Storico | Percettrone | Errore del Percettrone |
+|--------|--------|--------|
+| True   | True   | 0      |
+| True   | False  | 1      |
+| False  | False  | 0      |
+| False  | True   | -1     |
+
+: Valori desiderati per l'Errore del Percettrone {.striped .hover}
+
+Per ottenere un risultato di questo tipo nel calcolo del nostro errore necessitiamo di trasformare i valori `True` e
+`False` rispettivamente nei numeri interi 1 e 0. Una volta fatto ciò la formula del nostro Errore diventa
+semplicemente:\
+$Errore = RisultatoStorico - RisultatoPercettrone$ \
+Il grafico sottostante mostra il comportamento del nostro Errore al variare dei risultati ottenuti dallo storico e dal
+Percettrone.
+
+::: {.callout-important collapse=true icon=false}
+
+# Convertire tra Booleani ed Interi in Python
+
+In Python possiamo convertire facilmente valori Booleani, ovverosia `True` e `False`, in numeri interi. Lo strumento che
+ si utilizza per fare ciò si chiama Type Casting e ci permette di convertire i valori da un tipo di dato ad un altro.\
+
+ ```default
+ x = True
+ print(x)
+ y = int(x)
+ print(y)
+ ```
+
+ Il codice qua sopra è un esempio di utilizzo del Type Casting: `int()` prende il dato fornito come argomento, ovvero
+ `x` e lo converte nel tipo desiderato, ovverosia un numero intero. \
+ Il Type Casting è possibile tra tutti i tipi "base" forniti da Python e per ciascuno esiste la corrispettiva funzione
+ di casting: `int()`, `float()`, `str()`, etc... \
+ In determinate circostanze, come nel codice sottostante, Python provvederà automaticamente ad usare il Type Casting
+ sui tuoi valori.\
+
+  ```default
+ x = 5
+ y = 2.2
+ z = x+y
+ print(z)
+ ```
+
+:::
+```{=html}
+<div id="introError" class="visual-container">
+  <div id="graphError" class="graph-plot"></div>
+  <div class="controls-box controls-arrange4">
+      <label class="slider-control">
+        a:
+        <input id="w1-slider" class="slider-range"
+               type="range"
+               min="-2"
+               max="2"
+               step="0.1"
+               value="1">
+        <span id="w1-value" class="slider-value">1.0</span>
+      </label>
+      <label class="slider-control">
+        b:
+        <input id="w2-slider" class="slider-range"
+               type="range"
+               min="-2"
+               max="2"
+               step="0.1"
+               value="1">
+        <span id="w2-value" class="slider-value">1.0</span>
+      </label>
+      <label class="slider-control">
+        c:
+        <input id="b-slider" class="slider-range"
+               type="range"
+               min="-8"
+               max="8"
+               step="0.2"
+               value="0">
+        <span id="b-value" class="slider-value">0.0</span>
+      </label>
+      <button id="toggle-points" class="custom-button">Cambia Punto</button>
+  </div>
+  <div class="controls-box controls-arrange4">
+      <p class="equation-display">
+        Equazione della Retta:
+        <strong id="equation">x + y = 0</strong>
+      </p>
+      <p class="equation-display">
+        Valore Calcolato dal Percettrone:
+        <strong id="equationPerceptron"> </strong>
+      </p>
+      <p class="equation-display">
+        Valore Preso dallo Storico:
+        <strong id="equationHistory"> </strong>
+      </p>
+      <p class="equation-display">
+        Errore:
+        <strong id="equationError"> </strong>
+      </p>
+  </div>
+</div>
+```
+
+## Formula di Aggiornamento
+
+Ora che sappiamo come calcolare l'Errore, dobbiamo trovare un modo per modificare i parametri della nostra retta in modo
+ da correggerne il risultato. In modo simile a come hai sperimentato con i grafici interattivi, dobbiamo essere in grado
+  di modificare l'inclinazione e la posizione della nostra retta. Introduciamo dunque due concetti matematici necessari
+  per ottenere questo risultato: la traslazione e la rotazione delle rette. \
+
+::: {.callout-important collapse=true icon=false}
+
+# Traslazione di una Retta
+
+Traslare una retta significa spostarla nel piano senza modificarne l'inclinazione. Prendi ad esempio le seguenti
+rette:
+
+1. $x + y - 1 = 0$
+2. $x + y - 3 = 0$
+3. $2x + 2y - 2$
+4. $2x + 2y - 6$
+
+Tutte queste rette hanno la stessa pendenza, calcolabile con la formula $m = a/b$. Inoltre, come mostrato nel video
+sottostante, possiamo variare il valore di $c$ da $-1$ a $-3$ traslare la retta numero 1 nel piano fino a trasformarla
+nella retta numero 2. Noterai anche che le rette numero 1 e 3 e le rette numero 3 e 4 sono identiche, ma che, quando
+proviamo a traslarle la variazione di $c$ che applichiamo alla retta numero 3 per trasformarla nella retta numero 4 è il
+ doppio di quello usato precedentemente. \
+
+![Traslare rette nel piano](ComparazioneRette2.mp4)
+
+La necessità di variare maggiormente il valore di $c$ per le rette rosse deriva dal valore di $b$. La misura della
+traslazione di una retta lungo l'asse Y può infatti essere calcolato con la semplice formula: $q = c/b$ \
+Ne deriva che, maggiore il valore di $b$ meno influente sarà la variazione di $c$. \
+Variare il valore di $c$ non è il modo matematicamente corretto di eseguire la traslazione di una qualunque relazione
+(l'equazione della retta rappresenta una funzione, la quale è un tipo particolare di relazione), ma è una scorciatoia
+che funziona mentre manipoliamo esclusivamente le rette e di conseguenza ce lo faremo bastare.
+
+Immaginiamo ora di avere una retta $x + y - 1 = 0$. \
+Se riduciamo il valore del parametro $c$, ad esempio da -1 a -3, la nostra retta traslerà nel piano e si riposizionerà
+più in "alto" rispetto alla posizione iniziale, mentre se aumentiamo il valore di $c$, ad esempio da -1 a 1, la retta si
+ "abbasserà". \
+La conseguenza di alzare ed abbassare una retta traslandola in questo modo è quello che alcuni punti passano da essere
+"sopra" la retta ad essere "sotto" o viceversa. Ad esempio: \
+
+Per $x + y - 1 = 0$ : \
+I punti $(1,1)$ e $(2,2)$ sono "sopra" la retta. \
+Il punto $(0,0)$ è "sotto" la retta. \
+
+Per $x + y - 3 = 0$ : \
+Il punto $(2,2)$ è "sopra" la retta. \
+I punti $(0,0)$ e $(1,1)$ sono "sotto" la retta. \
+
+Per $x + y + 1 = 0$ : \
+I punti $(0,0)$, $(1,1)$ e $(2,2)$ sono tutti "sopra" la retta. \
+
+:::
+
+::: {.callout-important collapse=true icon=false}
+
+# Rotazione di una Retta
+
+Come hai già potuto sperimentare, modificare i valori dei parametri $a$ e $b$ permette di modificare l'inclinazione di
+una retta. Come seconda conferma di questo fatto considera la formula per il calcolo dell'inclinazione $m = a/b$. \
+
+Immaginiamo di avere una retta $x + y - 1 = 0$ ed un punto $(1,-2)$, il quale si posiziona "sotto" la retta.\
+Il nostro obbiettivo sarà ruotare la nostra retta in modo che il punto si trovi "sopra" la retta.\
+
+L'approccio più semplice per risolvere questo problema consiste nel modificare i valori di $a$ e $b$ usando i valori di
+$x$ e $y$ del punto. Se infatti usiamo: \
+$a \leftarrow a + x$\
+$b \leftarrow b + y$\
+La retta che abbiamo preso ad esempio diventa $2x - 1y - 1 = 0$. Rispetto a questa retta ruotata, il nostro punto $(1,
+-2)$ si trova effettivamente "sopra" la retta.\
+
+Questa operazione che abbiamo appena eseguito rappresenta il caso di un Falso Negativo, ovverosia un caso nel quale
+vogliamo ruotare la retta in modo che un punto "sotto" la retta passi ad essere "sopra" la retta. Prendiamo ora in
+considerazione il caso opposto: il Falso Positivo.\
+
+Immaginiamo di avere una retta $x + y - 1 = 0$ ed un punto $(2,3)$, il quale si trova "sopra" la retta. Ci poniamo il
+problema di ruotare la retta in modo che il nostro punto passi da essere "sopra" ad essere "sotto". Proviamo ad usare
+l'operazione opposta rispetto al caso precedente: \
+$a \leftarrow a - x$\
+$b \leftarrow b - y$\
+La retta che abbiamo preso ad esempio diventa $3x - 2y - 1 = 0$. Rispetto a questa retta ruotata, il nostro punto $(2,
+3)$ si trova effettivamente "sotto" la retta.\
+
+La rotazione di una qualunque relazione (la retta è una funzione, un tipo particolare di relazione) è un problema
+matematico con delle soluzioni più corrette e complesse del semplice manipolare i valori di $a$ e $b$, ma questa
+scorciatoia che abbiamo trovato è uno strumento sufficiente per i nostri scopi.
+
+:::
+
+Poniamo di avere un Percettrone che rappresenta la retta $2x + y - 10 = 0$ e il seguente elemento nello storico fornito
+dal problema: `[2, 5, True]`, corrispondente ad un meteo piovoso, 5 amici disponibili ad andare e la decisione presa di
+ andare alla Sagra del Formaggio. \
+
+Calcoliamo l'Errore del Percettrone:\
+
+* Sostituiamo in $2x + y - 10 > 0$ il punto $(2,5)$, ottenendo $2*2 + 5 - 10 > 0$, ovverosia $-1 > 0$. Siccome la
+disequazione è falsa ne segue che il Percettrone determina di non andare alla sagra, ossia $risultatoPercettrone = 0$.
+* $Errore = risultatoStorico - risultatoPercettron = 1 - 0 = 1$
+
+Vogliamo ora ruotare e traslare la retta rappresentata dal nostro Percettrone in modo da correggere il suo errore.\
+Proviamo ad utilizzare questo procedimento:
+
+* $a \leftarrow a + Errore * x$
+* $b \leftarrow b + Errore * y$
+* $c \leftarrow c + Errore$
+
+Ed applichiamolo alla nostra retta: \
+
+* $a \leftarrow 2 + 1 * 2$
+* $b \leftarrow 1 + 1 * 5$
+* $c \leftarrow -10 + 1$
+
+Otteniamo quindi i parametri di una nuova retta, ovverosia $a = 6$, $b = 6$ e $c = -9$. Controlliamo se questo
+procedimento ha corretto l'errore precedente. Ricalcoliamo l'Errore del Percettrone: \
+
+* Sostituiamo in $6x + 6y - 9 > 0$ il punto $(2,5)$, ottenendo $6*2 + 5*5 - 8 > 0$, ovverosia $29 > 0$. Siccome la
+disequazione è vera ne segue che il Percettrone determina di andare alla sagra, ossia $risultatoPercettrone = 1$.\
+* $Errore = risultatoStorico - risultatoPercettron = 1 - 1 = 0$
+
+Ripetiamo questa operazione per un'altro elemento dello storico, ad esempio: `[1,2,False]`.\
+
+:::{.callout-warning icon=false}
+
+# ESERCIZIO : Prova Te a Fare i Calcoli
+
+Prova a fare te i calcoli necessari per l'elemento dello storico `[1,2,False]` e specificatamente il calcolo
+dell'Errore e dell'aggiornamento dei parametri.\
+Come parametri della retta, utilizza i valori che abbiamo appena calcolato, ovverosia $a = 6$, $b = 6$ e $c = -9$.\
+Una volta finito, puoi confrontare il tuo procedimento ed i tuoi risultati con quelli nel blocco sottostante, il cui
+titolo è "Calcolo Errore ed Aggiornamento Parametri".
+
+```{=html}
+<div class="notes-area">
+  <label for="my-notes0"><strong>I tuoi appunti:</strong></label>
+
+  <textarea
+    id="my-notes0"
+    placeholder="Scrivi qui i tuoi appunti..."
+  ></textarea>
+
+  <p id="save-status0">Appunti salvati automaticamente.</p>
+</div>
+<style>
+.notes-area {
+  margin: 20px 0;
+}
+
+.notes-area textarea {
+  display: block;
+  width: 100%;
+  min-height: 100px;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  resize: vertical;
+  font-family: inherit;
+  font-size: 1rem;
+  background-color: var(--bs-body-bg);
+  color: var(--bs-body-color);
+}
+
+#save-status0 {
+  font-size: 0.8rem;
+  color: gray;
+  margin-top: 5px;
+}
+</style>
+```
+:::
+
+:::{.callout-note icon=false collapse=true}
+
+# Calcolo Errore ed Aggiornamento Parametri
+
+Calcoliamo l'Errore del Percettrone:
+
+* Sostituiamo in $6x + 6y - 9 > 0$ il punto $(1,2)$, ottenendo $6*1 + 6*2 - 9 > 0$, ovverosia $9 > 0$. Siccome la
+disequazione è vera ne segue che il Percettrone determina di andare alla sagra, ossia $risultatoPercettrone = 1$.
+* $Errore = risultatoStorico - risultatoPercettron = 0 - 1 = -1$
+
+Modifichiamo i parametri della retta: \
+
+* $a \leftarrow 6 - 1 * 1$
+* $b \leftarrow 6 - 1 * 2$
+* $c \leftarrow -9 - 1$
+
+:::
+
+Eseguendo i calcoli, otteniamo i nuovi parametri: $a = 5$, $b = 4$ e $c = -10$. Verifichiamo abbiano corretto l'errore.
+
+* Sostituiamo in $5x + 4y - 10 > 0$ il punto $(1,2)$, ottenendo $5*1 + 4*2 - 10 > 0$, ovverosia $3 > 0$. Siccome la
+disequazione è vera ne segue che il Percettrone determina di andare alla sagra, ossia $risultatoPercettrone = 1$.
+* $Errore = risultatoStorico - risultatoPercettron = 0 - 1 = -1$
+
+Sembra che abbiamo incontrato un problema con il nostro procedimento: la correzione applicata con il primo valore è
+troppo grande ed impedisce alla successiva correzione di essere efficace. Correggere questo difetto sarà il nostro
+ultimo passo prima di poter implementare un Percettrone che "impari" da solo.
+
+## Addestrare un Percettrone
+
+Dobbiamo dunque trovare un modo per rendere l'aggiornamento del nostro Percettrone progressivo, ovvero trovare un modo
+per ridurre la "quantità" dell'aggiornamento. Prendiamo ad esempio la formula di aggiornamento del parametro $a$.\
+
+$a \leftarrow a + Errore * x$\
+
+Nel quale, la "quantità" dell'aggiornamento è $Errore * x$. \
+Per limitare questa "quantità" uno dei metodi più semplici è moltiplicarla per un valore reale $\eta$ tale per cui $0 <
+\eta <1$. Le nostre formule di aggiornamento diventerebbero dunque: \
+
+* $a \leftarrow a + \eta * Errore * x$
+* $b \leftarrow b + \eta * Errore * y$
+* $c \leftarrow c + \eta * Errore$
+
+Il valore $\eta$ è noto come Rateo di Apprendimento (o più comunemente, learning rate) ed il suo specifico valore può
+essere scelto da te. Se tale valore sarà sufficientemente piccolo (ad esempio $\eta = 0.05$) impedirà al problema che
+abbiamo trovato per gli aggiornamenti di presentarsi. \
+
+```quizdown
+## Qual'è la conseguenza di scegliere un valore di $\eta$ troppo piccolo?
+
+- [x] La retta si traslerà e ruotera poco e dovremo addestrare il Percettrone su più elementi.
+> Avere un valore troppo piccolo di $\eta$ significa che ciascun aggiornamento ruoterà e traslerà la retta di poco. La
+conseguenza di ciò è il fatto che avremo bisogno di aggiornarla più volte e quindi di addestrare il Percettrone con più
+elementi dello storico. Questo influenza anche il tempo necessario per raggiungere la retta corretta.
+- [ ] La retta si ruoterà e traslerà nella direzione sbagliata, invertendo il "sopra" ed il "sotto" della retta
+> Il valore di $\eta$ influenza il modo in cui la retta si sposta nel piano, ma non modificherà mai la direzione della
+traslazione o della rotazione. La quantità di spostamento è l'unico fattore che aumenta/diminuisce al
+crescere/decrescere di $\eta$.
+- [ ] La retta non verrà traslata o ruotata, risultando in un Percettrone non addestrabile.
+> L'unico caso in cui la retta smetterebbe di ruotare o traslare è se $\eta = 0$. Abbiamo precedentemente definito
+$\eta$ specificando che $0 < \eta < 1$. Un valore abbastanza piccolo di $\eta$ ridurrebbe effettivamente questo
+spostamento a valori molto piccoli, ma mai esattamente 0.
+```
+
+Prova dunque ad utilizzare un percettrone addestrabile per risolvere il problema della Tradizionale Gita alla Sagra del
+Formaggio.
+
+::: {.callout-warning icon=false collapse=true}
+
+# La Tradizionale Gita alla Sagra del Formaggio
+
+Marco ed i suoi amici hanno una tradizione: tutti gli anni si recano ad una Sagra del Formaggio locale. Ovviamente
+"tutti gli anni" non è esattamente corretto: alcuni anni piove ed altri anni vari impegni impediscono al gruppo di
+trovarsi. \
+
+Marco ha tenuto traccia ciascun anno delle condizioni meteo il giorno della sagra, il numero di suoi amici disponibili e
+ se il gruppo sia andato o meno alla Sagra del Formaggio. Questo storico lo ha tenuto su un file sul suo computer,
+usando il formato `[condizioni_meteo, numero_di_amici, decisione_andati_o_non_andati]`. \
+Nello specifico, le condizioni meteo sono espresse in una scala da 0 a 5, con 0 che equivale ad un intenso temporale e 5
+ che corrisponde ad un cielo limpido, il numero di amici è espresso con un numero intero e la decisione presa, ovverosia
+  se il gruppo sia andato oppure no, è espressa come `True` o `False`.
+
+Marco vuole provare a prevedere se quest'anno la tradizione della Sagra del Formaggio verrà mantenuta e per fare ciò ci
+chiede di scrivere un programma che, preso in considerazione lo storico, determini se quest'anno il gruppo andrà o meno
+.\
+
+Per creare questo programma, implementa un Percettrone che sia in grado di aggiornarsi ed utilizza lo storico per
+addestrarlo a prevedere se Marco andrà con i suoi amici alla Sagra del Formaggio.
+
+:::
+
+:::{.callout-important icon=false collapse=true}
+
+# Le Capacità del Percettrone Addestrabile
+
+Ricorda che il Percettrone Addestrabile deve avere le seguenti capacità:
+
+* Rappresentare una retta con parametri `a`, `b` e `c`
+* Valutare se un punto sia "sopra" o "sotto" la retta.
+* Venire addestrato sulla base di un singolo input `[numeroAmici, condizioniMeteo,risultato]` dallo storico.
+
+In particolare il processo di addestramento segue questi passaggi:
+
+1. Prende in input un elemento dallo storico
+2. Il Percettrone valuta in input e determina il proprio risultato
+3. Calcola l'errore
+4. Aggiorna i parametri `a`, `b` e `c` in base ai valori di `x` e `y` dallo storico, il valore dell'errore ed il Rateo
+di Apprendimento.
+
+:::
+
+:::{.callout-important icon=false collapse=true}
+
+# Generare i dati in input
+
+Per generare dati in input puoi utilizzare: \
+`import sagraFormaggio as sF` \
+
+Il quale offre le seguenti funzioni per generare i dati in input:\
+
+*`sF.genMeteo()`, genera un valore da 0 a 5 per rappresentare il meteo.\
+*`sF.genAmici()`, genera un numero da 0 a 10 per rappresentare il numero di amici.\
+*`sF.genElemento()`, genera un singolo elemento dello storico: una lista contenente `[numeroAmici, condizioniMeteo,
+risultato]`.\
+*`sF.genStorico()`, genera una lista contenente 50 elementi dello storico.\
+*`sF.genStorico(numeroElementi)`, genera una lista contenente il numero specificato di elementi dello storico.\
+
+:::
+
+
+<iframe
+  src="../../jupyterlite/repl/index.html?toolbar=1&kernel=python"
+  width="100%"
+  height="500">
+</iframe>
+
+:::{.callout-important icon=false collapse=true}
+
+# Scarica il tuo lavoro prima di continuare
+
+Nella Toolbar posizionata nella parte superiore della console che hai usato per affrontare il problema è presente un
+tasto Download per scaricare il codice da te scritto. \
+Il codice verrà altrimenti cancellato. \
+
+:::
+
+[Vai alla Prossima Lezione →](../4_FunzioniAttivazione/lec4.qmd)
+
+[⟵ Ritorna all'Elenco delle Lezioni](../0_Intro/lessonsIndex.qmd)

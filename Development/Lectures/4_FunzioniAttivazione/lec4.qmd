@@ -1,0 +1,347 @@
+---
+title: "Funzioni di Attivazione"
+filters:
+  - quizdown
+format:
+    html:
+        include-in-header:
+            text: |
+                <script src="../../jsAssets/plotly.js"></script>
+                <script src="../../jsAssets/introToDistance.js"></script>
+                <script src="../../jsAssets/introToActivation_complete.js"></script>
+---
+
+## Oltre la Classificazione
+
+Fino ad adesso abbiamo preso in considerazione varie versione del problema della Sagra del Formaggio. Come sai già, si
+tratta di un Problema di Classificazione Binaria e di un Problema di Separazione Lineare in quanto può essere risolto
+identificando la retta che separa gli input corrispondenti ad "andare alla sagra" da quelli che corrispondono a "non
+andare alla sagra". \
+
+In questa lezione proveremo a modificare il Percettrone per far sì che possa risolvere nuovi tipi di problemi.
+In particolare, cercheremo di risolvere problemi che non ci richiedano di distinguere nettamente tra due risultati, ma
+bensì che ci chiedano di fornire la probabilità che qualcosa accada. \
+L'esempio che useremo è:\
+
+::: {.callout-warning icon=false}
+
+# PROBLEMA: Semplici Previsioni Meteorologiche
+
+Un gruppo di studenti con la passione per la meteorologia si è organizzato in modo che ogni mattina, prima di scuola,
+ vengano raccolti i seguenti dati:
+
+* Umidità relativa: una misura di quanto vapore acqueo sia presente nell'aria. Normalmente espresso da un numero reale
+tra 0 e 1
+* Copertura Nuvolosa: una misura della porzione di cielo nascosta dalle nuvole. Normalmente espressa in ottavi,
+ovverosia un numero intero da 0 a 8.
+
+Gli studenti hanno raccolto questi dati per mesi, segnando giorno per giorno sia i valori delle misurazioni, sia se
+durante la mattinata abbia piovuto o meno. Dopo tutto questo lavoro, vorrebbero un programma che inserite le misurazioni
+della mattina restituisca la probabilità che piova. \
+Si rivolgono a te per lo sviluppo di questo programma.
+
+:::
+
+::: {.callout-important icon=false collapse=true}
+
+# Cosa è una Probabilità
+
+Una probabilità è un valore numerico assegnato ad un qualche tipo di evento od avvenimento. \
+La probabilità di un evento è un numero reale compreso tra 0 e 1. \
+Un evento con probabilità 0 è impossibile, ovvero non può accadere. \
+Un evento con probabilità 1 è certo, ovverosia accade sicuramente. \
+Un evento con probabilita $\frac{n}{m}$, avviene $n$ volte su $m$. \
+
+Spesso le probabilità vengono espresse anche con $n\%$, con $n$ un numero reale tra 0 e 100. \
+In questo caso, l'evento avviene $n$ volte su 100. \
+
+Noi esprimeremo le probabilità con numeri tra 0 e 1.
+:::
+
+Come puoi osservare, la richiesta che il nostro programma restituisca come risultato una probabilità significa che non
+possiamo usare il nostro Percettrone senza prima modificare il modo in cui determina il proprio risultato. \
+
+Riprendiamo brevemente il processo di valutazione di un input che usiamo nel nostro Percettrone.
+
+0. Ricevere dati in input, ovverosia la coppia `x`, `y`
+1. Calcolare `prodotto_x = a * x` e `prodotto_y = b * y`
+2. Calcolare `somma_prodotti = prodotto_x + prodotto_y + c`
+3. Computare `somma_prodotti > 0`, il cui risultato è `True` oppure `False`
+4. Restituire il risultato
+
+![Valutazione di un input da parte di un Percettrone](SimplePerceptron_ManimCE_v0.21.0.png)
+
+Se vogliamo adattare il nostro Percettrone al calcolo della probabilità che piova, possiamo iniziare modificando il
+passaggio numero 3, che trasforma la somma dei prodotti in un vero e proprio risultato. \
+Attualmente utilizziamo il confronto `>0` come operazione per ricavare il risultato, quindi se trovassimo una diversa
+operazione che restituisce un numero tra 0 e 1 sulla base della somma dei prodotti potremmo risolvere il problema. \
+
+Per trovare una operazione adatta dobbiamo reimmaginare quale sia il ruolo della nostra retta in questo problema.
+Sappiamo che la nostra retta potrà avere dei punti "sopra" e dei punti "sotto" di essa, dato che una retta divide sempre
+ il piano in due semipiani. Sappiamo anche che i punti tali per cui `somma_prodotti == 0` sono punti sulla retta.
+ Partiamo dunque decidendo quale probabilità dovrà essere assegnata ad un punto sulla retta.\
+  Siccome alcuni punti dovranno poter stare "sopra" la retta ed altri dovranno stare "sotto" è ragionevole pensare che
+  si possa assegnare ad i punti sulla retta un valore "a metà" tra quelli possibili, ad esempio `50%`, il quale equivale
+  a `0.5`. \
+Se decidiamo che quando `somma_prodotti == 0` il risultato deve essere `0.5`, ci rimane solo da determinare il principio
+ secondo il quale misuriamo quanto maggiore o minore di `0.5` debba essere il risultato di punti "sopra" o "sotto" la
+ retta. Una scelta semplice da considerare può essere la misura della distanza del punto dalla retta, come mostrato nel
+ grafico sottostante.\
+
+```{=html}
+<div id="introDistance" class="visual-container">
+  <div id="graphDistance" class="graph-plot"></div>
+  <div class="controls-box controls-arrange4">
+      <label class="slider-control">
+        a:
+        <input id="w1-slider" class="slider-range"
+               type="range"
+               min="-2"
+               max="2"
+               step="0.1"
+               value="1">
+        <span id="w1-value">1.0</span>
+      </label>
+      <label class="slider-control">
+        b:
+        <input id="w2-slider" class="slider-range"
+               type="range"
+               min="-2"
+               max="2"
+               step="0.1"
+               value="1">
+        <span id="w2-value">1.0</span>
+      </label>
+      <label class="slider-control">
+        c:
+        <input id="b-slider" class="slider-range"
+               type="range"
+               min="-8"
+               max="8"
+               step="0.2"
+               value="0">
+        <span id="b-value">0.0</span>
+      </label>
+      <button id="toggle-points" class="custom-button">Cambia Punto</button>
+  </div>
+  <div class="controls-box controls-arrangeSquare">
+      <p class="equation-display">
+        Equazione della Retta:
+        <strong id="equation">x + y = 0</strong>
+      </p>
+      <p class="equation-display">
+        Posizione del Punto (\(x_p\) , \(y_p\)):
+        <strong id="equationPoint">(,)</strong>
+      </p>
+      <p class="equation-display">
+        Valore della distanza (\(\frac{|ax_p + by_p + c|}{\sqrt{a^2+b^2}}\)):
+        <strong id="equationDistance"> </strong>
+      </p>
+      <p class="equation-display">
+        \(ax_p + by_p + c\) =
+        <strong id="equationProbability"> </strong>
+      </p>
+  </div>
+</div>
+```
+
+Osserviamo però due dettagli:
+
+1. Quando calcoliamo la distanza di un punto dalla retta, il termine $\sqrt{a^2+b^2}$ al denominatore non dipende dal
+punto stesso, ma è calcolato unicamente sulla base dei parametri della retta. Possiamo considerare dunque di
+semplificare la nostra formula eliminando questo denominatore, il quale ha un valore costante fintanto che manteniamo la
+ medesima retta.
+2. Il valore della distanza di un punto dalla retta è sempre positivo, ma noi vogliamo poter distinguere quando un
+valore sia "sotto" e quando sia "sopra" la retta. Per poter fare ciò possiamo rimuovere il valore assoluto dalla
+formula, permettendo quindi al suo valore di essere negativo.
+
+Integrando queste due osservazioni alla formula della distanza\
+$d = \frac{|ax_p + by_p + c|}{\sqrt{a^2+b^2}}$ \
+otteniamo \
+$d_{modificata} = ax_p + by_p + c$ \
+
+Noterai che questa nuova formula corrisponde esattamente alla somma dei prodotti già usata nel nostro percettrone e
+potresti pensare che tutto questo lavoro sia stato una perdita di tempo. \
+Tuttavia, questo procedimento ci permette di affermare che questa somma di prodotti sia una approssimazione della
+distanza di un punto dalla retta adatta ai nostri scopi. \
+
+Rimane tuttavia un ultimo quesito da risolvere: come trasformare questa somma di prodotti in un valore da 0 a 1? \
+Ci serve dunque una operazione che prenda la nostra somma di prodotti, un numero reale che può variare tra $-\infty$ e
+$+\infty$, e la trasformi un numero compreso tra 0 e 1. \
+In Machine Learning, la branca dell'Informatica che si occupa delle tecniche ed algoritmi in grado di "imparare" dai
+dati, esistono già una serie di funzioni utilizzate nei neuroni artificiali per manipolare valori in questo modo. Il
+loro nome è Funzioni di Attivazione.
+
+## Funzioni di Attivazione
+
+Stiamo dunque cercando una Funzione di Attivazione che si adatti alle nostre necessità. Approfitteremo di questa
+occasione per vedere una serie di Funzioni di Attivazioni particolarmente utilizzate ed alla fine di questa sezione ne
+sceglieremo una che generi un numero tra 0 e 1 come risultato. \
+
+```{=html}
+<div id="introActivation" class="visual-container">
+  <div id="graphActivation" class="graph-plot"></div>
+  <div class="header-dropdown">
+      <label for="function-choice">Scegli una Funzione di Attivazione:</label>
+      <select id="function-choice" class="graph-dropdown">
+          <option value="step">Attivazione Step</option>
+          <option value="linear">Attivazione Lineare</option>
+          <option value="sigmoid">Attivazione Sigmoide</option>
+          <option value="tanh">Attivazione Tangente Iperbolica</option>
+          <option value="relu">Attivazione ReLU</option>
+      </select>
+  </div>
+</div>
+```
+
+:::{.callout-tip .activation-callout icon=false}
+
+<p id="function-description">
+  Select a function to see its description.
+</p>
+:::
+
+```quizdown
+## Quale Funzione di Attivazione sceglieresti se l'output deve essere una probabilità?
+
+- [x] Attivazione Sigmoide
+> La Funzione Sigmoide produce un risultato tra 0 e 1 e le probabilità sono espresse anch'esse come numeri tra 0 e 1.
+- [ ] Attivazione Lineare
+> Le probabilità sono espresse come numeri tra 0 e 1. La Funzione di Attivazione Lineare può dare risultati sia negativi
+, sia molto maggiori di 1.
+- [ ] Attivazione ReLU
+> Le probabilità sono espresse come numeri tra 0 e 1. La Funzione di Attivazione ReLU non può dare risultati minori di
+0, ma può dare risultati molto maggiori di 1.
+- [ ] Attivazione Tangente Iperbolica
+> Le probabilità sono espresse come numeri tra 0 e 1. La Funzione di Attivazione Tangente Iperbolica può dare risultati
+tra -1 e 1.
+```
+
+Fino ad adesso ci siamo sempre riferiti al nostro algoritmo con il termine Percettrone, ma una volta sostituita la
+Funzione di Attivazione il termine più corretto con cui chiamarlo sarà Neurone Artificiale. \
+Avendo quindi scelto una Funzione di Attivazione adatta al nostro problema, possiamo definire i passaggi che il nostro
+neurone utilizzerà per valutare i dati in input: \
+
+0. Ricevere dati in input, ovverosia la coppia `x`, `y`
+1. Calcolare `prodotto_x = a * x` e `prodotto_y = b * y`
+2. Calcolare `somma_prodotti = prodotto_x + prodotto_y + c`
+3. Calcolare il risultato usando la Funzione di Attivazione e la somma dei prodotti
+4. Restituire il risultato
+
+Un'altro aspetto che dobbiamo rivalutare quando cambiamo la Funzione di Attivazione è la formula con cui calcoliamo
+l'Errore del Neurone. Ad esempio, per una funzione che restituisce un numero reale possiamo usare: \
+
+$$
+\text{Errore} = \text{RisultatoAspettato} - \text{RisultatoDelNeurone}
+$$
+
+Dove $\text{RisultatoAspettato}$ è il risultato corretto per un determinato input. Nel nostro esempio delle previsioni
+meteorologiche, il suo valore è $0$, se la mattina in cui i dati sono stati raccolti non ha piovuto, o $1$, se invece ha
+ piovuto. \
+
+:::{.callout-note icon=false collapse=true}
+
+# Rivedendo l'addestramento
+
+Una volta stabilito come calcolare l'Errore del Neurone, non abbiamo bisogno di modificare il processo di addestramento
+ulteriormente.\
+
+Tuttavia rivediamo qua i passaggi di questo processo, che ci permette di prendere i dati di un giorno nel quale sappiamo se ha piovuto o meno per "insegnare" al Neurone
+Artificiale a stimare la probabilità che piova. \
+
+0. Prende in input un elemento dallo storico
+1. Il Neurone valuta l'input e determina la propria stima
+2. Calcola l'errore
+3. Aggiorna i parametri `a`, `b` e `c` in base ai valori di `x` e `y` dallo storico, il valore dell'errore ed il Rateo
+di Apprendimento.
+
+Ci ricordiamo anche le formule per aggiornare i parametri del Neurone Artificiale:\
+
+* $a \leftarrow a + \eta * Errore * x$
+* $b \leftarrow b + \eta * Errore * y$
+* $c \leftarrow c + \eta * Errore$
+
+Ricordiamo che $\eta$ è il Rateo di Apprendimento del Neurone Artificiale, un valore che determina quanto velocemente il
+ nostro algoritmo "impara".
+
+:::
+
+Ora che abbiamo apportato queste modifiche e trasformato il nostro Percettrone in un Neurone Artificiale, siamo pronti
+ad affrontare il problema che abbiamo introdotto all'inizio di questa lezione. Prova dunque ad implementare un neurone
+artificiale che utilizzi una funzione di attivazione appropriata per il problema.
+
+::: {.callout-warning icon=false collapse=true}
+
+# PROBLEMA: Semplici Previsioni Meteorologiche
+
+Un gruppo di studenti con la passione per la meteorologia si è organizzato in modo che ogni mattina, prima di scuola,
+ vengano raccolti i seguenti dati:
+
+* Umidità relativa: una misura di quanto vapore acqueo sia presente nell'aria. Normalmente espresso da un numero reale
+tra 0 e 1
+* Copertura Nuvolosa: una misura della porzione di cielo nascosta dalle nuvole. Normalmente espressa in ottavi,
+ovverosia un numero intero da 0 a 8.
+
+Gli studenti hanno raccolto questi dati per mesi, segnando giorno per giorno sia i valori delle misurazioni, sia se
+durante la mattinata abbia piovuto o meno. Dopo tutto questo lavoro, vorrebbero un programma che inserite le misurazioni
+della mattina restituisca la probabilità che piova. \
+Si rivolgono a te per lo sviluppo di questo programma.
+
+:::
+
+:::{.callout-important icon=false collapse=true}
+
+# Generare i dati in input
+
+Per generare dati in input puoi utilizzare: \
+`import meteoDati as mD` \
+
+Il quale offre le seguenti funzioni per generare i dati in input:\
+
+* `mD.genUmidita()`, genera un valore reale da 0 a 1 per rappresentare l'umidità dell'aria.
+* `mD.genCopertura()`, genera un numero intero da 0 a 8 per rappresentare la copertura nuvolosa.
+* `mD.genDatiGiornata`, genera i dati raccolti per una singola giornata: una lista contenente `[umidita,
+copertura, risultato]`.
+* `mD.genMultipleGiornate()`, genera una lista contenente dati corrispondenti a 30 giornate. Ciascuna giornata è
+rappresentata da una lista contenente `[umidita, copertura, risultato]`.
+* `mD.genMultipleGiornate(numeroGiornate)`, genera una lista contenente dati di un numero di giornate pari al numero
+specificato.
+
+:::
+
+:::{.callout-important icon=false collapse=true}
+
+# Utilizzare le funzioni di attivazione
+
+Ti vengono messe a disposizione le implementazioni delle funzioni di attivazione che abbiamo visto durante questa
+lezione. Per accedervi, puoi utilizzare: \
+`import neuroneUtils as activ` \
+
+Così facendo, potrai utilizzare:
+* `activ.attivazioneSigmoide(x)`, che calcola la sigmoide di `x`.
+* `activ.attivazioneStep(x)`, che implementa l'attivazione step usata dal percepttrone.
+* `activ.attivazioneLineare(x)`, che implementa l'attivazione lineare calcolata su `x`.
+* `activ.attivazioneTangenteIperbolica(x)`, che calcola la tangente iperbolica di `x`.
+* `activ.attivazioneReLU(x)`, che calcola la ReLU di `x`.
+
+:::
+
+<iframe
+  src="../../jupyterlite/repl/index.html?toolbar=1&kernel=python"
+  width="100%"
+  height="500">
+</iframe>
+
+:::{.callout-important icon=false collapse=true}
+
+# Scarica il tuo lavoro prima di continuare
+
+Nella Toolbar posizionata nella parte superiore della console che hai usato per affrontare il problema è presente un
+tasto Download per scaricare il codice da te scritto. \
+Il codice verrà altrimenti cancellato. \
+
+:::
+
+[Vai alla Prossima Lezione →](../5_NeuroneArtificiale/lec5.qmd)
+
+[⟵ Ritorna all'Elenco delle Lezioni](../0_Intro/lessonsIndex.qmd)

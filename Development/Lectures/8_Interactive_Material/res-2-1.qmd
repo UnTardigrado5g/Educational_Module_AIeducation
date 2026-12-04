@@ -1,0 +1,12 @@
+---
+title: "Immagine #1"
+---
+
+## Immagine : I Concetti di "Sopra" e "Sotto" una Retta
+
+Questa immagine introduce l'idea che il "sopra" ed il "sotto" la retta siano due semipiani dello spazion 2-dimensionale
+identificati dalla retta stessa e dalla sua equazione.
+
+![Rette simili con diverse equazioni](../2_Perceptron/ComparazioneRette_ManimCE_v0.21.0.png)
+
+[Ritorna all'elenco dei materiali](resourceIndex.qmd)

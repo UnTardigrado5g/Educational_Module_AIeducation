@@ -1,0 +1,82 @@
+---
+title: "Esercizio di Programmazione #2"
+---
+
+## Esercizio di Programmazione : La Sagra del Formaggio usando un Percettrone
+
+In questo esercizio, il problema della sagra del formaggio viene ri-affrontato usando lo strumento di un percettrone
+pre-implementato. \
+
+::: {.callout-warning icon=false collapse=true}
+
+# Il Ritorno alla Sagra del Formaggio
+
+Supponi che si stia avvicinando il weekend e che tu abbia sentito parlare di una sagra del formaggio nella tua città.
+Immagina di star considerando di andare a questa sagra con i tuoi amici. \
+
+Per decidere se andare o meno potresti considerare i seguenti fattori:
+* Le condizioni meteo il giorno della sagra ( ad esempio, espresse in una scala da 0 (cielo limpido) a 5 (temporale) )
+* Quanti dei tuoi amici verrebbero con te alla sagra
+
+Prova ad usare il Percettrone fornito per scegliere una retta che determini quali input restituiscono una decisione
+positiva (andare alla Sagra).
+
+:::
+
+:::{.callout-important icon=false collapse=true}
+
+# Utilizzare il Percettrone
+
+Una versione del Percettrone ti è fornita attraverso la libreria `percettroneTest`. \
+Puoi aggiungere la libreria al tuo programma con: \
+`import percettroneTest as pt` \
+
+Questa versione del Percettrone è implementata nella forma di una Classe. Se non sai cosa significa, immagina una Classe
+ come una collezione di dati (`int`, `string`, `float`, etc... sono tipi di dato) legato ad una serie di funzioni specifiche,
+ chiamate metodi.\
+Questa implementazione offre 4 di questi metodi: \
+
+* `percettrone = pt.PercettroneTest(a,b,c)` : questo metodo, detto costruttore, crea una nuova istanza di Percettrone,
+ovvero una nuova collezione di dati indipendente da altre istanze create prima o dopo di essa. Ad esempio, se tu
+provassi con `p0 = PercettroneTest(1,1,0)` e `p1 = PercettroneTest(2,1,-1)`, `p0` e `p1` sarebbero due Percettroni
+distinti tra loro e tu potresti usarli indipendentemente l'uno dall'altro. Gli argomenti `a`, `b` e `c` sono i parametri
+ della retta che vuoi il Percettrone rappresenti
+* `percettrone.valutaPunto(x, y)` : questo metodo valuta il punto individuato dall'input `(x,y)` e restituisce `True` se
+tale punto sta "sopra" la retta oppure `False` nel caso stia "sotto".
+* `percettrone.modifica(a, b, c)` : questo metodo permette di fornire nuovi valori per `a`, `b` e `c`, ovverosia
+modificare il Percettrone perchè individui una nuova retta.
+* `percettrone.stampaEquazione()` : questo metodo stampa l'equazione della retta rappresentata dal Percettrone.
+* `percettrone.visualizza()` : questo metodo visualizza sul piano cartesiano la retta rappresentata dal Percettrone.
+
+:::
+
+:::{.callout-important icon=false collapse=true}
+
+# Generare i dati in input
+
+Per generare dati in input puoi utilizzare: \
+`import sagraFormaggio as sF` \
+Il quale offre le seguenti funzioni per generare i dati in input:
+
+* `sF.genMeteo()`, genera un valore da 0 a 5 per rappresentare il meteo.\
+* `sF.genAmici()`, genera un numero da 0 a 10 per rappresentare il numero di amici.\
+
+:::
+
+<iframe
+  src="../../jupyterlite/repl/index.html?toolbar=1&kernel=python&code=import%20numpy%20as%20np%3B%0Aimport%20matplotlib.pyplot%20as%20plt"
+  width="100%"
+  height="500">
+</iframe>
+
+:::{.callout-important icon=false collapse=true}
+
+# Scarica il tuo lavoro prima di continuare
+
+Nella Toolbar posizionata nella parte superiore della console che hai usato per affrontare il problema è presente un
+tasto Download per scaricare il codice da te scritto. \
+Il codice verrà altrimenti cancellato. \
+
+:::
+
+[Ritorna all'elenco dei materiali](resourceIndex.qmd)

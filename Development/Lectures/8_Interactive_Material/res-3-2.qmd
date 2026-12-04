@@ -1,0 +1,11 @@
+---
+title: "Animazione della Tralsazione delle Rette"
+---
+
+Questa animazione fa parte di una discussione più ampia sulla traslazione di rette nel piano ed il rapporto con i
+parametri dell'equazione della retta. \
+
+![Traslare rette nel piano](../3_Addestramento/ComparazioneRette2.mp4)
+
+[Ritorna all'elenco dei materiali](resourceIndex.qmd)
+

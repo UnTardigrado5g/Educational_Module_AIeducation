@@ -1,0 +1,12 @@
+{
+  "hash": "2a47299e62d7e9a471f2aeb5334d6fc2",
+  "result": {
+    "engine": "jupyter",
+    "markdown": "---\ntitle: \"Grafico di Separazione Lineare\"\njupyter: python3\n---\n\n## Modello di Classificazione Lineare\n\nIl grafico seguente mostra un iperpiano (linea) che separa nettamente due gruppi di dati.\n\n## Interactive Perceptron\n\n<div id=\"perceptron-demo\">\n\n  <svg id=\"graph\" viewBox=\"0 0 500 500\">\n    <!-- Graph will go here -->\n  </svg>\n\n  <label>\n    w₁:\n    <input\n      id=\"w1-slider\"\n      type=\"range\"\n      min=\"-2\"\n      max=\"2\"\n      step=\"0.1\"\n      value=\"1\"\n    >\n    <span id=\"w1-value\">1</span>\n  </label>\n\n</div>\n\n<script>\nconst svg = document.getElementById(\"graph\");\nconst slider = document.getElementById(\"w1-slider\");\nconst valueText = document.getElementById(\"w1-value\");\n\n// Coordinate conversion\nfunction toSVG(x, y) {\n  const sx = 250 + x * 40;\n  const sy = 250 - y * 40;\n  return [sx, sy];\n}\n\n// Draw axes\nsvg.innerHTML = `\n  <line x1=\"50\" y1=\"250\" x2=\"450\" y2=\"250\"\n        stroke=\"black\" />\n  <line x1=\"250\" y1=\"50\" x2=\"250\" y2=\"450\"\n        stroke=\"black\" />\n`;\n\n// Draw some points\nconst points = [\n  [-4, -3],\n  [-3, -1],\n  [-2, -2],\n  [2, 1],\n  [3, 3],\n  [4, 2]\n];\n\nfor (const [x, y] of points) {\n  const [sx, sy] = toSVG(x, y);\n\n  svg.innerHTML += `\n    <circle cx=\"${sx}\" cy=\"${sy}\" r=\"6\" />\n  `;\n}\n\n// Update the decision boundary\nfunction updateGraph() {\n\n  const w1 = Number(slider.value);\n\n  valueText.textContent = w1;\n\n  // Remove previous line\n  const oldLine = document.getElementById(\"decision-line\");\n  if (oldLine) {\n    oldLine.remove();\n  }\n\n  // y = -w1*x\n  const [x1, y1] = toSVG(-5, -w1 * (-5));\n  const [x2, y2] = toSVG(5, -w1 * 5);\n\n  svg.innerHTML += `\n    <line\n      id=\"decision-line\"\n      x1=\"${x1}\"\n      y1=\"${y1}\"\n      x2=\"${x2}\"\n      y2=\"${y2}\"\n      stroke=\"red\"\n      stroke-width=\"3\"\n    />\n  `;\n}\n\nslider.addEventListener(\"input\", updateGraph);\n\nupdateGraph();\n</script>\n\n",
+    "supporting": [
+      "graphTest_files\\figure-html"
+    ],
+    "filters": [],
+    "includes": {}
+  }
+}

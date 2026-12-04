@@ -1,0 +1,51 @@
+:root {
+  /* COLORS */
+  --color-primary: #D98236;
+  --color-primary-light: #FFF5EB;
+  --color-primary-border: #E8B98F;
+
+  --color-text-primary: #000000
+
+  --color-background: #FFFFFF;
+  --color-hover: #F5FAFF;
+
+  --color-accent: #356A8A;
+  --color-accent-light: #EDF4F8;
+
+  /* DIMENSIONS */
+  --width-full: 100%;
+  --width-graph: 600px;
+  --height-graph: 500px;
+
+  --width-graph-couple: 500px
+
+  /* SPACING */
+  --spacing-container: 30px;
+  --spacing-padding: 20px;
+  --spacing-elements: 12px;
+  --spacing-header-bottom: 20px;
+  --spacing-select-vertical: 6px;
+  --spacing-select-horizontal: 10px;
+
+  /* TYPOGRAPHY */
+  --font-size-label: 1.1rem;
+  --font-size-select: 1rem;
+  --font-weight-label: 600;
+  --font-weight-select: 500;
+
+  /* BORDERS AND CORNERS */
+  --border-container: 2px solid var(--color-primary);
+  --border-container-left: 4px solid var(--color-primary);
+  --border-controls: 2px solid var(--color-accent);
+  --border-element: 2px solid var(--color-accent);
+
+  --radius-container: 12px;
+  --radius-element: 7px;
+  --radius-graph: 8px;
+
+  /* EFFECTS */
+  --shadow-focus: 0 0 0 3px rgba(53, 106, 138, 0.2);
+  --transition-duration: 0.2s;
+  --transition-select: background-color var(--transition-duration),
+                       box-shadow var(--transition-duration);
+}

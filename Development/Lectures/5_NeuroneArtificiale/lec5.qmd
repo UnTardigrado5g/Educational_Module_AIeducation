@@ -1,0 +1,430 @@
+---
+title: "Il Neurone Artifciale"
+filters:
+  - quizdown
+format:
+    html:
+        include-in-header:
+            text: |
+                <script src="../../jsAssets/plotly.js"></script>
+                <script src="../../jsAssets/separazione.js"></script>
+                <script src="../../jsAssets/introToActivation_simple.js"></script>
+---
+
+## Riprendendo le fila
+
+Abbiamo iniziato questo percorso introducendo una semplice classe di problemi, ovvero i Problemi Linearmente Separabili,
+ ed abbiamo passo per passo introdotto concetti e strumenti che ci hanno permesso di affrontarli. \
+
+In questa lezione, il nostro obbiettivo è riprendere tutti gli elementi che conosciamo del Neurone Artificiale e
+riordinarle. Ciò sarà utile nelle prossime lezioni, quando avremo bisogno di utilizzare contemporaneamente più neuroni.
+Reintrodurremo concetti già visti e, per alcuni tra loro, introdurremo la nomenclatura utilizza comunemente in Machine
+Learning e Deep Learning.\
+
+:::{.callout-tip icon=false collapse=true}
+
+# Cosa sono Machine Learning e Deep Learning
+
+Potresti già sapere che ciascuna materia scolastica comprende una serie di sotto-argomenti o ambiti specifici. \
+Ad esempio, potresti sapere che in Matematica si possono distinguere ambiti come Aritemtica, Geometria, Algebra,
+Statistica, etc... \
+Allo stesso modo Informatica contiene una serie di sotto-argomenti, come: Programmazione, Sicurezza Informatica,
+Database, Reti, etc... \
+
+Machine Learning è uno di questi sotto-argomenti e tratta degli algoritmi e delle tecniche grazie alle quali un
+programma può "imparare" dai dati. Nello specifico, un algoritmo di Machine Learning riconosce schemi, pattern e
+relazioni tra i dati forniti e li utilizza per effettuare previsioni e prendere decisioni. \
+
+Deep Learning è una sotto-categoria del Machine Learning che tratta specificamente reti di Neuroni Artificiali ed il
+loro addestramento. Nelle prossime lezioni, vedremo come unire assieme multipli neuroni per costruire ed addestrare una
+rete. Molte delle Intelligenze Artificiali che potresti conoscere, ad esempio i chatbot come ChatGPT, Gemini e Claude,
+consistono in reti neurali costruite ed addestrate utilizzando tecniche avanzate di Deep Learning. \
+
+:::
+
+Alla fine di questa lezione, avrai modo di realizzare un neurone modulare, ovverosia una versione del Neurone
+Artificiale capace di essere modificata in base a cosa serve per risolvere un problema. \
+
+## Sui Dati in Input
+
+Prima di iniziare, introduciamo alcuni termini per riferirci ai Dati che vengono usati dai nostri Neuroni. \
+
+Fino ad adesso, ci siamo sempre riferiti ai dati con nomi specifici, scelti in base al problema che stavamo affrontando
+in quel momento.
+
+* Per il problema Gita alla Sagra del Formaggio abbiamo utilizzato le condizioni meteo e il numero di amici presenti.
+* Per il problema La Tradizionale Gita alla Sagra del Formaggio abbiamo utilizzato due tipi diversi di input: le coppie
+`[meteo, amici]` e i dati dello storico: `[meteo, amici, decisione]`.
+* Per il problema Semplici Previsioni Meteorologiche abbiamo utilizzato due tipi diversi di input: le coppie `[umidita,
+copertura]` e i dati delle giornate passate: `[umidita, copertura, pioggia_in_mattinata]`.
+
+Notiamo che gli input caratterizzati da 2 dati vengono utilizzati per produrre delle previsioni.\
+Gli input formati da terzetti di dati, invece sono utilizzati per addestrare il neurone.\
+
+Volendo usare termini appartenenti al Machine Learning, questa distinzione è causata dal tipo di addestramento che
+stiamo svolgendo. In questi problemi, i nostri Percettroni e Neuroni Artificiali sono stati sottoposti ad un tipo di
+addestramento noto come Supervised Learning, noto anche come Addestramento Supervisionato. \
+Nel Supervised Learning, il modello, ovvero nel nostro caso un Percettrone od un Neurone Artificiale, vengono addestrati
+ fornendogli delle Features, ovverosia i dati sui quali fare le previsioni. Nei nostri esempi, ciò significa:
+
+* Per i problemi Gita alla Sagra del Formaggio e La Tradizionale Gita alla Sagra del Formaggio, le Features sono
+`[meteo, amici]`, ovvero le condizioni meteo ed il numero di amici.
+* Per il problema Semplici Previsioni Meteorologiche, le Features sono `[umidita, copertura]`, ovvero il valore di
+umidità nell'aria e la copertura nuvolosa del cielo.
+
+Durante l'addestramento, il Supervised Learning prevede che alle Features vengano affiancati dei valori noti come Labels
+. Questi sono valori utilizzati per determinare quale sia il risultato desiderato della previsione, permettendo quindi
+il calcolo dell'Errore del Percettrone o dell'Errore del Neurone Artificiale. Nei nostri esempi, ciò significa:\
+
+* Per il problema La Tradizionale Gita alla Sagra del Formaggio, i Label sono i valori `True` o `False`. Questi
+rappresentano la decisione di andare o non andare alla sagra.
+* Per il problema Semplici Previsioni Meteorologiche, i Label sono i valori `1`, che rappresenta la caduta di pioggia
+durante la mattinata, e `0`, che indica l'assenza di pioggia in mattinata.
+
+Possiamo quindi dividere i dati in input in due categorie:
+
+1. `[Feature_1, Feature_2, Label]`, ovverosia i Dati di Addestramento.
+2. `[Feature_1, Feature_2]`, ovverosia i dati sui quali vogliamo che il neurone preveda il `Label`.
+
+## Un Problema di Feature
+
+Fino ad adesso, abbiamo sempre considerato problemi con dati composti da solamente 2 Feature. \
+Ovviamente, non tutti i problemi sono così: i problemi che si affrontano in Machine Learning sono spesso caratterizzati
+da numeri esorbitanti di feature, che possono arrivare ad essere anche migliaia. \
+Un esempio di ciò sono i problemi legati alle immagini ed ai video. Questi sono problemi spesso affrontati usando reti
+di Neuroni Artificiali. Ogni immagine digitale è suddivisa in una serie di quadrati colorati, detti pixel. Il colore di
+ciascun pixel è determinato da 3 valori detti RGB (Red-Green-Blue, ovvero rosso-verde-blu). Considera che una immagine
+HD è tipicamente alta 720 pixel e larga 1280 pixel, per un totale di 921.600 pixel. Ciascuno di quei pixel è associato a
+ 3 valori, per un totale di 2.764.800. \
+
+Per poter affrontare problemi più complessi, dobbiamo dunque aumentare il numero di Feature che il nostro Neurone è in
+grado di gestire. Tuttavia, fino ad ora abbiamo sempre utilizzato Percettroni e Neuroni Artificiali per separare insiemi
+ di dati usando rette. Possiamo estendere il ragionamento che abbiamo fatto sui Problemi Linearmente Separabili a casi
+ dove il piano cartesiano non è più il nostro sistema di riferimento? \
+
+```{=html}
+<div class="visual-container">
+    <div class="header-dropdown">
+      <label for="dimensioni"><strong>Numero di dimensioni:</strong></label>
+      <select id="dimensioni" class="graph-dropdown">
+        <option value="2" selected>2 Dimensioni — Retta</option>
+        <option value="3">3 Dimensioni — Piano</option>
+        <option value="4">4 Dimensioni — IperPiano</option>
+      </select>
+    </div>
+    <div id="grafico-separazione" class="graph-plot"></div>
+</div>
+```
+
+:::{.callout-note .modText0 icon=false}
+
+```{=html}
+<p id="text0">
+  Select a function to see its description.
+</p>
+```
+
+:::
+
+Dal punto di vista formale, un iper-piano è un sotto-spazio (N-1)-dimensionale collocato in uno spazio N-dimensionale.\
+
+Dal punto di vista più pratico, si tratta di un insieme di punti in N-dimensioni che separa lo spazio nel quale si trova
+ in due "metà". Inoltre, ogni iper-piano può essere espresso attraverso la seguente equazione: \
+
+$(\sum_{i=0}^{n-1} w_ix_i) + c = 0$ \
+
+che possiamo rendere più leggibile, riscrivendola come: \
+
+$w_0x_0 + w_1x_1 + ... + w_{n-1}x_{n-1} + c = 0$ \
+
+Iniziamo ad osservare una cosa interessante: la retta usata dai nostri Neuroni Artificiali con 2 Feature è un iper-piano
+ in 2 dimensioni. \
+Considerando che vogliamo che i nostri neuroni possano affrontare problemi con un numero arbitrario M di Features,
+possiamo utilizzare, al posto della semplice retta, l'iper-piano più appropriato, ovverosia un iper-piano nello spazio
+M-dimensionale. Prendi ad esempio la tabella sottostante: \
+
+| Numero Feature | Iper-Piano | Formula Iper-Piano |
+|:----------:|:--------:|:-------:|
+| 1     |    Punto    | $w_0x_0 + c = 0$ |
+| 2   |    Retta     | $w_0x_0 + w_1x_1 + c = 0$ |
+| 3   |    Piano     | $w_0x_0 + w_1x_1 + w_2x_2 + c = 0$ |
+| 4   |    Iper-Piano in 4-D     | $w_0x_0 + w_1x_1 + w_2x_2 + w_3x_3 + c = 0$ |
+| n   |    Iper-Piano in n-D     | $w_0x_0 + w_1x_1 + ... + w_{n-1}x_{n-1} + c = 0$ |
+
+Possiamo dunque provare ad utilizzare gli iper-piani al posto delle rette per risolvere problemi con più di 2 Feature. \
+Siccome non usiamo più $a$, $b$ e $c$ e che li abbiamo sostituiti con $w_0$, $w_1$,...,$w_M$, introduciamo la
+nomenclatura appropriata. \
+
+* Indicheremo la $i$-esima Feature usata da un Neurone Artificiale con $x_i$.
+* Per ciascuna Feature $x_i$, il Neurone Artificiale memorizza un valore $w_i$.
+* I valori $w_i$ memorizzati dal Neurone Artificiale sono chiamati Pesi (anzichè parametri).
+
+```quizdown
+## Poniamo di avere un problema con 7 Feature in input. Quanti Pesi dovrà usare il Neurone Artificiale?
+
+- [x] 7 Pesi: $w_0$, $w_1$, $w_2$, $w_3$, $w_4$, $w_5$ e $w_6$
+> Corretto. Il numero di Pesi corrisponde al numero di Feature.
+- [ ] 6 Pesi: $w_0$, $w_1$, $w_2$, $w_3$, $w_4$ e $w_5$
+> Sbagliato. Questo numero di Pesi è adatto a 6 Feature.
+- [ ] 5 Pesi: $w_0$, $w_1$, $w_2$, $w_3$ e $w_4$
+> Sbagliato. Questo numero di Pesi è adatto a 5 Feature.
+- [ ] 8 Pesi: $w_0$, $w_1$, $w_2$, $w_3$, $w_4$, $w_5$, $w_6$ e $w_7$
+> Sbagliato. Questo numero di Pesi è adatto a 8 Feature.
+
+## Quale delle seguenti è la formula implicita dell'iper-piano che usiamo per problemi con 5 Feature?
+
+- [x] $w_0x_0 + w_1x_1 + w_2x_2 + w_3x_3 + w_4x_4 + c = 0$
+> Corretto.
+- [ ] $w_0x_1 + w_1x_2 + w_2x_3 + w_3x_4 + w_4x_0 = 0$
+> I pedici di Pesi e Feature non corrispondono tra di loro e manca il parametro c.
+- [ ] $w_0x_0 + w_1x_1 + w_2x_2 + w_3x_3 + c = 0$
+> Il numero di Pesi e Feature è inferiore a 5.
+- [ ] $w_0x_0 + w_1x_1 + w_2x_2 + w_3x_3 + w_4x_4 + w_5x_5 + c = 0$
+> Il numero di Pesi e Feature è superiore a 5.
+- [ ] $w_0x_0^2 + w_1x_1^2 + w_2x_2^2 + w_3x_3^2 + w_4x_4^2 + c = 0$
+> Il numero di Pesi e Feature è giusto, ma le Feature compaiono come termini di secondo grado.
+
+```
+:::{.callout-tip icon=false}
+
+# Il Parametro $c$ ed il Bias
+
+Avrai notato che nella formula degli iperpiani, c'è un termine "in più" oltre a Pesi e Feature. \
+In Machine Learning, questo valore memorizzato dal Neurone Artificiale ha un nome specifico: Bias. \
+
+Non c'è nessuna ragione tecnica per smettere di chiamarlo parametro $c$, ma, siccome ci siamo allineati alla
+nomenclatura in uso nel settore, useremo questo nome più formale. \
+
+Quando avremo bisogno di abbreviare il termine Bias utilizzeremo la sua iniziale, ovverosia il simbolo $b$.\
+
+:::
+
+## Neuone Artificiale : Valutazione degli Input
+
+Rivediamo ora il meccanismo che permette ad un Neurone Artificiale di valutare i dati in input e predirre il rispettivo
+Label. \
+
+![Schema del Neurone Artificiale: Predizione](Neuron_ManimCE_v0.21.0.png)
+
+I passaggi necessari per ottenere la predizione del Label sono:
+
+0. Ricevere dati in input, ovverosia le Feature sulle quali fare la previsione
+1. Calcolare i prodotti tra i Pesi e le Feature corrispondenti
+2. Sommare tra di loro i prodotti di Pesi e Feature
+3. Calcolare la predizione usando la Funzione di Attivazione e la somma dei prodotti
+4. Restituire il risultato
+
+## Neurone Artificiale : Addestramento
+
+Il meccanismo dell'Addestramento viene utilizzato prima che il Neurone Artificiale sia pronto a fare previsioni per
+permettergli di "imparare" dai Dati di Addestramento. \
+Dal punto di vista dell'implementazione, ha però senso considerarlo successivamente alla procedura di previsione, dato
+che l'Addestramento necessita che sia già implementata la capacità di predirre un label. \
+
+![Schema del Neurone Artificiale: Addestramento](NeuronError_ManimCE_v0.21.0.png)
+
+I passaggi necessari per Addestrare il Neurone Artificiale sono:
+
+0. Prende in input un Dato di Addestramento.
+1. Il Neurone Artificiale prevede il Label, in base alle Feature del Dato di Addestramento
+2. Calcola l'Errore del Neurone Artificiale in base al Label presente per il Dato di Addestramento ed al Label predetto
+dal Neurone Artificiale.
+3. Aggiorna i valori dei Pesi usando la Formula di Aggiornamento e le Feature del Dato di Addestramento.
+
+:::{.callout-tip icon=false}
+
+# Calcolare l'Errore
+
+Fino ad adesso abbiamo sempre utilizzato una formula semplice per il calcolo dell'Errore:\
+
+$\text{Errore} = \text{Label\_DatiAddestramento} - \text{Label\_PredettoDalNeurone}$
+
+Questa non è sempre non la formula più adatta al calcolo dell'Errore. Ci sono infatti situazioni nelle quali usare
+formule di Errore più complesse può portare ad un addestramento più veloce o più efficace. \
+Un'altra possibile formula per l'errore è quella dell'Errore Quadratico:\
+
+$\text{Errore} = (\text{Label\_DatiAddestramento} - \text{Label\_PredettoDalNeurone})^2$
+
+:::
+
+:::{.callout-tip icon=false collapse=true}
+
+# Funzioni di Attivazione
+
+Come già discusso nella precedente Lezione, la Funzione di Attivazione ci permette di trasformare la somma dei prodotti
+tra Pesi e Feature in un risultato adatto al nostro problema. \
+
+Di seguito, vengono mostrate alcune Funzioni di Attivazione a noi note.\
+
+```{=html}
+<div id="introActivation" class="visual-container">
+  <div id="graphActivation" class="graph-plot"></div>
+  <div class="header-dropdown">
+      <label for="function-choice">Scegli una Funzione di Attivazione:</label>
+      <select id="function-choice" class="graph-dropdown">
+          <option value="step">Attivazione Step</option>
+          <option value="linear">Attivazione Lineare</option>
+          <option value="sigmoid">Attivazione Sigmoide</option>
+          <option value="tanh">Attivazione Tangente Iperbolica</option>
+          <option value="relu">Attivazione ReLU</option>
+      </select>
+  </div>
+</div>
+```
+
+<p id="function-description"></p>
+
+:::
+
+## Programmare un Neurone Modulare
+
+L'obbiettivo per completare questa lezione è quello di implementare un Neurone Modulare, ovverosia un Neurone
+Artificiale che ci permetta di specificare di volta in volta quali Funzioni di Attivazione e formule di Errore
+utilizzare. \
+
+Siccome si tratta di una implementazione che richiede di programmare più blocchi di codice che devono lavorare sia
+indipendentemente che assieme tra di loro, puoi decidere di seguire le TASK nei blocchi sottostanti: potranno
+guidarti nello sviluppo del Neurone Modulare.
+
+:::{.callout-warning icon=false collapse=true}
+# TASK 1: Implementare Funzioni di Attivazione e di Errore
+
+Implementa le Funzioni di Attivazione e le formule di Errore. Per iniziare implementa almeno una di ciascuna di queste
+due categorie.\
+Per fare ciò, utilizza delle funzioni di Python. \
+Le Funzioni di Attivazione dovrebbero ricevere un solo input, nella forma di un parametro della funzione. La tua
+funzione dovrebbe assomigliare a:
+```python
+def nomeFunzione (parametroInput):
+    risultato = # Inserisci qua il calcolo della tua funzione di attivazione
+    return risultato
+```
+Per il calcolo dell'Errore, puoi utilizzare nuovamente le funzioni di Python, questa volta con due parametri in input.
+Uno sarà il Label presente nei Dati di Addestramento, l'altro sarà la predizione del Neurone Artificiale.
+```python
+def nomeFunzione (parametroInput1, parametroInput2):
+    errore = # Inserisci qua il calcolo dell'errore
+    return errore
+```
+:::
+
+:::{.callout-warning icon=false collapse=true}
+# TASK 2: Usa un Neurone Modulare da una libreria
+
+Prova ad utilizzare un Neurone Artificiale dalla libreria `neuroneModulare`.\
+
+Utilizza le funzioni da te create e controlla se funzionano.\
+
+Per usare la libreria prova:
+```python
+import neuroneModulare as nm
+
+weights = [1, 2, -3] # Pesi iniziali per il Neurone
+bias = -2 # Bias iniziale
+learning_rate = 0.05 # Learning Rate
+activation = # Inserisci qua il nome della tua funzione di attivazione senza "()"
+error = #inserisci qua il nome della tua funzione di calcolo dell'errore senza "()"
+
+neuron = nm.neuroneModulare(weights, bias, learning_rate, activation, error)
+
+input = [8,1,-2] # Valori in input per predizione
+neuron.predizione(input) # Fai predirre al Neurone il label.
+neuron.predizione(input, verbose=True) # verbose permette di vedere i passaggi svolti
+
+inputTraining = [2, 1, 2] # Valori in input per addestramento
+labelTraining = 1 # Label per addestramento
+neuron.addestramento(inputTraining, labelTraining) # Addestra il neurone su di un punto
+neuron.addestramento(inputTraining, labelTraining, verbose=True) # verbose permette di vedere i passaggi svolti
+```
+:::
+
+:::{.callout-warning icon=false collapse=true}
+# TASK 3: Implementa un Neurone Modulare non-addestrabile
+
+Implementa un Neurone Artificiale Modulare con le seguenti caratteristiche:
+
+* Memorizza i Pesi ed il Bias
+* Capace di Prevedere il Label, ma non di essere Addestrato
+* Capace di Prevedere usando una Funzione di Attivazione qualunque
+:::
+
+:::{.callout-warning icon=false collapse=true}
+# TASK 4: Aggiungere l'Addestramento
+
+Al risultato della TASK 3, aggiungi le seguenti capacità:
+
+* Capace di Essere Addestrato
+* Usa una funzione qualunque per il calcolo dell'Errore
+
+:::
+
+:::{.callout-important icon=false collapse=true}
+
+# Generare i dati in input
+
+Per generare dati in input puoi utilizzare le librerie usate nelle lezioni precedenti: \
+`import sagraFormaggio as sF` \
+`import meteoDati as mD` \
+
+Che offrono: \
+
+* `sF.genMeteo()`, genera un valore da 0 a 5 per rappresentare il meteo.
+* `sF.genAmici()`, genera un numero da 0 a 10 per rappresentare il numero di amici.
+* `sF.genElemento()`, genera un singolo elemento dello storico: una lista contenente `[numeroAmici, condizioniMeteo,
+risultato]`.
+* `sF.genStorico()`, genera una lista contenente 50 elementi dello storico.
+* `sF.genStorico(numeroElementi)`, genera una lista contenente il numero specificato di elementi dello storico.
+
+e: \
+
+* `mD.genUmidita()`, genera un valore reale da 0 a 1 per rappresentare l'umidità dell'aria.
+* `mD.genCopertura()`, genera un numero intero da 0 a 8 per rappresentare la copertura nuvolosa.
+* `mD.genDatiGiornata`, genera i dati raccolti per una singola giornata: una lista contenente `[umidita,
+copertura, risultato]`.
+* `mD.genMultipleGiornate()`, genera una lista contenente dati corrispondenti a 30 giornate. Ciascuna giornata è
+rappresentata da una lista contenente `[umidita, copertura, risultato]`.
+* `mD.genMultipleGiornate(numeroGiornate)`, genera una lista contenente dati di un numero di giornate pari al numero
+specificato.
+
+:::
+
+:::{.callout-important icon=false collapse=true}
+
+# Utilizzare i Nomi delle Funzioni come Parametri in Python
+
+In python, i nomi delle funzioni da te definite o importate dalle librerie possono essere usate come argomenti per altre
+ funzioni (e non solo). Considera:
+
+```python
+def my_function(argomenti)
+    # la tua funzione va qua
+
+fun = my_function
+arg = # inserisci un valore da usare come argomento per my_function
+
+print(fun)
+print(fun(arg))
+```
+:::
+
+<iframe
+  src="../../jupyterlite/repl/index.html?toolbar=1&kernel=python"
+  width="100%"
+  height="500">
+</iframe>
+
+:::{.callout-important icon=false collapse=true}
+
+# Scarica il tuo lavoro prima di continuare
+
+Nella Toolbar posizionata nella parte superiore della console che hai usato per affrontare il problema è presente un
+tasto Download per scaricare il codice da te scritto. \
+Il codice verrà altrimenti cancellato. \
+
+:::
+
+[Vai alla Prossima Lezione →](../6_IntroduzioneReti/lec6.qmd)
+
+[⟵ Ritorna all'Elenco delle Lezioni](../0_Intro/lessonsIndex.qmd)
+
+

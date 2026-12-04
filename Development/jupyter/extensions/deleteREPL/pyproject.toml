@@ -1,0 +1,17 @@
+
+[build-system]
+requires = [
+    "hatchling>=1.5.0",
+    "jupyter-builder>=1.0.0",
+    "hatch-nodejs-version>=0.3.2"
+]
+build-backend = "hatchling.build"
+
+[project]
+name = "delete-repl"
+version = "0.1.0"
+description = "Add individual delete buttons to JupyterLite REPL entries"
+license = {text = "BSD-3-Clause"}
+
+[tool.hatch.build.targets.wheel.shared-data]
+"labextension" = "share/jupyter/labextensions/delete-repl"

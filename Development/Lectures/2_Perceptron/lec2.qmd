@@ -1,0 +1,235 @@
+---
+title: "Il Percettrone"
+filters:
+  - quizdown
+---
+
+## Usare un Percettrone
+
+Abbiamo introdotto il concetto di Problemi di Separazione Lineare, ma dobbiamo ancora trovare una strategia in grado di
+risolverli. Sappiamo che un Dato appartiene ad uno di due insiemi Linearmente Separabili e che possiamo
+riconoscere l'appertenenza di un punto ad un insieme od all'altro insieme in base al "lato" della retta nel quale si
+trova.\
+
+Risolvere un problema di Separazione Lineare richiede dunque di trovare una strategia od algoritmo per individuare la
+retta che separa questi due insiemi. Il primo passo per raggiungere questo obbiettivo è trovare uno strumento che ci
+permetta di rappresentare in modo pratico una retta e poterla manipolare attraverso dei parametri.\
+
+:::{.callout-important icon=false}
+
+# Sopra e Sotto una Retta: Un Concetto Non Intuitivo
+
+Parlando di Insiemi Linearmente Separabili abbiamo usato il concetto di "stare da un lato" di una retta e in questi
+ultimi paragrafi ci siamo chiesti come determinare se un punto sia "sopra" o "sotto" una retta. \
+
+Intuitivamente, possiamo intuire che per un punto "stare da un lato" di una retta significhi trovarsi in uno dei due
+semipiani generati da tale retta, ma è con idee come il "sopra" ed il "sotto" che la nostra intuizione potrebbe non
+allinearsi con la realtà della matematica. \
+
+Prendiamo per esempio le due rette nell'immagine sottostante: occupano la stessa posizione sul piano, ma possiedono due
+equazioni differenti. Tuttavia, per la soluzione che stiamo introducendo ci interessa trovare un modo per far sì che
+queste due rette abbiano un "sopra" ed un "sotto" differenti. \
+
+Ciò che possiamo fare per introdurre questa distinzione è utilizzare le seguenti due disequazioni, costruite usando gli
+stessi parametri $a$, $b$ e $c$ delle equazioni delle rette, ma inseriti nella disequazione $a*x + b*y + c = 0$.
+
+$x + y - 4 > 0$    e    $- x - y + 4 > 0$ \
+
+Queste disequazioni possono essere interpretate come le "funzioni di decisione" delle nostre due rette, nel senso che
+permettono di decidere se un determinato punto stia "sopra" o "sotto" ciascuna retta. Prova anche te a scegliere un
+punto sul piano Cartesiano e verificare dove si posiziona rispetto a ciascuna delle due rette nell'immagine qua
+sottostante.
+
+![Rette simili con diverse equazioni](ComparazioneRette_ManimCE_v0.21.0.png)
+
+:::
+
+Un construtto che possiamo utilizzare per rappresentare la nostra retta è noto come Percettrone. Si tratta
+dell'algoritmo usato per la Soluzione 3 al problema della Sagra del Formaggio e, come avevamo accennato, si tratta della
+ base delle reti neurali moderne. \
+
+L'idea alla base del Percettrone è relativamente semplice, ma necessita di due elementi fondamentali a noi già noti:
+
+* i parametri che identificano la retta nel piano, ovverosia $a$, $b$ e $c$ nell'equazione $a*x + b*y + c =
+0$.
+* la nostra "funzione di decisione", ovverosia $a*x + b*y + c = 0$ oppure $f(x,y) = 0$ con $f(x,y) = a*x + b*y + c$
+
+Prima di implementare la tua versione del Percettrone, prova a risolvere il problema della Sagra del Formaggio
+utilizzando un Percettrone "preconfezionato".
+
+::: {.callout-warning icon=false collapse=true}
+
+# Il Ritorno alla Sagra del Formaggio
+
+Supponi che si stia avvicinando il weekend e che tu abbia sentito parlare di una sagra del formaggio nella tua città.
+Immagina di star considerando di andare a questa sagra con i tuoi amici. \
+
+Per decidere se andare o meno potresti considerare i seguenti fattori:
+
+* Le condizioni meteo il giorno della sagra ( ad esempio, espresse in una scala da 0 (cielo limpido) a 5 (temporale))
+* Quanti dei tuoi amici verrebbero con te alla sagra
+
+Prova ad usare il Percettrone fornito per scegliere una retta che determini quali input restituiscono una decisione
+positiva (andare alla Sagra).
+
+:::
+
+:::{.callout-important icon=false collapse=true}
+
+# Utilizzare il Percettrone
+
+Una versione del Percettrone ti è fornita attraverso la libreria `percettroneTest`. \
+Puoi aggiungere la libreria al tuo programma con: \
+`import percettroneTest as pt` \
+
+Questa versione del Percettrone è implementata nella forma di una Classe. Se non sai cosa significa, immagina una Classe
+ come una collezione di dati (`int`, `string`, `float`, etc... sono tipi di dato) legato ad una serie di funzioni specifiche,
+ chiamate metodi.\
+Questa implementazione offre 4 di questi metodi: \
+
+* `percettrone = pt.PercettroneTest(a,b,c)` : questo metodo, detto costruttore, crea una nuova istanza di Percettrone,
+ovvero una nuova collezione di dati indipendente da altre istanze create prima o dopo di essa. Ad esempio, se tu
+provassi con `p0 = PercettroneTest(1,1,0)` e `p1 = PercettroneTest(2,1,-1)`, `p0` e `p1` sarebbero due Percettroni
+distinti tra loro e tu potresti usarli indipendentemente l'uno dall'altro. Gli argomenti `a`, `b` e `c` sono i parametri
+ della retta che vuoi il Percettrone rappresenti
+* `percettrone.valutaPunto(x, y)` : questo metodo valuta il punto individuato dall'input `(x,y)` e restituisce `True` se
+tale punto sta "sopra" la retta oppure `False` nel caso stia "sotto".
+* `percettrone.modifica(a, b, c)` : questo metodo permette di fornire nuovi valori per `a`, `b` e `c`, ovverosia
+modificare il Percettrone perchè individui una nuova retta.
+* `percettrone.stampaEquazione()` : questo metodo stampa l'equazione della retta rappresentata dal Percettrone.
+* `percettrone.visualizza()` : questo metodo visualizza sul piano cartesiano la retta rappresentata dal Percettrone.
+
+:::
+
+:::{.callout-important icon=false collapse=true}
+
+# Generare i dati in input
+
+Per generare dati in input puoi utilizzare: \
+`import sagraFormaggio as sF` \
+Il quale offre le seguenti funzioni per generare i dati in input:
+
+* `sF.genMeteo()`, genera un valore da 0 a 5 per rappresentare il meteo.\
+* `sF.genAmici()`, genera un numero da 0 a 10 per rappresentare il numero di amici.\
+
+:::
+
+<iframe
+  src="../../jupyterlite/repl/index.html?toolbar=1&kernel=python&code=import%20numpy%20as%20np%3B%0Aimport%20matplotlib.pyplot%20as%20plt"
+  width="100%"
+  height="500">
+</iframe>
+
+:::{.callout-important icon=false collapse=true}
+
+# Scarica il tuo lavoro prima di continuare
+
+Nella Toolbar posizionata nella parte superiore della console che hai usato per affrontare il problema è presente un
+tasto Download per scaricare il codice da te scritto. \
+Il codice verrà altrimenti cancellato. \
+
+:::
+
+## Creando un Percettrone
+
+Possiamo ora iniziare ad investigare il funzionamento del Percettrone, con l'obbiettivo che tu riesca a crearne una tua
+implementazione. \
+
+Il primo elemento da considerare sono i dati che il nostro Percettrone dovrà memorizzare per poter rappresentare una
+retta. Si tratta di elementi già noti e che hai usato nello scorso esercizio: si tratta di `a`, `b` e `c`. La tua
+implementazione dovrà trovare un modo per memorizzare questi valori.
+
+:::{.callout-important icon=false collapse=true}
+
+# Memorizzare Parametri per un Percettrone
+
+Il Percettrone che hai usato precedentemente è stato implementato come una Classe, ma esistono altre strategie per
+memorizzare i parametri di un Percettrone. \
+
+La più semplice di queste è quella di utilizzare più variabili per tenere traccia di ciascun parametro della retta, ma
+ciò ci richiederebbe di fornire i parametri a ciascuna funzione che usa il nostro percettrone.. Ad esempio: \
+
+```default
+
+a = 1
+b = 1
+c = 1
+
+x_punto_da_valutare = 2
+y_punto_da_valutare = 2
+
+print(valutaConIlPercettrone(a, b, c, x_punto_da_valutare, y_punto_da_valutare)
+
+```
+Un modo più compatto per ottenere lo stesso risultato ci richiede di utilizzare una lista: una sequenza di dati del
+medesimo tipo (nel nostro caso, numeri reali ovvero `float`) in un ordine da noi scelto. Ciò richiede che l'ordine
+utilizzato rimanga lo stesso durante l'interezza della tua implementazione, in quanto necessario per accedere ai dati.
+Questa stessa strategia può essere applicata anche ai dati in input, ovverosia ai punti sul piano Cartesiano da valutare
+. Prendi ad esempio:
+
+```default
+
+a = 1
+b = 1
+c = 1
+parametri_Percettrone = [a, b, c]
+
+x_punto_da_valutare = 2
+y_punto_da_valutare = 2
+punto_da_valutare = [x_punto_da_valutare, y_punto_da_valutare]
+
+print(valutaConIlPercettrone(parametri_Percettrone, punto_da_valutare)
+
+```
+
+Modificare una lista ci richiede poi di conoscere l'indice dell'elemento da modificare. Nell'esempio
+precedente, modificare il valore di `a`, ci richiede di usare `parametri_Percettrone[0] = nuovo_valore`. Allo stesso
+modo, l'indice di `b`, ovverosia del secondo elemento è `1` e l'indice di `c`, ovvero il terzo elemento è `2`. \
+
+:::
+
+Una volta scelto come memorizzare i necessari parametri, possiamo prendere in considerazione i passaggi necessari per
+valutare se un punto stia "sopra" o "sotto" la nostra retta. \
+0. Ricevere dati in input, ovverosia la coppia `x`, `y` \
+1. Calcolare `prodotto_x = a * x` e `prodotto_y = b * y` \
+2. Calcolare `somma_prodotti = a * x + b * y + c` \
+3. Computare `somma_prodotti > 0`, se restituisce `True` il punto è "sopra", se restituisce `False` il punto è "sotto"\
+4. Restituire il risultato\
+
+Questo procedimento di valutazione dei punti in input è rappresentato visivamente dalla seguente immagine. \
+Tieni presente che il simbolo $\sum$ indica la sommatoria, ovverosia la somma tra una sequenza di elementi. \
+Ricorda inoltre che il simbolo $*$ indica la moltiplicazione. \
+
+![Valutazione di un input da parte di un Percettrone](SimplePerceptron_ManimCE_v0.21.0.png)
+
+::: {.callout-warning icon=false}
+
+# ESERCIZIO: Il Tuo Primo Percettrone
+
+Abbiamo introdotto due aspetti che ogni Percettrone deve avere: la capacità di memorizzare i parametri della retta e la
+capacità di valutare se un punto in input sia "sopra" o "sotto" la retta. \
+
+Quello che rimane è unire questi due elementi in una singola implementazione. Usa l'interfaccia qua sottostante per
+programmare la tua versione del Percettrone, in modo che abbia almeno queste due capacità. \
+
+:::
+
+<iframe
+  src="../../jupyterlite/repl/index.html?toolbar=1&kernel=python"
+  width="100%"
+  height="500">
+</iframe>
+
+:::{.callout-important icon=false collapse=true}
+
+# Scarica il tuo lavoro prima di continuare
+
+Nella Toolbar posizionata nella parte superiore della console che hai usato per affrontare il problema è presente un
+tasto Download per scaricare il codice da te scritto. \
+Il codice verrà altrimenti cancellato. \
+
+:::
+
+[Vai alla Prossima Lezione →](../3_Addestramento/lec3.qmd)
+
+[⟵ Ritorna all'Elenco delle Lezioni](../0_Intro/lessonsIndex.qmd)

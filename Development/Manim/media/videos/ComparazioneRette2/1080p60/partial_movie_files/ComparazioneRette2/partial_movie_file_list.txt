@@ -1,0 +1,12 @@
+# This file is used internally by FFMPEG.
+file 'file:C:/Users/giare/Desktop/uni/AILiteracy/Manim/media/videos/ComparazioneRette2/1080p60/partial_movie_files/ComparazioneRette2/819936691_192449941_223132457.mp4'
+file 'file:C:/Users/giare/Desktop/uni/AILiteracy/Manim/media/videos/ComparazioneRette2/1080p60/partial_movie_files/ComparazioneRette2/2213807979_2645707024_3499228501.mp4'
+file 'file:C:/Users/giare/Desktop/uni/AILiteracy/Manim/media/videos/ComparazioneRette2/1080p60/partial_movie_files/ComparazioneRette2/2213807979_495692684_3308641072.mp4'
+file 'file:C:/Users/giare/Desktop/uni/AILiteracy/Manim/media/videos/ComparazioneRette2/1080p60/partial_movie_files/ComparazioneRette2/2213807979_4176908490_3845729652.mp4'
+file 'file:C:/Users/giare/Desktop/uni/AILiteracy/Manim/media/videos/ComparazioneRette2/1080p60/partial_movie_files/ComparazioneRette2/2213807979_1573320292_2650739428.mp4'
+file 'file:C:/Users/giare/Desktop/uni/AILiteracy/Manim/media/videos/ComparazioneRette2/1080p60/partial_movie_files/ComparazioneRette2/2213807979_847192958_925097575.mp4'
+file 'file:C:/Users/giare/Desktop/uni/AILiteracy/Manim/media/videos/ComparazioneRette2/1080p60/partial_movie_files/ComparazioneRette2/2213807979_2643413867_1534223479.mp4'
+file 'file:C:/Users/giare/Desktop/uni/AILiteracy/Manim/media/videos/ComparazioneRette2/1080p60/partial_movie_files/ComparazioneRette2/2213807979_363349484_299379057.mp4'
+file 'file:C:/Users/giare/Desktop/uni/AILiteracy/Manim/media/videos/ComparazioneRette2/1080p60/partial_movie_files/ComparazioneRette2/2213807979_2645707024_1062516315.mp4'
+file 'file:C:/Users/giare/Desktop/uni/AILiteracy/Manim/media/videos/ComparazioneRette2/1080p60/partial_movie_files/ComparazioneRette2/2213807979_2643413867_3254161502.mp4'
+file 'file:C:/Users/giare/Desktop/uni/AILiteracy/Manim/media/videos/ComparazioneRette2/1080p60/partial_movie_files/ComparazioneRette2/2213807979_4176908490_50295760.mp4'

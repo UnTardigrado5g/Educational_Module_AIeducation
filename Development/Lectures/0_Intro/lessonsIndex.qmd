@@ -1,0 +1,22 @@
+---
+title: "Elenco delle Lezioni"
+---
+
+Il seguente è un elenco delle lezioni disponibili su questo sito. Ciascuna lezione è accompagnata da una breve
+descrizione dei suoi contenuti.
+
+* [Lezione 1 : Problemi Linearmente Separabili](../1_LinearSeparability/lec1.qmd) , nella quale vengono introdotti i
+Problemi di Classificazione e la distinzione tra due categorie di essi: i Problemi Linearmente Separabili ed i Problemi
+Non-Linearmente Separabili.
+* [Lezione 2 : Il Percettrone](../2_Perceptron/lec2.qmd) , nella quale viene introdotto il Percettrone. Questo è un
+modello capace di assegnare una classe a dei dati allo scopo di risolvere Problemi LInearmente Separabili.
+* [Lezione 3 : Addestrare un Percettrone](../3_Addestramento/lec3.qmd) , nella quale introduciamo come permettere al
+Percettrone di imparare dai dati. Questo processo lo chiameremo addestramento.
+* [Lezione 4 : Funzioni di Attivazione](../4_FunzioniAttivazione/lec4.qmd) , nella quale introduciamo le Funzioni di
+Attivazione e compiamo il primo passo per trasformare il Percettrone in un Neurone Artificiale.
+* [Lezione 5 : Il Neurone Artifciale](../5_NeuroneArtificiale/lec5.qmd) , nella quale affrontiamo più nel dettaglio i
+Neuroni Artificiali.
+* [Lezione 6 : Introduzione alle Reti Neurali](../6_IntroduzioneReti/lec6.qmd) , nella quale introduciamo l'idea di
+combinare più Neuroni Artificiali per creare una Rete Neurale.
+* [Lezione 7 : Riconoscere Cifre Scritte a Mano](../7_digitsRecognition/lec7.qmd) , nella quale utilizziamo le Reti
+Neurali per risolvere un Problema di Classificazione e compariamo i risultati che otteniamo con diversi modelli.

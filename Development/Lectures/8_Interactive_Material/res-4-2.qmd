@@ -1,0 +1,44 @@
+---
+title: "Visualizzazione Interattiva #6"
+format:
+    html:
+        css:
+          - ../graphs.css
+          - ../variables.css
+        include-in-header:
+            text: |
+                <script src="../../jsAssets/plotly.js"></script>
+                <script src="../../jsAssets/introToActivation_complete.js"></script>
+---
+
+## Visualizzazione Interattiva : Funzioni di Attivazione
+
+Questa visualizzazione permette di osservare graficamente il comportamento delle funzioni di attivazione al variare dei
+valori in input. \
+Una breve spiegazione di ciascuna è fornita. \
+
+```{=html}
+<div id="introActivation" class="visual-container">
+  <div id="graphActivation" class="graph-plot"></div>
+  <div class="header-dropdown">
+      <label for="function-choice">Scegli una Funzione di Attivazione:</label>
+      <select id="function-choice" class="graph-dropdown">
+          <option value="step">Attivazione Step</option>
+          <option value="linear">Attivazione Lineare</option>
+          <option value="sigmoid">Attivazione Sigmoide</option>
+          <option value="tanh">Attivazione Tangente Iperbolica</option>
+          <option value="relu">Attivazione ReLU</option>
+      </select>
+  </div>
+</div>
+```
+
+:::{.callout-tip .activation-callout icon=false}
+
+<p id="function-description">
+  Select a function to see its description.
+</p>
+:::
+
+[Ritorna all'elenco dei materiali](resourceIndex.qmd)
+

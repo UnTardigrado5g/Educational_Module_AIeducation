@@ -1,0 +1,16 @@
+[build-system]
+requires = [
+    "hatchling>=1.5.0",
+    "jupyter-builder>=1.0.0",
+    "hatch-nodejs-version>=0.3.2"
+]
+build-backend = "hatchling.build"
+
+[project]
+name = "download-repl"
+version = "0.1.0"
+description = "Add a download button to the JupyterLite REPL"
+license = {text = "BSD-3-Clause"}
+
+[tool.hatch.build.targets.wheel.shared-data]
+"labextension" = "share/jupyter/labextensions/download-repl"

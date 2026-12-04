@@ -1,0 +1,79 @@
+---
+title: "Visualizzazione Interattiva #4"
+format:
+    html:
+        css:
+          - ../graphs.css
+          - ../variables.css
+        include-in-header:
+            text: |
+                <script src="../../jsAssets/plotly.js"></script>
+                <script src="../../jsAssets/introToError.js"></script>
+---
+
+## Visualizzazione Interattiva : Errore della Predizione di un Percettrone
+
+Questa visualizzazione mira a mostrare il processo di calcolo dell'errore della predizione del percettrone. Un punto
+alla volta, permette all'utente di sperimentare con diversi parametri e verificare quale sia il valore della predizione,
+ la classe a cui il punto appartiene ed il calcolo dell'errore sulla base di essi. I punti rappresentano dati di
+ addestramento. \
+
+```{=html}
+<div id="introError" class="visual-container">
+  <div id="graphError" class="graph-plot"></div>
+  <div class="controls-box controls-arrange4">
+      <label class="slider-control">
+        a:
+        <input id="w1-slider" class="slider-range"
+               type="range"
+               min="-2"
+               max="2"
+               step="0.1"
+               value="1">
+        <span id="w1-value" class="slider-value">1.0</span>
+      </label>
+      <label class="slider-control">
+        b:
+        <input id="w2-slider" class="slider-range"
+               type="range"
+               min="-2"
+               max="2"
+               step="0.1"
+               value="1">
+        <span id="w2-value" class="slider-value">1.0</span>
+      </label>
+      <label class="slider-control">
+        c:
+        <input id="b-slider" class="slider-range"
+               type="range"
+               min="-8"
+               max="8"
+               step="0.2"
+               value="0">
+        <span id="b-value" class="slider-value">0.0</span>
+      </label>
+      <button id="toggle-points" class="custom-button">Cambia Punto</button>
+  </div>
+  <div class="controls-box controls-arrange4">
+      <p class="equation-display">
+        Equazione della Retta:
+        <strong id="equation">x + y = 0</strong>
+      </p>
+      <p class="equation-display">
+        Valore Calcolato dal Percettrone:
+        <strong id="equationPerceptron"> </strong>
+      </p>
+      <p class="equation-display">
+        Valore Preso dallo Storico:
+        <strong id="equationHistory"> </strong>
+      </p>
+      <p class="equation-display">
+        Errore:
+        <strong id="equationError"> </strong>
+      </p>
+  </div>
+</div>
+```
+
+[Ritorna all'elenco dei materiali](resourceIndex.qmd)
+

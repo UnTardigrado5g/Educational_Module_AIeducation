@@ -1,0 +1,64 @@
+---
+title: "Visualizzazione Interattiva #8"
+format:
+    html:
+        css:
+          - ../graphs.css
+          - ../variables.css
+        include-in-header:
+            text: |
+                <script src="../../jsAssets/plotly.js"></script>
+                <script src="../../jsAssets/linSep_Review0.js"></script>
+---
+
+## Visualizzazione Interattiva : Comparazione tra Problemi Linearmente Separabili e Non-Linearmente Separabili
+
+Questa visualizzazione mostra fianco a fianco due problemi: uno linearmente separabile e l'altro non-linearmente
+separabile. Per sottolineare le difficoltà nel distinguerli senza controllare direttamente i dati, i punti sono
+inizialmente oscurati ed indistinguibili tra i due insiemi. \
+
+```{=html}
+<div class="visual-container">
+    <div class="shared-plot">
+      <div>
+        <h5>Linearmente Separabile</h5>
+        <div id="plot1" class="graph-plot"></div>
+      </div>
+      <div>
+        <h5>Non-Linearmente Separabile</h5>
+        <div id="plot2" class="graph-plot"></div>
+      </div>
+    </div>
+
+    <div class="controls-box controls-arrange6">
+      <button id="toggle-reveal1" class="custom-button">Mostra</button>
+      <p class="equation-display">
+        Equazione Retta:
+        <strong id="equation1">x + y = 0</strong>
+      </p>
+      <button id="toggle-reveal2" class="custom-button">Mostra</button>
+      <label class="slider-control">
+        w₁:
+        <input type="range" id="w1-slider" class="slider-range"
+               min="-5" max="5" step="0.1" value="1">
+        <span id="w1-value" class="slider-value">0.0</span>
+      </label>
+
+      <label class="slider-control">
+        w₂:
+        <input type="range" class="slider-range" id="w2-slider"
+               min="-5" max="5" step="0.1" value="1">
+        <span id="w2-value" class="slider-value">0.0</span>
+      </label>
+
+      <label class="slider-control">
+        b:
+        <input type="range" class="slider-range" id="b-slider"
+               min="-10" max="10" step="0.1" value="0">
+        <span id="b-value" class="slider-value">0.0</span>
+      </label>
+    </div>
+</div>
+```
+
+[Ritorna all'elenco dei materiali](resourceIndex.qmd)

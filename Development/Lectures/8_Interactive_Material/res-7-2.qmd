@@ -1,0 +1,216 @@
+---
+title: "Esercizio di Programmazione #6"
+---
+
+## Esercizio di Programmazione : Affrontare la Classificazione di Cifre Scritte a Mano
+
+Questo esercizio propone di affrontare il problema della classificazione delle cifre scritte a mano presenti nel dataset
+ MNIST usando neuroni artificiali e reti neurali.\
+ Quattro task sono proposte per guidare attraverso questa esperienza.\
+
+:::{.callout-warning icon=false collapse=true}
+# TASK 1 : Singolo Neurone Artificiale
+
+Per iniziare, utilizziamo il Neurone Modulare disponibile usando `import neuroneModulare`. \
+
+Sappiamo che il nostro Neurone Artificiale può distinguere tra 2 insiemi, ovverosia insiemi, di input. \
+In questo problema, abbiamo 10 diverse categorie: le 10 cifre presenti tra i dati. \
+Il singolo neurone può dunque distinguere al più tra una delle cifre e tutte le altre.\
+
+Scegli una cifra tra 0 e 9 (ad esempio: 3) ed addestra un Neurone Artificiale che distingua tra le immagini in input
+contenenti quella cifra e tutte le altre. \
+
+Utilizza poi `import testing` per accedere alla funzione `testing.valutaNeurone(neurone,x,y)`. Questa funzione
+restituirà un oggetto contenente una serie di misure sui risultati del tuo neurone.
+
+:::
+
+:::{.callout-warning icon=false collapse=true}
+# TASK 2 : Rete Neurale a singolo Layer
+
+Prova adesso a risolvere il problema usando una rete neurale con un singolo layer. \
+Una versione modulare di Rete Neurale è disponibile usando `import retiNeurali`. \
+
+Siccome stiamo utilizzando un singolo layer, quello stesso layer determinerà anche l'output della intera rete. \
+Sapendo che ci sono 10 cifre e che ciascun neurone può distinguere una cifra da tutte le altre, prova ad utilizzare 10
+neuroni. \
+Fai anche attenzione al fatto che dovrai trovare un modo per convertire i 10 risultati dei neuroni in un singolo Label
+contenente la cifra individuata. \
+
+Utilizza poi `import testing` e `testing.valutaReteNeurale(neurone,x,y)` per ottenere delle misure dell'efficacia della
+tua rete.
+:::
+
+:::{.callout-warning icon=false collapse=true}
+# TASK 3 : Rete Neurale a multipli Layer
+
+Utilizza una Rete Neurale con multipli Layer per risolvere il problema, usando la rete modulare disponibile con `import
+retiNeurali`. \
+
+Nell'impostare la tua rete neurale, prova differenti combinazioni di Layer e quantità di Neuroni Artificiali in essi.
+Puoi anche considerare diverse combinazioni di Funzioni di Attivazione. Un esempio può essere:\
+`rn = ReteNeurale(numeroInput = 784, configurazioneLayer = [64, 10], configurazioneAttivazioni = ["relu","sigmoid"],
+rateoAddestramento = 0.01)` \
+
+Utilizza poi `import testing` e `testing.valutaReteNeurale(neurone,x,y)` per ottenere delle misure dell'efficacia delle
+tue reti.
+
+:::
+
+:::{.callout-warning icon=false collapse=true}
+# TASK 4 : Confrontare Soluzioni
+
+Confronta i risultati ottenuti nelle TASK precedenti. \
+Utilizza le funzioni disponibili usando `import testing` per determinare quale strategia ottiene i risultati più precisi
+. \
+
+Prova anche ad addestrare la stessa Rete Neurale usando più o meno Dati di Addestramento. Consulta il suggerimento
+sottostante sulla gestione dei dati per sapere come fare.
+
+:::
+
+:::{.callout-important icon=false collapse=true}
+
+# Gestione dei Dati MNIST
+
+Per accedere ai dati MNIST utilizza:
+```
+from mnist_input import MNIST_Dati as mnist
+dati = mnist(selezione=n)
+```
+
+Il valore `n` deve essere un numero intero tra 0 e 4. Questo argomento ti permette di selezionare tra 5 versioni dei
+dati MNIST. Ciascuna versione contiene più dati della precedente: la prima (`n=0`) contiene 1000 cifre ed i loro label,
+mentre l'ultima (`n=4`) ne contiene 5000. \
+
+Una volta ottenuti i dati potrai usare i seguenti metodi:
+
+* `data.mostraSingolo(indice=i)`, il quale mostra l'immagine della cifra corrispondente all'indice fornito. Nota che
+l'indice deve essere un numero da 0 a `n-1`, dove n è il numero di cifre tra i tuoi dati (il quale dipende dalla tua
+selezione in `dati = mnist(selezione=n)`).
+* `x, y = data.multipliDati(quantita=j)`, il quale inserirà in `x` i dati relativi alle immagini contenenti le cifre ed
+in `y` i relativi label. Il valore di `j` determina il numero di Dati di Addestramento che vengono forniti e deve essere
+ un numero compreso tra 0 e `n-1`.
+
+:::
+
+:::{.callout-important icon=false collapse=true}
+
+# Utilizzare il Neurone Modulare
+
+Per utilizzare il Neurone Modulare avrai bisogno di usare:
+
+* `import reteUtils as utils # contiene una serie di funzioni di attivazione e per il calcolo dell'errore`
+* `import neuroneModulare as neurone # contiene l'implementazione di una Rete modulare`
+
+Nello specifico, puoi utilizzare:
+
+* `utils.attivazioneSigmoide(x)`, che fornisce la Funzione di Attivazione sigmoide.
+* `utils.attivazioneLineare(x)`, che fornisce la Funzione di Attivazione lineare.
+* `utils.attivazioneTangenteIperbolica(x)`, che fornisce la Funzione di Attivazione tangente iperbolica.
+* `utils.attivazioneReLU(x)`, che fornisce la Funzione di Attivazione ReLU.
+* `utils.erroreQuadratico(x)`, che fornisce la funzione per il calcolo dell'errore quadratico.
+
+Il Neurone Modulare può essere usato come segue:
+```python
+import neuroneModulare as nm
+
+weights = [1, 2, -3] # Pesi iniziali per il Neurone
+bias = -2 # Bias iniziale
+learning_rate = 0.01 # Learning Rate
+activation = # Inserisci qua il nome della tua funzione di attivazione senza "()"
+error = #inserisci qua il nome della tua funzione di calcolo dell'errore senza "()"
+
+neuron = nm.neuroneModulare(weights, bias, learning_rate, activation, error)
+
+input = [8,1,-2] # Valori in input per predizione
+neuron.predizione(input) # Fai predirre al Neurone il label.
+neuron.predizione(input, verbose=True) # verbose permette di vedere i passaggi svolti
+
+inputTraining = [2, 1, 2] # Valori in input per addestramento
+labelTraining = 1 # Label per addestramento
+neuron.addestramento(inputTraining, labelTraining) # Addestra il neurone su di un punto
+neuron.addestramento(inputTraining, labelTraining, verbose=True) # verbose permette di vedere i passaggi svolti
+```
+:::
+
+:::{.callout-important icon=false collapse=true}
+
+# Utilizzare la Rete Neurale modulare
+
+Per poter utilizzare la Rete Modulare, devi usare: \
+`from retiNeurali import ReteNeurale`
+
+Per costruire la tua rete usa:
+```python
+rete = ReteNeurale(
+    numeroInput = n, # n è il numero di Feature in input per la tua rete
+    configurazioneLayer = [x1, x2, ..., xn],
+    ## il numero di elementi di questa lista è il numero di Layer, i valori di x1, x2, ..., xn sono il numero di neuroni
+    ## dei corrispettivi Layer.
+    configurazioneAttivazioni = ["sigmoide", "lineare", ..., "relu"],
+    ## il numero di elementi di questa lista deve essere uguale al numero di Layer. Ciascun elemento della lista deve
+    ## essere una stringa contenente il nome della Funione di Attivazione da utilizzare per il corrispettivo Layer.
+    rateo_addestramento = 0.01 # il valore del Rateo di Addestramento
+)
+
+```
+
+Una volta creata la tua rete puoi addestrarla o compiere predizioni:
+
+* `rete.predizione(input)`, compie una predizione usando un singolo dato in input. Nel nostro caso un dato è composto da
+ 784 Feature.
+* `rete.addestramento(inputs, targets)`, addestra la rete sui Dati di Addestramento forniti. `inputs` contiene una lista
+ di multipli dati, ciascuno composto da 784 Feature. Questa lista può avere anche un singolo elemento.
+
+:::
+
+:::{.callout-important icon=false collapse=true}
+
+# Compiere Test per le Task
+
+Per poter misurare i risultati, puoi utilizzare:
+`import testing`
+
+Potrai così usare le seguenti funzioni:
+
+* `testing.valutaNeurone(neurone, X, y)`, la quale restituisce le misure del `neurone` calcolate usando i dati
+ `X` e `y`.
+* `testing.valuta_rete_neurale(rete, X, y)`, la quale restituisce le misure della `rete` calcolate usando i dati `X` e
+`y`.
+
+Nello specifico le misure calcolate da queste funzioni sono:
+
+* Errore medio : la media dell'errore calcolato su ciascun dato in `X`.
+* Numero predizioni corrette : il numero di predizioni che corrispondono al Label
+* Numero totale predizioni : il numero complessivo di predizioni effettuate
+* Accuratezza : $\frac{\text{Numero predizioni corrette}}{\text{Numero totale predizioni}}$
+
+Alcune misure sono incluse solo in certi casi:
+
+* Vero Positivo, Vero Negativo, Falso Positivo and Falso Negativo : inclusi nei test di neuroni e reti con un
+singolo output.
+* Matrice di Confusione : inclusa nei test di reti con multipli neuroni nell'ultimo Layer. Questa struttura, simile ad
+una tabella, mostra per ciascuna coppia $(\text{Label Predetto}, \text{Label Corretto})$ il numero di predizioni che
+hanno ottenuto come risultato $\text{Label Predetto}$ e che secondo i valori in `y` avrebbero dovuto ottenere risultato
+$\text{Label Corretto}$
+
+:::
+
+<iframe
+  src="../../jupyterlite/repl/index.html?toolbar=1&kernel=python&code=import%20numpy%20as%20np%3B%0Aimport%20matplotlib.pyplot%20as%20plt"
+  width="100%"
+  height="500">
+</iframe>
+
+:::{.callout-important icon=false collapse=true}
+
+# Scarica il tuo lavoro prima di continuare
+
+Nella Toolbar posizionata nella parte superiore della console che hai usato per affrontare il problema è presente un
+tasto Download per scaricare il codice da te scritto. \
+Il codice verrà altrimenti cancellato. \
+
+:::
+
+[Ritorna all'elenco dei materiali](resourceIndex.qmd)

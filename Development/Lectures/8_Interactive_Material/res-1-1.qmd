@@ -1,0 +1,58 @@
+---
+title: "Esercizio di Programmazione #1"
+---
+
+## Esercizio di Programmazione : Problema della Sagra del Formaggio - Classificazione
+
+Questo esercizio è una prima occasione per sperimentare su di un problema di classificazione. \
+Il problema non offre una soluzione esatta, ma richiede a colui o colei che lo risolvere di decidere quali siano le
+soluzioni giuste e quali quelle sbagliate. \
+
+::: {.callout-warning icon=false}
+
+# PROBLEMA : Gita alla Sagra del Formaggio
+
+Supponi che si stia avvicinando il weekend e che tu abbia sentito parlare di una sagra del formaggio nella tua città.
+Immagina di star considerando di andare a questa sagra con i tuoi amici. \
+
+Per decidere se andare o meno considera i seguenti fattori:
+
+* Le condizioni meteo il giorno della sagra ( ad esempio, espresse in una scala da 0 (temporale) a 5 (cielo limpido) )
+* Quanti dei tuoi amici verrebbero con te alla sagra
+
+Prova a scrivere un programma che prenda in input questi due fattori e restituisca in output la tua decisione
+sull'andare o non andare alla sagra.
+.
+:::
+
+:::{.callout-important icon=false collapse=true}
+
+# Generare i dati in input
+
+Per generare dati in input puoi utilizzare: \
+`import sagraFormaggio as sF` \
+Il quale offre le seguenti funzioni per generare i dati in input:
+
+* `sF.genMeteo()`, genera un valore da 0 a 5 per rappresentare il meteo.
+* `sF.genAmici()`, genera un numero da 0 a 10 per rappresentare il numero di amici.
+* `sF.genTransito()`, genera un numero da 5 a 60 per rappresentare il tempo necessario per raggiungere la sagra.
+
+:::
+
+<iframe
+  src="../../jupyterlite/repl/index.html?toolbar=1&kernel=python"
+  width="100%"
+  height="500">
+</iframe>
+
+:::{.callout-important icon=false collapse=true}
+
+# Scarica il tuo lavoro prima di continuare
+
+Nella Toolbar posizionata nella parte superiore della console che hai usato per affrontare il problema è presente un
+tasto Download per scaricare il codice da te scritto. \
+Il codice verrà altrimenti cancellato. \
+
+:::
+
+[Ritorna all'elenco dei materiali](resourceIndex.qmd)

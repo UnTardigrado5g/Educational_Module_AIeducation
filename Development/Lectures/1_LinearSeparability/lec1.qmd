@@ -1,0 +1,344 @@
+---
+title: "Problemi Linearmente Separabili"
+filters:
+  - quizdown
+format:
+    html:
+        css:
+          - ../graphs.css
+          - ../variables.css
+        include-in-header:
+            text: |
+                <script src="../../jsAssets/plotly.js"></script>
+                <script src="../../jsAssets/linSepExample0.js"></script>
+                <script src="../../jsAssets/differentSolutionsExample0.js"></script>
+                <script src="../../jsAssets/linSepExample1.js"></script>
+                <script src="../../jsAssets/quizdown-italian.js"></script>
+---
+
+## Iniziando da un problema
+
+::: {.callout-warning icon=false}
+
+# PROBLEMA : Gita alla Sagra del Formaggio
+
+Supponi che si stia avvicinando il weekend e che tu abbia sentito parlare di una sagra del formaggio nella tua città.
+Immagina di star considerando di andare a questa sagra con i tuoi amici. \
+
+Per decidere se andare o meno considera i seguenti fattori:
+
+* Le condizioni meteo il giorno della sagra ( ad esempio, espresse in una scala da 0 (temporale) a 5 (cielo limpido) )
+* Quanti dei tuoi amici verrebbero con te alla sagra
+
+Prova a scrivere un programma che prenda in input questi due fattori e restituisca in output la tua decisione
+sull'andare o non andare alla sagra.
+.
+:::
+
+::: {.callout-tip icon=false}
+
+# DEFINIZIONE : Problemi di Classificazione Binaria
+
+Questo che hai appena letto è un Problema di Classificazione Binaria.\
+Un problema di classificazione è un problema che richiede di assegnare una "classe" ad un gruppo di valori in input. Una
+ classe, in questo caso, non  altro che un nome od un identificatore che assegniamo agli input. Chiameremo il
+ gruppo di valori in input Dato.\
+Il termine "binaria" indica che le classi che è possibile assegnare sono 2. \
+:::
+
+```quizdown
+# Quali sono le classi che possiamo assegnare ad un Dato nel problema Gita alla Sagra del Formaggio?
+
+> Prova a rileggere il testo del problema. Cosa ci sta chiedendo di fare?
+
+- [ ] Bel tempo / Brutto tempo
+> Le condizioni meteorologiche sono solamente uno dei fattori che utilizziamo per decidere se andare o non andare alla
+sagra.
+- [x] Andare alla sagra / Non andare alla sagra
+> Il problema riguarda esclusivamente la decisione di andare alla sagra o di non andarci. Il resto sono
+fattori che ci portano a quella decisione.
+- [ ] Andare con gli amici / Andare da solo
+> La disponibilità degli amici nel venire alla sagra è solamente uno dei fattori che utilizziamo per decidere se andare
+o non andare alla sagra.
+- [ ] Andare alla sagra / Rimanere a casa
+> Quasi. Siccome il problema ci chiede solo di decidere se andare alla sagra, non possiamo dire con certezza cosa faremo
+ se decideremo di non andare. Rimanere a casa è una delle possibilità, ma non l'unica.
+```
+
+:::{.callout-important icon=false collapse=true}
+
+# Generare i dati in input
+
+Per generare dati in input puoi utilizzare: \
+`import sagraFormaggio as sF` \
+Il quale offre le seguenti funzioni per generare i dati in input:
+
+* `sF.genMeteo()`, genera un valore da 0 a 5 per rappresentare il meteo.
+* `sF.genAmici()`, genera un numero da 0 a 10 per rappresentare il numero di amici.
+* `sF.genTransito()`, genera un numero da 5 a 60 per rappresentare il tempo necessario per raggiungere la sagra.
+
+:::
+
+<iframe
+  src="../../jupyterlite/repl/index.html?toolbar=1&kernel=python"
+  width="100%"
+  height="500">
+</iframe>
+
+:::{.callout-important icon=false collapse=true}
+
+# Scarica il tuo lavoro prima di continuare
+
+Nella Toolbar posizionata nella parte superiore della console che hai usato per affrontare il problema è presente un
+tasto Download per scaricare il codice da te scritto. \
+Il codice verrà altrimenti cancellato. \
+
+:::
+
+## Un Problema, Molte Soluzioni
+
+In informatica, spesso i problemi possono essere risolti utilizzando diversi algoritmi o strategie. Prendiamo ad esempio
+ il problema che hai appena risolto. \
+
+Una delle idee che potrebbero esserti venute in mente è quella di utilizzare una serie di blocchi `if meteo/amici >
+valore` per determinare se un input ti avrebbe portato ad andare alla Sagra. Questa soluzione permette di avere molto
+controllo sull'output: è possibile infatti utilizzarla per costruire soluzioni estremamente semplici (come la Soluzione
+1 nel grafico sottostante) oppure utilizzare molteplici `if` che confrontano per multipli valori dell'input (come la
+Soluzione 2 nel grafico Sottostante). \
+Questo tipo di soluzioni hanno i loro vantaggi ed i loro svantaggi: sono concettualmente semplici e facilmente
+comprensibili, ma allo stesso tempo possono essere difficili da sviluppare per problemi complessi.
+
+:::{.callout-important icon=false}
+
+# Rappresentazione Grafica degli Input/Output
+
+Siccome il nostro problema ci proponeva 2 valori in input per valutare la nostra risposta, possiamo rappresentare
+ciascuna coppia di valori in input come un punto su di un Piano Cartesiano. La posizione di un punto esprime quindi i
+valori dell'input in base alla propria ascissa (X), che rappresenta il numero di amici, ed alla propria ordinata (Y),
+che rappresenta le condizioni meteo. \
+
+Il risultato offerto dalla Soluzione selezionata è invece espresso attraverso il colore del punto: i punti verdi danno
+esito positivo, quelli rossi esito negativo e quelli blu possono dare esito positivo o negativo in base all'uso di `>`
+oppure `>=` nei blocchi `if`.
+
+:::
+
+:::{.callout-important icon=false collapse=true}
+
+# Sul Difficile Sviluppo di Soluzioni Simili alla 1 ed alla 2
+
+Può essere inizialmente difficile pensare che Soluzioni basate sugli `if` possano rivelarsi difficili da sviluppare,
+anche perchè nel nostro caso abbiamo sperimentato usando un problema con solo 2 variabili in input. \
+Nella Soluzione 1, confromtiamo ciascun valore in input con un singolo blocco `if`, ottenendo un totale di 2 `if`. Una
+soluzione semplice da comprendere e, sopratutto, progettare.
+Nella Soluzione 2, invece, il numero di `if` utilizzati cresce. Se vogliamo infatti individuare per ciascun valore in
+input un totale di 3 "Scaglioni" simili a quelli che vediamo nel Grafico, avremo che il numero di scelte da fare sale a
+6, ovvero il numero di valori in input moltiplicato per il numero di "Scaglioni". \
+
+Possiamo quindi immaginare che, per problemi che ci costringono ad utilizzare molti più valori in input e/o molti pi
+"Scaglioni", il numero di `if` nel nostro programma sarà altrettanto alto. Immagina di dover scrivere un programma
+composto da 25, 50 od addirittura 100 `if`, quanto pensi sia facile sbagliarsi o confondersi mentre lo si scrive? Quanto
+ è facile per una persona progettare un sistema che prenda una decisione basandosi su molte condizioni?
+
+:::
+
+```{=html}
+<div id="graph-selector-demo" class="visual-container">
+  <div id="graph-selector-header" class="header-dropdown">
+    <label for="graph-select">
+      Scegli una soluzione:
+    </label>
+    <select id="graph-select" class="graph-dropdown">
+      <option value="solution1">Soluzione 1</option>
+      <option value="solution2">Soluzione 2</option>
+      <option value="solution3">Soluzione 3</option>
+    </select>
+  </div>
+  <div id="solution-graph" class="graph-plot"></div>
+</div>
+```
+
+```quizdown
+# Nel grafico soprastante, quale elemento rappresenta un singolo Dato?
+
+- [x] Un punto colorato
+> Ciascun punto colorato è un Dato. Il colore è determinato dalla classe che gli è stata assegnata
+- [ ] Le linee arancioni
+> Le linee arancioni rappresentano le operazioni che il programma esegue per prendere una decisione ed il modo in cui
+queste separano le due classi di Dati.
+- [ ] Un gruppo di punti dello stesso colore
+> Quasi. Gli insiemi di punti con lo stesso colore rappresentano le classi del nostro Problema di CLassificazione
+Binaria.
+
+```
+
+:::{.callout-important icon=false}
+
+# La Terza Soluzione
+
+Avrai notato la presenza nel grafico qui sopra di una soluzione di cui non abbiamo parlato: la Soluzione 3. \
+Quel approccio non utilizza `if` per determinare le proprie risposte, ma utilizza invece l'equazione di una retta per
+determinare quali input debbano restituire quale output. La sua implementazione è relativamente semplice ed allo stesso
+tempo è la base delle reti neurali moderne. \
+Prima di poterla affrontare dobbiamo tuttavia comprendere il tipo di problemi che questo tipo di soluzione ci può
+aiutare a risolvere.
+
+:::
+
+## Problemi di Separazione Lineare
+
+Iniziamo prendendo in considerazione una definizione:
+
+:::{.callout-tip icon=false}
+
+# DEFINIZIONE : Insiemi Linearmente Separabili
+
+In $R^2$, due insiemi di punti $\{a\} \in R^2$ e $\{b\} \in R^2$ si dicono Linearmente Separabili se esiste
+una retta tale per cui tutti i punti di $\{a\}$ sono da un "lato" della retta e tutti i punti di $\{b\}$ sono dall'altro
+"lato" della retta. \
+
+:::
+
+Vediamo assieme i vari punti di questa definizione:
+
+* $R^2$ : L'insieme dei punti $(x,y)$ con $x \in R$ e $y \in R$. Potresti conoscerlo con il nome di Piano Cartesiano.
+* $\{a\} \in R^2$ e $\{b\} \in R^2$ : Due insiemi di punti in $R^2$. Ciascun punto rimane esprimibile come $(x,y)$ con
+ $x \in R$ e $y \in R$, ovverosia numeri reali.
+* una retta : Una linea sul Piano Cartesiano, normalmente espressa con l'equazione $y = m*x + q$, oppure nella sua forma
+ implicita $a*x + b*y + c = 0$. Noi preferiremo usare questa seconda forma.
+* tutti i punti di $\{a\}$ sono da un "lato" della retta : Essere "da un lato" di una retta significa che per ogni punto
+ $(x',y') \in \{a\}$ abbiamo che $a*x' + b*y' + c > 0$ oppure che per ogni $(x',y') \in \{a\}$ sia che
+ $a*x' + b*y' + c > 0$.
+
+I Problemi di Separazione Lineare sono Problemi di Classificazione Binaria nei quali le due classi di punti sono anche
+Insiemi Linearmente Separabili. \
+Prendi ad esempio il prossimo grafico: i vari punti sul Piano Cartesiano rappresentano i Dati in
+input e sono suddivisi in due Insiemi Linearmente Separabili (graficamente rappresentati attraverso colori diversi). La
+retta, che puoi manipolare aggiustando i valori di $a$, $b$ e $c$, diventa verde quando separa correttamente i due
+insiemi. \
+
+```{=html}
+<div id="perceptron-demo" class="visual-container">
+  <div id="graph" class="graph-plot"></div>
+  <div class="controls-box controls-arrange3">
+      <label class="slider-control">
+        a:
+        <input id="w1-slider" class="slider-range"
+               type="range"
+               min="-2"
+               max="2"
+               step="0.1"
+               value="1">
+        <span id="w1-value" class="slider-value">1.0</span>
+      </label>
+      <label class="slider-control">
+        b:
+        <input id="w2-slider" class="slider-range"
+               type="range"
+               min="-2"
+               max="2"
+               step="0.1"
+               value="1">
+        <span id="w2-value" class="slider-value">1.0</span>
+      </label>
+      <label class="slider-control">
+        c:
+        <input id="b-slider" class="slider-range"
+               type="range"
+               min="-5"
+               max="5"
+               step="0.1"
+               value="0">
+        <span id="b-value" class="slider-value">0.0</span>
+      </label>
+  </div>
+  <div class="controls-box">
+      <p class="equation-display">
+        Equazione della Retta:
+        <strong id="equation">x + y = 0</strong>
+      </p>
+  </div>
+</div>
+```
+
+Un Problema di Separazione Lineare può essere risolto trovando una retta che separi i due Insiemi Linearmente
+Separabili, in modo simile a quello che hai fatto te manipolando la retta nel grafico. \
+Nelle prossime lezioni introdurremo passo dopo passo un algoritmo in grado di risolvere questo tipo di problemi.\
+
+
+## Problemi Non Linearmente Separabili
+
+Un notevole difetto del nostro ragionamento sui Problemi di Separazione Lineare è una delle principali assunzioni che
+abbiamo fatto mentre cercavamo di capire cosa fossero. \
+
+Introducendo i Problemi di Separazione Lineare abbiamo infatti dato per scontato che i Dati
+corrispondessero a due insiemi Linearmente Separabili, ma questo fatto è tutt'altro che scontato. \
+
+In circostanze normali, quando veniamo introdotti ad un nuovo problema non siamo a conoscenza di che "aspetto"
+potrebbero avere i Dati, tantomeno se tale problema sia un Problema di Separazione Lineare. Prendi come prova di ciò il
+grafico qua sotto: è apparentemente identico al precedente, ma i punti su di esso non sono immediatamente colorati. Un
+tasto è stato aggiunto ai controlli per la posizione della retta: una volta premuto i punti del grafico verranno
+colorati in base a due insiemi predeterminati.
+
+```{=html}
+ <div id="perceptron-2" class="visual-container">
+  <div id="graph2" class="graph-plot"></div>
+  <div class="controls-box controls-arrange4">
+      <label class="slider-control">
+        a:
+        <input id="w1-slider2" class="slider-range"
+               type="range"
+               min="-2"
+               max="2"
+               step="0.1"
+               value="1">
+        <span id="w1-value2" class="slider-value">1.0</span>
+      </label>
+      <label class="slider-control">
+        b:
+        <input id="w2-slider2" class="slider-range"
+               type="range"
+               min="-2"
+               max="2"
+               step="0.1"
+               value="1">
+        <span id="w2-value2" class="slider-value">1.0</span>
+      </label>
+      <label class="slider-control">
+        c:
+        <input id="b-slider2" class="slider-range"
+               type="range"
+               min="-5"
+               max="5"
+               step="0.1"
+               value="0">
+        <span id="b-value2">0.0</span>
+      </label>
+      <button id="toggle-reveal" class="custom-button">Reveal</button>
+  </div>
+  <div class="controls-box">
+      <p class="equation-display">
+        Equazione della Retta:
+        <strong id="equation2">x + y = 0</strong>
+      </p>
+  </div>
+</div>
+```
+
+Come hai potuto vedere i difetti legati al non sapere che "aspetto" abbiano i Dati non si limitano solo al rendere più
+difficile l'individuazione di una retta che li separi, ma possono anche portarci a tentare di risolvere un problema
+usando il metodo sbagliato. \
+
+Quello rappresentato dai dati in questo ultimo grafico è un Problema Non Linearmente Separabile ovverosia un problema i
+cui output non possono essere determinati controllando se un Dato, ovvero un punto, sia da un "lato" di una retta o
+dall'altro. \
+
+Nelle prossime lezioni affronteremo più accuratamente i Problemi Linearmente Separabili ed ignoreremo temporaneamente
+questa criticità di cui abbiamo discusso. La riprenderemo in mano in un secondo momento, quando avremo gli strumenti
+per affrontarla.
+
+
+[Vai alla Prossima Lezione →](../2_Perceptron/lec2.qmd)
+
+[⟵ Ritorna all'Elenco delle Lezioni](../0_Intro/lessonsIndex.qmd)
+

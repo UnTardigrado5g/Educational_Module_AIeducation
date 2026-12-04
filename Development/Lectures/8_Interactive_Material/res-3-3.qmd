@@ -1,0 +1,90 @@
+---
+title: "Esercizio di Programmazione #4"
+---
+
+## Esercizio di Programmazione : Implementare un Percettrone Completo
+
+Questo esercizio richiede di implementare un percettrone completo sia della capacità di produrre predizioni che della
+capacità di essere addestrato. Il problema associato è una variazione del problema della sagra del formaggio. \
+
+
+::: {.callout-warning icon=false collapse=true}
+
+# La Tradizionale Gita alla Sagra del Formaggio
+
+Marco ed i suoi amici hanno una tradizione: tutti gli anni si recano ad una Sagra del Formaggio locale. Ovviamente
+"tutti gli anni" non è esattamente corretto: alcuni anni piove ed altri anni vari impegni impediscono al gruppo di
+trovarsi. \
+
+Marco ha tenuto traccia ciascun anno delle condizioni meteo il giorno della sagra, il numero di suoi amici disponibili e
+ se il gruppo sia andato o meno alla Sagra del Formaggio. Questo storico lo ha tenuto su un file sul suo computer,
+usando il formato `[condizioni_meteo, numero_di_amici, decisione_andati_o_non_andati]`. \
+Nello specifico, le condizioni meteo sono espresse in una scala da 0 a 5, con 0 che equivale ad un intenso temporale e 5
+ che corrisponde ad un cielo limpido, il numero di amici è espresso con un numero intero e la decisione presa, ovverosia
+  se il gruppo sia andato oppure no, è espressa come `True` o `False`.
+
+Marco vuole provare a prevedere se quest'anno la tradizione della Sagra del Formaggio verrà mantenuta e per fare ciò ci
+chiede di scrivere un programma che, preso in considerazione lo storico, determini se quest'anno il gruppo andrà o meno
+.\
+
+Per creare questo programma, implementa un Percettrone che sia in grado di aggiornarsi ed utilizza lo storico per
+addestrarlo a prevedere se Marco andrà con i suoi amici alla Sagra del Formaggio.
+
+:::
+
+:::{.callout-important icon=false collapse=true}
+
+# Le Capacità del Percettrone Addestrabile
+
+Ricorda che il Percettrone Addestrabile deve avere le seguenti capacità:
+
+* Rappresentare una retta con parametri `a`, `b` e `c`
+* Valutare se un punto sia "sopra" o "sotto" la retta.
+* Venire addestrato sulla base di un singolo input `[numeroAmici, condizioniMeteo,risultato]` dallo storico.
+
+In particolare il processo di addestramento segue questi passaggi:
+
+1. Prende in input un elemento dallo storico
+2. Il Percettrone valuta in input e determina il proprio risultato
+3. Calcola l'errore
+4. Aggiorna i parametri `a`, `b` e `c` in base ai valori di `x` e `y` dallo storico, il valore dell'errore ed il Rateo
+di Apprendimento.
+
+:::
+
+:::{.callout-important icon=false collapse=true}
+
+# Generare i dati in input
+
+Per generare dati in input puoi utilizzare: \
+`import sagraFormaggio as sF` \
+
+Il quale offre le seguenti funzioni per generare i dati in input:\
+
+*`sF.genMeteo()`, genera un valore da 0 a 5 per rappresentare il meteo.\
+*`sF.genAmici()`, genera un numero da 0 a 10 per rappresentare il numero di amici.\
+*`sF.genElemento()`, genera un singolo elemento dello storico: una lista contenente `[numeroAmici, condizioniMeteo,
+risultato]`.\
+*`sF.genStorico()`, genera una lista contenente 50 elementi dello storico.\
+*`sF.genStorico(numeroElementi)`, genera una lista contenente il numero specificato di elementi dello storico.\
+
+:::
+
+
+<iframe
+  src="../../jupyterlite/repl/index.html?toolbar=1&kernel=python"
+  width="100%"
+  height="500">
+</iframe>
+
+:::{.callout-important icon=false collapse=true}
+
+# Scarica il tuo lavoro prima di continuare
+
+Nella Toolbar posizionata nella parte superiore della console che hai usato per affrontare il problema è presente un
+tasto Download per scaricare il codice da te scritto. \
+Il codice verrà altrimenti cancellato. \
+
+:::
+
+[Ritorna all'elenco dei materiali](resourceIndex.qmd)

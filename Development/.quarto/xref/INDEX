@@ -1,0 +1,197 @@
+{
+  "index.qmd": {
+    "index.html": "5009f683"
+  },
+  "TestRun/perceptron.qmd": {
+    "perceptron.html": "7d86dc20"
+  },
+  "TestRun/graphTest.qmd": {
+    "graphTest.html": "604771f5"
+  },
+  "TestRun/manimTest.qmd": {
+    "manimTest.html": "798d7cfc"
+  },
+  "TestRun/jupyterTest.qmd": {
+    "jupyterTest.html": "06caa435"
+  },
+  "TestRun/jupyterTest2.qmd": {
+    "jupyterTest2.html": "490932b6"
+  },
+  "Lectures/LinearSeparability/lec.qmd": {
+    "lec.html": "40dacbaf"
+  },
+  "c_calls/example.qmd": {
+    "example.html": "0fad1238"
+  },
+  "Lectures/1_LinearSeparability/lec1.qmd": {
+    "lec1.html": "424e3fb0"
+  },
+  "Lectures/2_Perceptron/lec2.qmd": {
+    "lec2.html": "84a94836"
+  },
+  "Lectures/3_Addestramento/lec3.qmd": {
+    "lec3.html": "b78d02e2"
+  },
+  "Lectures/4_FunzioniAttivazione/lec4.qmd": {
+    "lec4.html": "77354273"
+  },
+  "Lectures/5_DalNeuroneAllaRete/lec5.qmd": {
+    "lec5.html": "da40314f"
+  },
+  "Playground/CONTRIBUTING.md": {
+    "CONTRIBUTING.html": "e3dc2c06"
+  },
+  "jupyeterlite/consoles/jupyter-lite.ipynb": {
+    "jupyter-lite.html": "6a0d59ea"
+  },
+  "jupyeterlite/edit/jupyter-lite.ipynb": {
+    "jupyter-lite.html": "25c68d25"
+  },
+  "jupyeterlite/jupyter-lite.ipynb": {
+    "jupyter-lite.html": "ef820408"
+  },
+  "jupyeterlite/lab/jupyter-lite.ipynb": {
+    "jupyter-lite.html": "d73ae660"
+  },
+  "jupyeterlite/notebooks/jupyter-lite.ipynb": {
+    "jupyter-lite.html": "8b8875de"
+  },
+  "jupyeterlite/repl/jupyter-lite.ipynb": {
+    "jupyter-lite.html": "7e7091b3"
+  },
+  "jupyeterlite/tree/jupyter-lite.ipynb": {
+    "jupyter-lite.html": "4299fb21"
+  },
+  "jupyterlite/consoles/jupyter-lite.ipynb": {
+    "jupyter-lite.html": "2fb1adc3"
+  },
+  "jupyterlite/edit/jupyter-lite.ipynb": {
+    "jupyter-lite.html": "138e5705"
+  },
+  "jupyterlite/jupyter-lite.ipynb": {
+    "jupyter-lite.html": "10a166b2"
+  },
+  "jupyterlite/lab/jupyter-lite.ipynb": {
+    "jupyter-lite.html": "6b89950f"
+  },
+  "jupyterlite/notebooks/jupyter-lite.ipynb": {
+    "jupyter-lite.html": "11a8418e"
+  },
+  "jupyterlite/repl/jupyter-lite.ipynb": {
+    "jupyter-lite.html": "4f896e6d"
+  },
+  "jupyterlite/tree/jupyter-lite.ipynb": {
+    "jupyter-lite.html": "960b7ff1"
+  },
+  "old_index.qmd": {
+    "old_index.html": "3092c544"
+  },
+  "Lectures/0_Intro/Prerequisiti.qmd": {
+    "Prerequisiti.html": "ea482441"
+  },
+  "Lectures/0_Intro/Materials.qmd": {
+    "Materials.html": "63d1349c"
+  },
+  "Lectures/stuff.qmd": {
+    "stuff.html": "f2654146"
+  },
+  "Lectures/5_NeuroneArtificiale/lec5.qmd": {
+    "lec5.html": "740ead7b"
+  },
+  "Lectures/6_IntroduzioneReti/lec6.qmd": {
+    "lec6.html": "dd3323f1"
+  },
+  "Lectures/0_Intro/Junk.qmd": {
+    "Junk.html": "72338359"
+  },
+  "Lectures/7_digitsRecognition/lec7.qmd": {
+    "lec7.html": "73b57bda"
+  },
+  "Lectures/8_Interactive_Material/materials.qmd": {
+    "materials.html": "5cf1fe75"
+  },
+  "Lectures/8_Interactive_Material/resourceIndex.qmd": {
+    "resourceIndex.html": "c4e0b242"
+  },
+  "Lectures/0_Intro/lessonsIndex.qmd": {
+    "lessonsIndex.html": "c20e349c"
+  },
+  "Lectures/8_Interactive_Material/res-1-1.qmd": {
+    "res-1-1.html": "4b9dfcd4"
+  },
+  "Lectures/8_Interactive_Material/res-1-2.qmd": {
+    "res-1-2.html": "153f929a"
+  },
+  "Lectures/8_Interactive_Material/res-1-3.qmd": {
+    "res-1-3.html": "9912f745"
+  },
+  "Lectures/8_Interactive_Material/res-1-4.qmd": {
+    "res-1-4.html": "c283832b"
+  },
+  "Lectures/8_Interactive_Material/res-2-1.qmd": {
+    "res-2-1.html": "f29f76ac"
+  },
+  "Lectures/8_Interactive_Material/res-2-2.qmd": {
+    "res-2-2.html": "6a88e205"
+  },
+  "Lectures/8_Interactive_Material/res-2-3.qmd": {
+    "res-2-3.html": "54e4acf0"
+  },
+  "Lectures/8_Interactive_Material/res-2-4.qmd": {
+    "res-2-4.html": "8bfa85cd"
+  },
+  "Lectures/8_Interactive_Material/res-3-1.qmd": {
+    "res-3-1.html": "c48a2475"
+  },
+  "Lectures/8_Interactive_Material/res-3-2.qmd": {
+    "res-3-2.html": "46b5bbd0"
+  },
+  "Lectures/8_Interactive_Material/res-3-3.qmd": {
+    "res-3-3.html": "d485f52f"
+  },
+  "Lectures/8_Interactive_Material/res-4-1.qmd": {
+    "res-4-1.html": "42616e32"
+  },
+  "Lectures/8_Interactive_Material/res-4-2.qmd": {
+    "res-4-2.html": "f3203047"
+  },
+  "Lectures/8_Interactive_Material/res-4-3.qmd": {
+    "res-4-3.html": "ebf18ec6"
+  },
+  "Lectures/8_Interactive_Material/res-5-1.qmd": {
+    "res-5-1.html": "acba59eb"
+  },
+  "Lectures/8_Interactive_Material/res-5-2.qmd": {
+    "res-5-2.html": "c2127094"
+  },
+  "Lectures/8_Interactive_Material/res-5-3.qmd": {
+    "res-5-3.html": "a4b9350e"
+  },
+  "Lectures/8_Interactive_Material/res-5-4.qmd": {
+    "res-5-4.html": "c89f62c1"
+  },
+  "Lectures/8_Interactive_Material/res-6-1.qmd": {
+    "res-6-1.html": "8e7bc3e0"
+  },
+  "Lectures/8_Interactive_Material/res-6-2.qmd": {
+    "res-6-2.html": "be3857be"
+  },
+  "Lectures/8_Interactive_Material/res-6-3.qmd": {
+    "res-6-3.html": "d882d5dd"
+  },
+  "Lectures/8_Interactive_Material/res-6-4.qmd": {
+    "res-6-4.html": "a2b5b281"
+  },
+  "Lectures/8_Interactive_Material/res-6-5.qmd": {
+    "res-6-5.html": "87239682"
+  },
+  "Lectures/8_Interactive_Material/res-7-1.qmd": {
+    "res-7-1.html": "eec5d68d"
+  },
+  "Lectures/8_Interactive_Material/res-7-2.qmd": {
+    "res-7-2.html": "49add75e"
+  },
+  "Lectures/8_Interactive_Material/res-7-3.qmd": {
+    "res-7-3.html": "636875be"
+  }
+}

@@ -1,0 +1,88 @@
+---
+title: "Visualizzazione Interattiva #11"
+format:
+    html:
+        css:
+          - ../graphs.css
+          - ../variables.css
+        include-in-header:
+            text: |
+                <script src="../../jsAssets/digits-viewer.js"></script>
+---
+
+## Visualizzazione Interattiva : Cifre Scritte a Mano - Dati MNIST
+
+Questa visualizzazione permette di esplorare graficamente le caractteristiche di alcuni esempi presi dai dati del MNIST
+dataset do cifre scritte a mano. \
+
+```{=html}
+
+<div id="mnist-viewer" class="visual-container">
+
+  <div class="mnist-controls header-dropdown">
+    <label for="digit-selector">Digit:</label>
+
+    <select id="digit-selector" class="graph-dropdown">
+      <option value="0">0</option>
+      <option value="1">1</option>
+      <option value="2">2</option>
+      <option value="3">3</option>
+      <option value="4">4</option>
+      <option value="5">5</option>
+      <option value="6">6</option>
+      <option value="7">7</option>
+      <option value="8">8</option>
+      <option value="9">9</option>
+    </select>
+
+    <button id="next-entry" type="button" class="custom-button">
+      Prossima Cifra →
+    </button>
+
+    <span id="entry-counter"></span>
+  </div>
+
+  <div class="mnist-content">
+
+    <div class="mnist-image-section">
+      <h4>Cifra Scritta a Mano</h4>
+
+      <canvas
+        id="mnist-image"
+        width="280"
+        height="280">
+      </canvas>
+
+      <p>Premi su di un pixel per investigarne il valore.</p>
+    </div>
+
+    <div class="mnist-feature-section">
+      <h4>Pixel Selezionato:</h4>
+
+      <div
+        id="pixel-preview"
+        class="pixel-preview">
+      </div>
+
+      <h5 id="feature-label">Feature 0</h5>
+
+      <p>
+        Valore associato al pixel:
+        <strong id="pixel-value">0</strong>
+      </p>
+
+      <p id="pixel-coordinates">
+        Riga: 0, Colonna: 0
+      </p>
+    </div>
+
+  </div>
+
+  <p id="mnist-status" role="status"></p>
+
+</div>
+
+```
+
+[Ritorna all'elenco dei materiali](resourceIndex.qmd)
+

@@ -1,0 +1,12 @@
+---
+title: "Immagine #3"
+---
+
+## Immagine : Componenti e Predizione di un Neurone Artificiale
+
+Questa immagine mostra le componenti principali di un neurone artificiale (parametri, funzione di attivazione) ed il
+processo che dati gli input porta ad un risultato (detto predizione). \
+
+![Schema del Neurone Artificiale: Predizione](../5_NeuroneArtificiale/Neuron_ManimCE_v0.21.0.png)
+
+[Ritorna all'elenco dei materiali](resourceIndex.qmd)

@@ -1,0 +1,38 @@
+---
+title: "Esercizio di Programmazione #3"
+---
+
+## Esercizio di Programmazione : Implementare un Percettrone senza Addestramento
+
+Questo esercizio richiede di implementare un percettrone ed il suo solo processo di predizione. L'addestramento di un
+percettrone è un argomento pi avanzato da trattare in separata occasione. \
+
+::: {.callout-warning icon=false}
+
+# ESERCIZIO: Il Tuo Primo Percettrone
+
+Abbiamo introdotto due aspetti che ogni Percettrone deve avere: la capacità di memorizzare i parametri della retta e la
+capacità di valutare se un punto in input sia "sopra" o "sotto" la retta. \
+
+Quello che rimane è unire questi due elementi in una singola implementazione. Usa l'interfaccia qua sottostante per
+programmare la tua versione del Percettrone, in modo che abbia almeno queste due capacità. \
+
+:::
+
+<iframe
+  src="../../jupyterlite/repl/index.html?toolbar=1&kernel=python"
+  width="100%"
+  height="500">
+</iframe>
+
+:::{.callout-important icon=false collapse=true}
+
+# Scarica il tuo lavoro prima di continuare
+
+Nella Toolbar posizionata nella parte superiore della console che hai usato per affrontare il problema è presente un
+tasto Download per scaricare il codice da te scritto. \
+Il codice verrà altrimenti cancellato. \
+
+:::
+
+[Ritorna all'elenco dei materiali](resourceIndex.qmd)

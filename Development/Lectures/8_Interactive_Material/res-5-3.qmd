@@ -1,0 +1,12 @@
+---
+title: "Immagine #4"
+---
+
+## Immagine : Componenti e Addestramento di un Neurone Artificiale
+
+Questa immagine mostra le componenti principali di un neurone artificiale (parametri, funzione di attivazione) ed il
+processo che dato un esempio di addestramento porta ad un aggiornamento dei parametri. \
+
+![Schema del Neurone Artificiale: Predizione](../5_NeuroneArtificiale/NeuronError_ManimCE_v0.21.0.png)
+
+[Ritorna all'elenco dei materiali](resourceIndex.qmd)

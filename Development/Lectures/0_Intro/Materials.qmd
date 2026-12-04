@@ -1,0 +1,67 @@
+---
+title: "Strumenti e Materiali utilizzati"
+---
+
+Questo sito è stato realizzato usando Quarto, Jupyter Lite, JavaScript, Python3 e ManimCE.
+Il materiale didattico che incontrerai in queste pagine non è completamente originale: alcuni tra i problemi proposti e
+certe sezioni sono adattamenti di materiali originariamente in lingua inglese.
+In questa pagina troverai brevi descrizioni e link per ogni strumento e materiale non originale impiegato.
+
+## Strumenti:
+
+[Quarto](https://quarto.org/) è un software open source per la creazione di documenti tecnici, scientifici e didattici.
+Permette di realizzare siti web, libri, presentazioni e report combinando testo, codice e contenuti multimediali in un
+unico progetto. Integrabile con linguaggi come Python e R, consente di includere formule matematiche, grafici,
+animazioni e codice eseguibile. Supporta inoltre diversi formati di pubblicazione, tra cui HTML, PDF e Word. \
+
+[Jupyter](https://jupyter.org/) è un ecosistema open source di strumenti per la creazione e l'esecuzione di documenti interattivi che
+combinano testo, codice e contenuti multimediali. Attraverso i notebook, permette di organizzare il codice in celle
+eseguibili singolarmente, affiancandolo a spiegazioni, formule matematiche, tabelle e grafici. \
+
+[Manim Community Edition](https://www.manim.community/) (ManimCE) è una libreria open source scritta in Python per la
+creazione di animazioni matematiche e scientifiche. Consente di programmare animazioni di formule, grafici, diagrammi e
+concetti geometrici, offrendo un controllo preciso sugli elementi visivi e sui loro movimenti.\
+
+[Plotly.js](https://plotly.com/javascript/) è una libreria open source scritta in JavaScript per la creazione di
+grafici e visualizzazioni interattive.
+Supporta numerose tipologie di grafici, tra cui grafici statistici, scientifici e tridimensionali, permettendo di
+personalizzarne l'aspetto e di interagire con i dati rappresentati. \
+In questo progetto viene utilizzata per realizzare i grafici interattivi presenti nelle attività didattiche,
+consentendo agli studenti di modificare i parametri e osservare in tempo reale gli effetti sulle rappresentazioni
+grafiche. La libreria è distribuita con licenza MIT, che ne consente l'utilizzo, la modifica e la redistribuzione, anche
+ a fini commerciali, a condizione di mantenere le informazioni sul copyright e il testo della licenza nelle copie o
+ nelle parti sostanziali del software. Queste copie sono presenti all'interno della risorsa nella cartella
+ jsAssets/plotly_distribution_files .\
+
+Il dataset MNIST è una raccolta di immagini di cifre manoscritte, sviluppata da Yann LeCun e Corinna Cortes. Contiene
+70.000 immagini in scala di grigi, ciascuna con una risoluzione di 28 × 28 pixel, suddivise in un insieme di
+addestramento di 60.000 immagini e un insieme di test di 10.000 immagini. È ampiamente utilizzato nel campo del machine
+ learning per lo studio e la sperimentazione di algoritmi di classificazione delle immagini.\
+In questo sito, questo dataset è stato usato per creare alcuni esercizi e visualizzazioni. Il dataset originale è
+distribuito con licenza Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0), che ne consente la
+condivisione e l'adattamento, anche a fini commerciali, a condizione di attribuire correttamente la paternità
+dell'opera e distribuire eventuali opere derivate con la stessa licenza.\
+
+## Contenuti da Fonti Terze:
+
+Il problema della Sagra del Formaggio, proposto in varie lezioni di questa risorsa, è un adattamento di un esempio
+proposto da Michael Nielsen nel libro [Neural Networks and Deep Learning](https://neuralnetworksanddeeplearning.com/),
+pubblicato nel 2015. L'opera è distribuita con licenza Creative Commons Attribution 3.0 Unported (CC BY 3.0), che ne
+consente la condivisione e l'adattamento, anche a fini commerciali, a condizione di attribuire correttamente la
+paternità dell'opera originale.\
+Nel Novembre 2026, questa risorsa è stata volontariamente resa inaccessibile dal suo creatore. \
+
+[Tensorflow Playground](https://playground.tensorflow.org/) è uno strumento interattivo che permette di esplorare il funzionamento delle reti neurali
+attraverso un'interfaccia grafica. Il codice sorgente del progetto è disponibile su GitHub ed è distribuito con licenza
+ Apache License 2.0, che ne consente l'utilizzo, la modifica e la redistribuzione, anche a fini commerciali, nel
+ rispetto delle condizioni previste dalla licenza.\
+ In questo progetto viene utilizzata una versione modificata della risorsa originale, adattata per integrarsi nel
+ materiale didattico. In particolare, sono state apportate modifiche al file index.html per adattarne la disposizione
+ degli elementi all'interno del sito. Tutti i necessari dettagli sono disponibili nell'installazione locale dello
+ strumento, nella sua apposita cartella nominata Playground. \
+
+
+
+
+
+

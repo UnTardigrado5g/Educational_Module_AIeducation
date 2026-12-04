@@ -1,0 +1,69 @@
+---
+title: "Visualizzazione Interattiva #3"
+format:
+    html:
+        css:
+          - ../graphs.css
+          - ../variables.css
+        include-in-header:
+            text: |
+                <script src="../../jsAssets/plotly.js"></script>
+                <script src="../../jsAssets/linSepExample1.js"></script>
+---
+
+## Visualizzazione Interattiva : Distinguere Insiemi Linearmente Separabili e Non-Linearmente Separabili
+
+Questa visualizzazione sottolinea la difficile distinzione tra insiemi linearmenete separabili e non-linearmente
+separabili. Mentre con [la precedente visualizzazione](res-1-3.qmd) i punti erano chiaramente linearmente separabili, in
+ questa visualizzazione questo aspetto è inizialmente nascosto. \
+ Si propone di provare a determinare la retta che divide correttamente i dati prima di rivelare i colori dei punti. E'
+ possibile determinare se questi sono linearmente separabili prima di controllare "manualmente" ? \
+
+ ```{=html}
+ <div id="perceptron-2" class="visual-container">
+  <div id="graph2" class="graph-plot"></div>
+  <div class="controls-box controls-arrange4">
+      <label class="slider-control">
+        a:
+        <input id="w1-slider2" class="slider-range"
+               type="range"
+               min="-2"
+               max="2"
+               step="0.1"
+               value="1">
+        <span id="w1-value2" class="slider-value">1.0</span>
+      </label>
+      <label class="slider-control">
+        b:
+        <input id="w2-slider2" class="slider-range"
+               type="range"
+               min="-2"
+               max="2"
+               step="0.1"
+               value="1">
+        <span id="w2-value2" class="slider-value">1.0</span>
+      </label>
+      <label class="slider-control">
+        c:
+        <input id="b-slider2" class="slider-range"
+               type="range"
+               min="-5"
+               max="5"
+               step="0.1"
+               value="0">
+        <span id="b-value2">0.0</span>
+      </label>
+      <button id="toggle-reveal" class="custom-button">Reveal</button>
+  </div>
+  <div class="controls-box">
+      <p class="equation-display">
+        Equazione della Retta:
+        <strong id="equation2">x + y = 0</strong>
+      </p>
+  </div>
+</div>
+```
+
+
+[Ritorna all'elenco dei materiali](resourceIndex.qmd)
+

@@ -1,0 +1,590 @@
+---
+title: "Riconoscere Cifre Scritte a Mano"
+filters:
+    - quizdown
+format:
+    html:
+        include-after-body:
+            text: |
+                <script src="../../jsAssets/digits-viewer.js"></script>
+---
+
+## Risolvere Problemi Complessi
+
+Introduciamo adesso un nuovo problema. \
+Scegliamo appositamente un problema più complesso dei precedenti, in modo da poter confrontare una soluzione basata su
+di un singolo Neurone Artificiale con una basata su di una Rete Neurale. \
+
+::: {.callout-warning icon=false}
+
+# PROBLEMA : Riconoscere Cifre Scritte a Mano
+
+Il Dataset MNIST contiene una raccolta di immagini in bianco e nero di cifre scritte a mano. Ogni immagine è composta da
+ una matrice 28x28 di pixels, per un totale di 784 valori. Ciascuno di questi valori interi è compreso tra 0(nero) e 255
+ (bianco). \
+
+Vogliamo scrivere un programma che sia in grado di imparare a riconoscere le cifre ed assegnarle al gruppo
+corrispondente. Sappiamo dunque che: \
+
+* Il numero di Feature dei dati in ingresso è 784, corrispondente al numero di valori che rappresentano ciascuna
+immagine.
+* Il valore od i valori in output devono determinare a quale delle 10 categorie di cifre (0, 1, ..., 8 e 9) l'immagine
+appartiene.
+
+Di seguito la rappresentazione di alcuni esempi presi dal dataset MNIST:
+
+```{=html}
+
+<div id="mnist-viewer" class="visual-container">
+
+  <div class="mnist-controls header-dropdown">
+    <label for="digit-selector">Digit:</label>
+
+    <select id="digit-selector" class="graph-dropdown">
+      <option value="0">0</option>
+      <option value="1">1</option>
+      <option value="2">2</option>
+      <option value="3">3</option>
+      <option value="4">4</option>
+      <option value="5">5</option>
+      <option value="6">6</option>
+      <option value="7">7</option>
+      <option value="8">8</option>
+      <option value="9">9</option>
+    </select>
+
+    <button id="next-entry" type="button" class="custom-button">
+      Prossima Cifra →
+    </button>
+
+    <span id="entry-counter"></span>
+  </div>
+
+  <div class="mnist-content">
+
+    <div class="mnist-image-section">
+      <h4>Cifra Scritta a Mano</h4>
+
+      <canvas
+        id="mnist-image"
+        width="280"
+        height="280">
+      </canvas>
+
+      <p>Premi su di un pixel per investigarne il valore.</p>
+    </div>
+
+    <div class="mnist-feature-section">
+      <h4>Pixel Selezionato:</h4>
+
+      <div
+        id="pixel-preview"
+        class="pixel-preview">
+      </div>
+
+      <h5 id="feature-label">Feature 0</h5>
+
+      <p>
+        Valore associato al pixel:
+        <strong id="pixel-value">0</strong>
+      </p>
+
+      <p id="pixel-coordinates">
+        Riga: 0, Colonna: 0
+      </p>
+    </div>
+
+  </div>
+
+  <p id="mnist-status" role="status"></p>
+
+</div>
+
+```
+:::
+
+Questo problema può essere affrontato con molteplici strategie, ma noi ci concentreremo sull'utilizzare singoli Neuroni
+Artificiali e Reti Neurali. Ci approfitteremo di questa occasione per confrontare questi due strumenti. \
+
+Siccome confrontare questi due metodi potrebbe richiedere del tempo, dividiamo il lavoro in TASK. Sentiti libero di
+affrontare le prime due task nell'ordine che ti aggrada, ma presta attenzione alla TASK 4, in quanto richiede di aver
+già risolto le task precedenti. \
+
+:::{.callout-warning icon=false collapse=true}
+# TASK 1 : Singolo Neurone Artificiale
+
+Per iniziare, utilizziamo il Neurone Modulare disponibile usando `import neuroneModulare`. \
+
+Sappiamo che il nostro Neurone Artificiale può distinguere tra 2 insiemi, ovverosia insiemi, di input. \
+In questo problema, abbiamo 10 diverse categorie: le 10 cifre presenti tra i dati. \
+Il singolo neurone può dunque distinguere al più tra una delle cifre e tutte le altre.\
+
+Scegli una cifra tra 0 e 9 (ad esempio: 3) ed addestra un Neurone Artificiale che distingua tra le immagini in input
+contenenti quella cifra e tutte le altre. \
+
+Utilizza poi `import testing` per accedere alla funzione `testing.valutaNeurone(neurone,x,y)`. Questa funzione
+restituirà un oggetto contenente una serie di misure sui risultati del tuo neurone.
+
+:::
+
+:::{.callout-warning icon=false collapse=true}
+# TASK 2 : Rete Neurale a singolo Layer
+
+Prova adesso a risolvere il problema usando una rete neurale con un singolo layer. \
+Una versione modulare di Rete Neurale è disponibile usando `import retiNeurali`. \
+
+Siccome stiamo utilizzando un singolo layer, quello stesso layer determinerà anche l'output della intera rete. \
+Sapendo che ci sono 10 cifre e che ciascun neurone può distinguere una cifra da tutte le altre, prova ad utilizzare 10
+neuroni. \
+Fai anche attenzione al fatto che dovrai trovare un modo per convertire i 10 risultati dei neuroni in un singolo Label
+contenente la cifra individuata. \
+
+Utilizza poi `import testing` e `testing.valutaReteNeurale(neurone,x,y)` per ottenere delle misure dell'efficacia della
+tua rete.
+:::
+
+:::{.callout-warning icon=false collapse=true}
+# TASK 3 : Rete Neurale a multipli Layer
+
+Utilizza una Rete Neurale con multipli Layer per risolvere il problema, usando la rete modulare disponibile con `import
+retiNeurali`. \
+
+Nell'impostare la tua rete neurale, prova differenti combinazioni di Layer e quantità di Neuroni Artificiali in essi.
+Puoi anche considerare diverse combinazioni di Funzioni di Attivazione. Un esempio può essere:\
+`rn = ReteNeurale(numeroInput = 784, configurazioneLayer = [64, 10], configurazioneAttivazioni = ["relu","sigmoid"],
+rateoAddestramento = 0.01)` \
+
+Utilizza poi `import testing` e `testing.valutaReteNeurale(neurone,x,y)` per ottenere delle misure dell'efficacia delle
+tue reti.
+
+:::
+
+:::{.callout-warning icon=false collapse=true}
+# TASK 4 : Confrontare Soluzioni
+
+Confronta i risultati ottenuti nelle TASK precedenti. \
+Utilizza le funzioni disponibili usando `import testing` per determinare quale strategia ottiene i risultati più precisi
+. \
+
+Prova anche ad addestrare la stessa Rete Neurale usando più o meno Dati di Addestramento. Consulta il suggerimento
+sottostante sulla gestione dei dati per sapere come fare.
+
+:::
+
+:::{.callout-important icon=false collapse=true}
+
+# Gestione dei Dati MNIST
+
+Per accedere ai dati MNIST utilizza:
+```
+from mnist_input import MNIST_Dati as mnist
+dati = mnist(selezione=n)
+```
+
+Il valore `n` deve essere un numero intero tra 0 e 4. Questo argomento ti permette di selezionare tra 5 versioni dei
+dati MNIST. Ciascuna versione contiene più dati della precedente: la prima (`n=0`) contiene 1000 cifre ed i loro label,
+mentre l'ultima (`n=4`) ne contiene 5000. \
+
+Una volta ottenuti i dati potrai usare i seguenti metodi:
+
+* `data.mostraSingolo(indice=i)`, il quale mostra l'immagine della cifra corrispondente all'indice fornito. Nota che
+l'indice deve essere un numero da 0 a `n-1`, dove n è il numero di cifre tra i tuoi dati (il quale dipende dalla tua
+selezione in `dati = mnist(selezione=n)`).
+* `x, y = data.multipliDati(quantita=j)`, il quale inserirà in `x` i dati relativi alle immagini contenenti le cifre ed
+in `y` i relativi label. Il valore di `j` determina il numero di Dati di Addestramento che vengono forniti e deve essere
+ un numero compreso tra 0 e `n-1`.
+
+:::
+
+:::{.callout-important icon=false collapse=true}
+
+# Utilizzare il Neurone Modulare
+
+Per utilizzare il Neurone Modulare avrai bisogno di usare:
+
+* `import reteUtils as utils # contiene una serie di funzioni di attivazione e per il calcolo dell'errore`
+* `import neuroneModulare as neurone # contiene l'implementazione di un Neurone modulare`
+
+Nello specifico, puoi utilizzare:
+
+* `utils.attivazioneSigmoide(x)`, che fornisce la Funzione di Attivazione sigmoide.
+* `utils.attivazioneLineare(x)`, che fornisce la Funzione di Attivazione lineare.
+* `utils.attivazioneTangenteIperbolica(x)`, che fornisce la Funzione di Attivazione tangente iperbolica.
+* `utils.attivazioneReLU(x)`, che fornisce la Funzione di Attivazione ReLU.
+* `utils.erroreSemplice(x)`, che fornisce la funzione per il calcolo dell'errore.
+
+Il Neurone Modulare può essere usato come segue:
+```python
+import neuroneModulare as nm
+
+weights = [1, 2, -3] # Pesi iniziali per il Neurone
+bias = -2 # Bias iniziale
+learning_rate = 0.01 # Learning Rate
+activation = # Inserisci qua il nome della tua funzione di attivazione senza "()"
+error = #inserisci qua il nome della tua funzione di calcolo dell'errore senza "()"
+
+neuron = nm.neuroneModulare(weights, bias, learning_rate, activation, error)
+
+input = [8,1,-2] # Valori in input per predizione
+neuron.predizione(input) # Fai predirre al Neurone il label.
+neuron.predizione(input, verbose=True) # verbose permette di vedere i passaggi svolti
+
+inputTraining = [2, 1, 2] # Valori in input per addestramento
+labelTraining = 1 # Label per addestramento
+neuron.addestramento(inputTraining, labelTraining) # Addestra il neurone su di un punto
+neuron.addestramento(inputTraining, labelTraining, verbose=True) # verbose permette di vedere i passaggi svolti
+```
+:::
+
+:::{.callout-important icon=false collapse=true}
+
+# Utilizzare la Rete Neurale modulare
+
+Per poter utilizzare la Rete Modulare, devi usare: \
+`from retiNeurali import ReteNeurale`
+
+Per costruire la tua rete usa:
+```python
+rete = ReteNeurale(
+    numeroInput = n, # n è il numero di Feature in input per la tua rete
+    configurazioneLayer = [x1, x2, ..., xn],
+    ## il numero di elementi di questa lista è il numero di Layer, i valori di x1, x2, ..., xn sono il numero di neuroni
+    ## dei corrispettivi Layer.
+    configurazioneAttivazioni = ["sigmoide", "lineare", ..., "relu"],
+    ## il numero di elementi di questa lista deve essere uguale al numero di Layer. Ciascun elemento della lista deve
+    ## essere una stringa contenente il nome della Funione di Attivazione da utilizzare per il corrispettivo Layer.
+    rateo_addestramento = 0.01 # il valore del Rateo di Addestramento
+)
+
+```
+
+Una volta creata la tua rete puoi addestrarla o compiere predizioni:
+
+* `rete.predizione(input)`, compie una predizione usando un singolo dato in input. Nel nostro caso un dato è composto da
+ 784 Feature.
+* `rete.addestramento(inputs, targets)`, addestra la rete sui Dati di Addestramento forniti. `inputs` contiene una lista
+ di multipli dati, ciascuno composto da 784 Feature. Questa lista può avere anche un singolo elemento.
+
+:::
+
+:::{.callout-important icon=false collapse=true}
+
+# Compiere Test per le Task
+
+Per poter misurare i risultati, puoi utilizzare:
+`import testing`
+
+Potrai così usare le seguenti funzioni:
+
+* `testing.valuta_neurone(neurone, X, y)`, la quale restituisce le misure del `neurone` calcolate usando i dati
+ `X` e `y`.
+* `testing.valuta_rete_neurale(rete, X, y)`, la quale restituisce le misure della `rete` calcolate usando i dati `X` e
+`y`.
+
+Nello specifico le misure calcolate da queste funzioni sono:
+
+* Errore medio : la media dell'errore calcolato su ciascun dato in `X`.
+* Numero predizioni corrette : il numero di predizioni che corrispondono al Label
+* Numero totale predizioni : il numero complessivo di predizioni effettuate
+* Accuratezza : $\frac{\text{Numero predizioni corrette}}{\text{Numero totale predizioni}}$
+
+Alcune misure sono incluse solo in certi casi:
+
+* Vero Positivo, Vero Negativo, Falso Positivo and Falso Negativo : inclusi nei test di neuroni e reti con un
+singolo output.
+* Matrice di Confusione : inclusa nei test di reti con multipli neuroni nell'ultimo Layer. Questa struttura, simile ad
+una tabella, mostra per ciascuna coppia $(\text{Label Predetto}, \text{Label Corretto})$ il numero di predizioni che
+hanno ottenuto come risultato $\text{Label Predetto}$ e che secondo i valori in `y` avrebbero dovuto ottenere risultato
+$\text{Label Corretto}$
+
+:::
+
+<iframe
+  src="../../jupyterlite/repl/index.html?toolbar=1&kernel=python&code=import%20numpy%20as%20np%3B%0Aimport%20matplotlib.pyplot%20as%20plt"
+  width="100%"
+  height="500">
+</iframe>
+
+:::{.callout-important icon=false collapse=true}
+
+# Scarica il tuo lavoro prima di continuare
+
+Nella Toolbar posizionata nella parte superiore della console che hai usato per affrontare il problema è presente un
+tasto Download per scaricare il codice da te scritto. \
+Il codice verrà altrimenti cancellato. \
+
+:::
+
+## Migliorare le Reti Neurali
+
+Per ottenere risultati migliori nell'Addestramento di una rete neurale possiamo introdurre quattro nuove caratteristiche
+ nel
+ nostro algoritmo di Addestramento: le Epoche, i Dati di Validazione, le Batch ed i Dati di Test. \
+Una volta introdotti questi ultimi concetti, procederemo ad applicarli ad una Rete Neurale, per poi confrontare i
+risultati con una Rete Neurale che non ne fa uso.
+
+Iniziamo parlando di Epoche. \
+Quando addestriamo una Rete Neurale succede spesso che usare ciascun Dato di Addestramento una volta sola non sia
+sufficiente. Il Rateo di Addestramento riduce infatti la variazione di Pesi e Bias per ciascun aggiornamento e può
+causare un problema noto come Underfitting.
+
+:::{.callout-tip icon=false}
+
+# Underfitting
+
+Quando una Rete Neurale viene addestrata, può succedere che la quantità di Dati di Addestramento e la durata
+dell'Addestramento stesso non siano sufficienti per permettere alla rete di fare predizioni accurate. \
+Questo fenomeno si chiama Underfitting, o sotto-adattamento, e impedisce alla Rete Neurale di risolvere il problema per
+la quale è stata addestrata con sufficiente precisione.
+
+:::
+
+Quando non si hanno a disposizione Dati di Addestramento aggiuntivi, la strategia che si può adottare è quella di
+addestrare la rete più volte usando gli originali Dati di Addestramento, rimescolandoli di volta in volta. \
+Una Epoca è quindi la misura del numero di volte che i Dati di Addestramento sono stati usati per addestrare una Rete
+Neurale. \
+Ad esempio, se una Rete Neurale viene addestrata per 10 Epoche, significa che è stata addestrata usando lo stesso
+insieme di Dati di Addestramento 10 volte. Ciascuna di quelle 10 volte, l'ordine dei Dati di Addestramento forniti alla
+Rete è stato cambiato. \
+
+Parliamo ora di Dati di Validazione. \
+I Dati di Validazione sono un secondo gruppo di dati strutturati nella forma `[Feature, Label]`, come i Dati di
+Addestramento.\
+I Dati di Validazione non vengono però usati durante l'Addestramento, ma bensì vengono utilizzati esclusivamente per
+misurare la precisione della Rete Neurale alla fine di ogni Epoca. \
+Questo permette di evitare un noto problema delle Reti Neurali: l'Overfitting.\
+
+:::{.callout-tip icon=false}
+
+# Overfitting
+
+Quando una Rete Neurale viene addestrata, può verificarsi l'Overfitting, ovvero quando le predizioni della rete
+diventano troppo specifiche rispetto ai Dati di Addestramento. \
+Quando questo avviene, la precisione delle predizioni della Rete su dati non presenti tra i Dati di Addestramento
+diminuisce. Tra questi dati con accuratezza ridotta sono inclusi: Dati di Validazione, Dati di Test e dati inediti di
+cui non si conosce il Label.
+
+:::
+
+I Dati di Validazione vengono dunque utilizzati per individuare quando si sta verificando l'Overfitting e fermare
+l'Addestramento. \
+Possiamo infatti considerare che:
+
+* L'Overfitting riduce la precisione delle predizioni sui Dati di Validazione, in quanto non sono Dati di Addestramento.
+* Usiamo i Dati di Validazione per misurare la precisione delle predizioni di Reti Neurali addestrate sui Dati di
+Addestramento.
+
+Da questi due fatti, possiamo intuire che quando la precisione misurata sui Dati di Test si riduce si stia verificando
+un caso di Overfitting. In questi casi, possiamo interrompere l'Addestramento. \
+Interrompere l'Addestramento è una misura che contiene il problema, ma semplicemente impedisce al problema di
+svilupparsi. I Dati di Validazione possono essere quindi essere considerati uno strumento "sentinella", ovvero capace
+solo di identificare la presenza di un problema, senza poterlo cancellare.
+
+```quizdown
+## Oltre ad usare i Dati di Validazione, quale dei seguenti strumenti già noti può aiutare a limitare i danni del Overfitting?
+
+- [x] Rateo di Addestramento dal valore molto basso.
+> Un basso Rateo di Addestramento rallenta la velocità dell'Addestramento. Ciò significa che questo richiederà più
+Epoche, ma anche che durante la prima Epoca nella quale compare Overfitting la variazione di Pesi e Bias sarà minore.
+- [ ] Funzioni di Attivazione
+> Le Funzioni di Attivazione permettono ai neuroni di elaborare informazioni in modo non lineare, ma la loro semplice
+presenza non impedisce l'Overfitting.
+- [ ] Numero di Neuroni nel Layer di Output
+> Il numero di neuroni nello Strato di Output dipende dal tipo di problema da risolvere e non costituisce uno strumento
+ diretto per limitare l'Overfitting.
+- [ ] Numero di Epoche di Addestramento molto elevato
+> Un numero elevato di Epoche può favorire l'Overfitting, perché il modello ha più occasioni per adattarsi
+eccessivamente agli esempi di addestramento.
+
+```
+
+Un'altra categoria di dati che condivide la struttura `[Feature, Label]` con Dati di Addestramento e Dati di Validazione
+ sono i Dati di Test. \
+Questo tipo di dati viene utilizzato alla fine del processo di Addestramento per compiere una ultima misura della
+accuratezza delle predizioni della Rete Neurale. \
+
+Il ruolo di questi dati è quello di fornire una ultima misura della accuratezza della Rete Neurale, usando dati sui
+quali quella Rete non è stata addestrata (come invece con i Dati di Addestramento) e con i quali non è stata misurata (
+come invece con i Dati di Validazione).\
+
+Per ultime, introduciamo le Batch. \
+Una Batch è un piccolo sotto-insieme di Dati di Addestramento che viene utilizzato per rendere più efficiente il
+processo di Addestramento. \
+Usando questa tecnica, invece di aggiornare Pesi e Bias per ciascun dato, viene eseguita la predizione per ciascun
+elemento della Batch. Gli Errori di ciascuna predizione vengono combinati assieme e viene eseguito un unico
+aggiornamento di Pesi e Bias. \
+
+Proviamo adesso ad addestrare una Rete Neurale usando queste tecniche. La confronteremo poi con una Rete che non impiega
+ queste tecniche e confronteremo le misure delle loro accuratezze. \
+
+::: {.callout-warning icon=false collapse=true}
+
+# PROBLEMA : Riconoscere Cifre Scritte a Mano
+
+Il Dataset MNIST contiene una raccolta di immagini in bianco e nero di cifre scritte a mano. Ogni immagine è composta da
+ una matrice 28x28 di pixels, per un totale di 784 valori. Ciascuno di questi valori interi è compreso tra 0(nero) e 255
+ (bianco). \
+
+Vogliamo scrivere un programma che sia in grado di imparare a riconoscere le cifre ed assegnarle al gruppo
+corrispondente. Sappiamo dunque che: \
+
+* Il numero di Feature dei dati in ingresso è 784, corrispondente al numero di valori che rappresentano ciascuna
+immagine.
+* Il valore od i valori in output devono determinare a quale delle 10 categorie di cifre (0, 1, ..., 8 e 9) l'immagine
+appartiene.
+
+:::
+
+:::{.callout-warning icon=false collapse=true}
+# TASK 1 : Separare Dati di Addestramento, Validazione e Test.
+
+Come primo passo, prepara i tre tipi di Dati che useremo: Dati di Addestramento, di Validazione e di Test.\
+
+Considera ad esempio:
+```
+from mnist_input import MNIST_Dati as mnist
+dati = mnist(selezione=n)
+x_validazione, y_validazione = data.multipliDati(selezione="validazione")
+```
+
+:::
+
+:::{.callout-warning icon=false collapse=true}
+# TASK 2 : Addestrare una Rete Neurale con le nuove tecniche
+
+Prova ad addestrare una Rete Neurale usando Epoche, Batch e Dati di Validazione.\
+
+Per decidere quando fermare l'Addestramento, prova ad usare un ciclo `while` che verifichi se una delle misure fornite
+da `testing.valuta_rete_neurale(rete, x_validazione, y_validazione)` stia peggiorando.
+
+:::
+
+:::{.callout-warning icon=false collapse=true}
+# TASK 3 : Dati di Test e Comparazione
+
+Addestra una seconda Rete Neurale senza usare Epoche, Batch o Dati di Validazione.\
+
+Prova poi ad utilizzare `testing.valuta_rete_neurale(rete, x_test, y_test)` e `testing.valuta_rete_neurale(rete,
+x_addestramento, y_addestramento)` per verificare quale delle due Reti  più precisa e su quali tipi di dato tale
+precisione è più elevata.
+
+:::
+
+:::{.callout-important icon=false collapse=true}
+
+# Gestione dei Dati MNIST
+
+Per accedere ai dati MNIST utilizza:
+```
+from mnist_input import MNIST_Dati as mnist
+dati = mnist(selezione=n)
+```
+
+Il valore `n` deve essere un numero intero tra 0 e 4. Questo argomento ti permette di selezionare tra 5 versioni dei
+dati MNIST. Ciascuna versione contiene più dati della precedente: la prima (`n=0`) contiene 1000 cifre ed i loro label,
+mentre l'ultima (`n=4`) ne contiene 5000. \
+
+Una volta ottenuti i dati potrai usare i seguenti metodi:
+
+* `data.mostraSingolo(indice=i, selezione="test")`, il quale mostra l'immagine della cifra corrispondente
+all'indice fornito. Nota che l'indice deve essere un numero da 0 a `n-1`, dove n è il numero di cifre tra i tuoi dati
+(il quale dipende dalla tua selezione in `dati = mnist(selezione=n)`). L'argomento `selezione="addestramento"` ti
+permette di scegliere da quali dati visualizzare l'immagine, scegliendo tra `"addestramento"`, `"validazione"` e
+`"test"`.
+* `x, y = data.multipliDati(quantita=j, selezione="validazione")`, il quale inserirà in `x` i dati relativi alle
+immagini contenenti
+le cifre ed in `y` i relativi label. Il valore di `j` determina il numero di Dati di Addestramento che vengono forniti e
+ deve essere un numero compreso tra 0 e `n-1`. L'argomento `selezione="addestramento"` ti permette di scegliere da quali
+  dati visualizzare l'immagine, scegliendo tra `"addestramento"`, `"validazione"` e `"test"`.
+* `x, y = data.multipliDati(selezione="addestramento")`, il quale inserirà in `x` tutti i dati relativi alle
+immagini contenenti le cifre ed in `y` i relativi label. Quando `quantita` non viene specificato, vengono restituiti
+tutti i dati del tipo specificato da `selezione`.
+
+:::
+
+:::{.callout-important icon=false collapse=true}
+
+# Utilizzare la Rete Neurale modulare
+
+Per poter utilizzare la Rete Modulare, devi usare: \
+`from retiNeurali import ReteNeurale`
+
+Per costruire la tua rete usa:
+```python
+rete = ReteNeurale(
+    numeroInput = n, # n è il numero di Feature in input per la tua rete
+    configurazioneLayer = [x1, x2, ..., xn],
+    ## il numero di elementi di questa lista è il numero di Layer, i valori di x1, x2, ..., xn sono il numero di neuroni
+    ## dei corrispettivi Layer.
+    configurazioneAttivazioni = ["sigmoide", "lineare", ..., "relu"],
+    ## il numero di elementi di questa lista deve essere uguale al numero di Layer. Ciascun elemento della lista deve
+    ## essere una stringa contenente il nome della Funione di Attivazione da utilizzare per il corrispettivo Layer.
+    rateo_addestramento = 0.01 # il valore del Rateo di Addestramento
+)
+
+```
+
+Una volta creata la tua rete puoi addestrarla o compiere predizioni:
+
+* `rete.predizione(input)`, compie una predizione usando un singolo dato in input. Nel nostro caso un dato è composto da
+ 784 Feature.
+* `rete.addestramento(inputs, targets)`, addestra la rete sui Dati di Addestramento forniti.
+`inputs` contiene una lista di multipli dati, ciascuno composto da 784 Feature. Questa lista può avere anche un singolo
+elemento. La durata di questo Addestramento è 1 Epoca ed avviene usando 1 dato alla volta.
+* `rete.addestramento(inputs, targets, epoche, dimensione_batch)`, addestra la rete sui Dati di Addestramento forniti.
+`inputs` contiene una lista di multipli dati, ciascuno composto da 784 Feature. Questa lista può avere anche un singolo
+elemento. L'argomento `epoche` determina la durata dell'addestramento in Epoche, mentre `dimensione_batch` determina
+quanti elementi fanno parte di ciascun Batch (ad esempio `dimensione_batch=5`, addestra la Rete su sotto-insiemi di 5
+dati alla volta)
+
+:::
+
+:::{.callout-important icon=false collapse=true}
+
+# Compiere Test per le Task
+
+Per poter misurare i risultati, puoi utilizzare:
+`import testing`
+
+Potrai così usare le seguenti funzioni:
+
+* `testing.valutaNeurone(neurone, X, y)`, la quale restituisce le misure del `neurone` calcolate usando i dati
+ `X` e `y`.
+* `testing.valuta_rete_neurale(rete, X, y)`, la quale restituisce le misure della `rete` calcolate usando i dati `X` e
+`y`.
+
+Nello specifico le misure calcolate da queste funzioni sono:
+
+* Errore medio : la media dell'errore calcolato su ciascun dato in `X`.
+* Numero predizioni corrette : il numero di predizioni che corrispondono al Label
+* Numero totale predizioni : il numero complessivo di predizioni effettuate
+* Accuratezza : $\frac{\text{Numero predizioni corrette}}{\text{Numero totale predizioni}}$
+
+Alcune misure sono incluse solo in certi casi:
+
+* Vero Positivo, Vero Negativo, Falso Positivo and Falso Negativo : inclusi nei test di neuroni e reti con un
+singolo output.
+* Matrice di Confusione : inclusa nei test di reti con multipli neuroni nell'ultimo Layer. Questa struttura, simile ad
+una tabella, mostra per ciascuna coppia $(\text{Label Predetto}, \text{Label Corretto})$ il numero di predizioni che
+hanno ottenuto come risultato $\text{Label Predetto}$ e che secondo i valori in `y` avrebbero dovuto ottenere risultato
+$\text{Label Corretto}$
+
+:::
+
+<iframe
+  src="../../jupyterlite/repl/index.html?toolbar=1&kernel=python&code=import%20numpy%20as%20np%3B%0Aimport%20matplotlib.pyplot%20as%20plt"
+  width="100%"
+  height="500">
+</iframe>
+
+:::{.callout-important icon=false collapse=true}
+
+# Scarica il tuo lavoro prima di continuare
+
+Nella Toolbar posizionata nella parte superiore della console che hai usato per affrontare il problema è presente un
+tasto Download per scaricare il codice da te scritto. \
+Il codice verrà altrimenti cancellato. \
+
+:::
+
+[⟵ Ritorna all'Elenco delle Lezioni](../0_Intro/lessonsIndex.qmd)

@@ -1,0 +1,84 @@
+---
+title: "Esercizio di Programmazione #5"
+---
+
+## Esercizio di Programmazione : Semplici Revisioni Meteorologiche. Modificare il Percettrone usando le Funzioni di
+Attivazione
+
+In questo esercizio è richiesto scegliere una appropriata funzione di attivazione ed utilizzarla per implementare una
+versione più generale del percettrone: il neruone artificiale.\
+
+
+::: {.callout-warning icon=false collapse=true}
+
+# PROBLEMA: Semplici Previsioni Meteorologiche
+
+Un gruppo di studenti con la passione per la meteorologia si è organizzato in modo che ogni mattina, prima di scuola,
+ vengano raccolti i seguenti dati:
+
+* Umidità relativa: una misura di quanto vapore acqueo sia presente nell'aria. Normalmente espresso da un numero reale
+tra 0 e 1
+* Copertura Nuvolosa: una misura della porzione di cielo nascosta dalle nuvole. Normalmente espressa in ottavi,
+ovverosia un numero intero da 0 a 8.
+
+Gli studenti hanno raccolto questi dati per mesi, segnando giorno per giorno sia i valori delle misurazioni, sia se
+durante la mattinata abbia piovuto o meno. Dopo tutto questo lavoro, vorrebbero un programma che inserite le misurazioni
+della mattina restituisca la probabilità che piova. \
+Si rivolgono a te per lo sviluppo di questo programma.
+
+:::
+
+:::{.callout-important icon=false collapse=true}
+
+# Generare i dati in input
+
+Per generare dati in input puoi utilizzare: \
+`import meteoDati as mD` \
+
+Il quale offre le seguenti funzioni per generare i dati in input:\
+
+* `mD.genUmidita()`, genera un valore reale da 0 a 1 per rappresentare l'umidità dell'aria.
+* `mD.genCopertura()`, genera un numero intero da 0 a 8 per rappresentare la copertura nuvolosa.
+* `mD.genDatiGiornata`, genera i dati raccolti per una singola giornata: una lista contenente `[umidita,
+copertura, risultato]`.
+* `mD.genMultipleGiornate()`, genera una lista contenente dati corrispondenti a 30 giornate. Ciascuna giornata è
+rappresentata da una lista contenente `[umidita, copertura, risultato]`.
+* `mD.genMultipleGiornate(numeroGiornate)`, genera una lista contenente dati di un numero di giornate pari al numero
+specificato.
+
+:::
+
+:::{.callout-important icon=false collapse=true}
+
+# Utilizzare le funzioni di attivazione
+
+Ti vengono messe a disposizione le implementazioni delle funzioni di attivazione che abbiamo visto durante questa
+lezione. Per accedervi, puoi utilizzare: \
+`import neuroneUtils as activ` \
+
+Così facendo, potrai utilizzare:
+* `activ.attivazioneSigmoide(x)`, che calcola la sigmoide di `x`.
+* `activ.attivazioneStep(x)`, che implementa l'attivazione step usata dal percepttrone.
+* `activ.attivazioneLineare(x)`, che implementa l'attivazione lineare calcolata su `x`.
+* `activ.attivazioneTangenteIperbolica(x)`, che calcola la tangente iperbolica di `x`.
+* `activ.attivazioneReLU(x)`, che calcola la ReLU di `x`.
+
+:::
+
+<iframe
+  src="../../jupyterlite/repl/index.html?toolbar=1&kernel=python"
+  width="100%"
+  height="500">
+</iframe>
+
+:::{.callout-important icon=false collapse=true}
+
+# Scarica il tuo lavoro prima di continuare
+
+Nella Toolbar posizionata nella parte superiore della console che hai usato per affrontare il problema è presente un
+tasto Download per scaricare il codice da te scritto. \
+Il codice verrà altrimenti cancellato. \
+
+:::
+
+[Ritorna all'elenco dei materiali](resourceIndex.qmd)

@@ -1,0 +1,175 @@
+---
+title: "Visualizzazione Interattiva #10"
+format:
+    html:
+        css:
+          - ../graphs.css
+          - ../variables.css
+        include-in-header:
+            text: |
+                <script src="../../jsAssets/plotly.js"></script>
+                <script src="../../jsAssets/xor_example.js"></script>
+---
+
+## Visualizzazione Interattiva : Risoluzione del Problema dello XOR
+
+:::{.callout-warning icon=false}
+# TASK : Risolvere XOR a mano con tre neuroni
+
+Nei grafici qua sotto trovi rappresentati 3 Neuroni Artificiali, ciascuno con il proprio grafico, i propri Pesi, il
+proprio Bias e la propria Funzione di Attivazione. \
+
+![Organizzazione dei Neuroni](Xor_3Neurons_ManimCE_v0.21.0.png)
+
+In questa immagine puoi vedere uno schema di come sono organizzati i neuroni dei grafici sottostanti.
+
+* I dati in input vengono forniti come Feature di Neurone #1 e Neurone #2.
+* I risultati di Neurone 1 e Neurone 2 diventano le Feature di Neurone #3.
+* Neurone #3 fornisce il risultato finale.
+
+Il tuo obbiettivo è riuscire a risolvere il problema dello XOR. \
+I dati in input sono delle coppie `[True/False, True/false]`. Ricorda che il booleano `True` si converte nel numero
+reale `1.0` e che `False` si converte in `0`. \
+Dovrai manipolare i Pesi, i Bias e le Funzioni di Attivazione per trovare una combinazione che permetta a Neurone #3 di
+separare gli input rossi da quelli blu. Gli input rossi sono quelli per i quali XOR da risultato `True`. \
+Quando troverai una soluzione, la retta nel grafico di Neurone #3 diventerà verde.
+
+:::
+
+```{=html}
+<div id="neural-network-demo" class="visual-container graphs-container2">
+
+  <div class="single_graph">
+    <h5>Neurone #1</h5>
+    <div id="neo1" class="graph-plot"></div>
+  </div>
+
+  <div class="single_graph">
+    <h5>Neurone #2</h5>
+    <div id="neo2" class="graph-plot"></div>
+  </div>
+
+  <div class="single_graph">
+    <h5>Neurone #3</h5>
+    <div id="neo3" class="graph-plot"></div>
+  </div>
+
+  <div class="neuron-controls-area">
+    <div class="controls-box neuron-controls-box">
+
+      <div class="neuron-controls-grid">
+
+        <!-- NEURON 1 CONTROLS -->
+        <div class="neuron-control">
+          <h5>Pesi, Bias e Attivazione Neurone #1:</h5>
+
+          <label for="act1">Funzione di Attivazione:</label>
+          <select id="act1" class="graph-dropdown">
+            <option value="step">Step</option>
+            <option value="linear">Lineare</option>
+            <option value="sigmoid">Sigmoide</option>
+            <option value="tanh">Tangente Iperbolica</option>
+            <option value="relu">ReLU</option>
+          </select>
+
+          <label class="slider-control">
+            w₁:
+            <input type="range" id="w1-sl1" class="slider-range"
+              min="-1" max="5" step="0.1" value="1">
+            <span id="w1-val1" class="slider-value">1.0</span>
+          </label>
+
+          <label class="slider-control">
+            w₂:
+            <input type="range" id="w2-sl1" class="slider-range"
+              min="-1" max="5" step="0.1" value="1">
+            <span id="w2-val1" class="slider-value">1.0</span>
+          </label>
+
+          <label class="slider-control">
+            b:
+            <input type="range" id="b-sl1" class="slider-range"
+              min="-3" max="3" step="0.1" value="0">
+            <span id="b-val1" class="slider-value">0.0</span>
+          </label>
+        </div>
+
+        <!-- NEURON 2 CONTROLS -->
+        <div class="neuron-control">
+          <h5>Pesi, Bias e Attivazione Neurone #2:</h5>
+
+          <label for="act2">Funzione di Attivazione:</label>
+          <select id="act2" class="graph-dropdown">
+            <option value="step">Step</option>
+            <option value="linear">Lineare</option>
+            <option value="sigmoid">Sigmoide</option>
+            <option value="tanh">Tangente Iperbolica</option>
+            <option value="relu">ReLU</option>
+          </select>
+
+          <label class="slider-control">
+            w₁:
+            <input type="range" id="w1-sl2" class="slider-range"
+              min="-1" max="5" step="0.1" value="1">
+             <span id="w1-val2" class="slider-value">1.0</span>
+          </label>
+
+          <label class="slider-control">
+            w₂:
+            <input type="range" id="w2-sl2" class="slider-range"
+              min="-1" max="5" step="0.1" value="1">
+            <span id="w2-val2" class="slider-value">1.0</span>
+          </label>
+
+          <label class="slider-control">
+            b:
+            <input type="range" id="b-sl2" class="slider-range"
+              min="-3" max="3" step="0.1" value="0">
+            <span id="b-val2" class="slider-value">0.0</span>
+          </label>
+        </div>
+
+        <!-- NEURON 3 CONTROLS -->
+        <div class="neuron-control">
+          <h5>Pesi, Bias e Attivazione Neurone #3:</h5>
+
+          <label for="act3">Funzione di Attivazione:</label>
+          <select id="act3" class="graph-dropdown">
+            <option value="step">Step</option>
+            <option value="linear">Lineare</option>
+            <option value="sigmoid">Sigmoide</option>
+            <option value="tanh">Tangente Iperbolica</option>
+            <option value="relu">ReLU</option>
+          </select>
+
+          <label class="slider-control">
+            w₁:
+            <input type="range" id="w1-sl3" class="slider-range"
+              min="-1" max="5" step="0.1" value="1">
+            <span id="w1-val3" class="slider-value">1.0</span>
+          </label>
+
+          <label class="slider-control">
+            w₂:
+            <input type="range" id="w2-sl3" class="slider-range"
+              min="-1" max="5" step="0.1" value="1">
+            <span id="w2-val3" class="slider-value">1.0</span>
+          </label>
+
+          <label class="slider-control">
+            b:
+            <input type="range" id="b-sl3" class="slider-range"
+              min="-3" max="3" step="0.1" value="0">
+            <span id="b-val3" class="slider-value">0.0</span>
+          </label>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+```
+
+[Ritorna all'elenco dei materiali](resourceIndex.qmd)
+

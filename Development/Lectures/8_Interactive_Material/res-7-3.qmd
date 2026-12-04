@@ -1,0 +1,183 @@
+---
+title: "Esercizio di Programmazione #7"
+---
+
+## Esercizio di Programmazione : Migliorare la Classificazione di Cifre Scritte a Mano
+
+Questo esercizio usa il problema della classificazione di cifre scritte a mano per invitare all'utilizzo di
+alcune tecniche per il miglioramento dell'addestramento dei modelli visti nel modulo. Le tecniche proposte sono Batch.
+Epochs, Validation and Test sets.\
+Una serie di tre task sono proposte per aiutare questo sviluppo. \
+
+
+::: {.callout-warning icon=false collapse=true}
+
+# PROBLEMA : Riconoscere Cifre Scritte a Mano
+
+Il Dataset MNIST contiene una raccolta di immagini in bianco e nero di cifre scritte a mano. Ogni immagine è composta da
+ una matrice 28x28 di pixels, per un totale di 784 valori. Ciascuno di questi valori interi è compreso tra 0(nero) e 255
+ (bianco). \
+
+Vogliamo scrivere un programma che sia in grado di imparare a riconoscere le cifre ed assegnarle al gruppo
+corrispondente. Sappiamo dunque che: \
+
+* Il numero di Feature dei dati in ingresso è 784, corrispondente al numero di valori che rappresentano ciascuna
+immagine.
+* Il valore od i valori in output devono determinare a quale delle 10 categorie di cifre (0, 1, ..., 8 e 9) l'immagine
+appartiene.
+
+:::
+
+:::{.callout-warning icon=false collapse=true}
+# TASK 1 : Separare Dati di Addestramento, Validazione e Test.
+
+Come primo passo, prepara i tre tipi di Dati che useremo: Dati di Addestramento, di Validazione e di Test.\
+
+Considera ad esempio:
+```
+from mnist_input import MNIST_Dati as mnist
+dati = mnist(selezione=n)
+x_validazione, y_validazione = data.multipliDati(selezione="validazione")
+```
+
+:::
+
+:::{.callout-warning icon=false collapse=true}
+# TASK 2 : Addestrare una Rete Neurale con le nuove tecniche
+
+Prova ad addestrare una Rete Neurale usando Epoche, Batch e Dati di Validazione.\
+
+Per decidere quando fermare l'Addestramento, prova ad usare un ciclo `while` che verifichi se una delle misure fornite
+da `testing.valuta_rete_neurale(rete, x_validazione, y_validazione)` stia peggiorando.
+
+:::
+
+:::{.callout-warning icon=false collapse=true}
+# TASK 3 : Dati di Test e Comparazione
+
+Addestra una seconda Rete Neurale senza usare Epoche, Batch o Dati di Validazione.\
+
+Prova poi ad utilizzare `testing.valuta_rete_neurale(rete, x_test, y_test)` e `testing.valuta_rete_neurale(rete,
+x_addestramento, y_addestramento)` per verificare quale delle due Reti  più precisa e su quali tipi di dato tale
+precisione è più elevata.
+
+:::
+
+:::{.callout-important icon=false collapse=true}
+
+# Gestione dei Dati MNIST
+
+Per accedere ai dati MNIST utilizza:
+```
+from mnist_input import MNIST_Dati as mnist
+dati = mnist(selezione=n)
+```
+
+Il valore `n` deve essere un numero intero tra 0 e 4. Questo argomento ti permette di selezionare tra 5 versioni dei
+dati MNIST. Ciascuna versione contiene più dati della precedente: la prima (`n=0`) contiene 1000 cifre ed i loro label,
+mentre l'ultima (`n=4`) ne contiene 5000. \
+
+Una volta ottenuti i dati potrai usare i seguenti metodi:
+
+* `data.mostraSingolo(indice=i, selezione="test")`, il quale mostra l'immagine della cifra corrispondente
+all'indice fornito. Nota che l'indice deve essere un numero da 0 a `n-1`, dove n è il numero di cifre tra i tuoi dati
+(il quale dipende dalla tua selezione in `dati = mnist(selezione=n)`). L'argomento `selezione="addestramento"` ti
+permette di scegliere da quali dati visualizzare l'immagine, scegliendo tra `"addestramento"`, `"validazione"` e
+`"test"`.
+* `x, y = data.multipliDati(quantita=j, selezione="validazione")`, il quale inserirà in `x` i dati relativi alle
+immagini contenenti
+le cifre ed in `y` i relativi label. Il valore di `j` determina il numero di Dati di Addestramento che vengono forniti e
+ deve essere un numero compreso tra 0 e `n-1`. L'argomento `selezione="addestramento"` ti permette di scegliere da quali
+  dati visualizzare l'immagine, scegliendo tra `"addestramento"`, `"validazione"` e `"test"`.
+* `x, y = data.multipliDati(selezione="addestramento")`, il quale inserirà in `x` tutti i dati relativi alle
+immagini contenenti le cifre ed in `y` i relativi label. Quando `quantita` non viene specificato, vengono restituiti
+tutti i dati del tipo specificato da `selezione`.
+
+:::
+
+:::{.callout-important icon=false collapse=true}
+
+# Utilizzare la Rete Neurale modulare
+
+Per poter utilizzare la Rete Modulare, devi usare: \
+`from retiNeurali import ReteNeurale`
+
+Per costruire la tua rete usa:
+```python
+rete = ReteNeurale(
+    numeroInput = n, # n è il numero di Feature in input per la tua rete
+    configurazioneLayer = [x1, x2, ..., xn],
+    ## il numero di elementi di questa lista è il numero di Layer, i valori di x1, x2, ..., xn sono il numero di neuroni
+    ## dei corrispettivi Layer.
+    configurazioneAttivazioni = ["sigmoide", "lineare", ..., "relu"],
+    ## il numero di elementi di questa lista deve essere uguale al numero di Layer. Ciascun elemento della lista deve
+    ## essere una stringa contenente il nome della Funione di Attivazione da utilizzare per il corrispettivo Layer.
+    rateo_addestramento = 0.01 # il valore del Rateo di Addestramento
+)
+
+```
+
+Una volta creata la tua rete puoi addestrarla o compiere predizioni:
+
+* `rete.predizione(input)`, compie una predizione usando un singolo dato in input. Nel nostro caso un dato è composto da
+ 784 Feature.
+* `rete.addestramento(inputs, targets)`, addestra la rete sui Dati di Addestramento forniti.
+`inputs` contiene una lista di multipli dati, ciascuno composto da 784 Feature. Questa lista può avere anche un singolo
+elemento. La durata di questo Addestramento è 1 Epoca ed avviene usando 1 dato alla volta.
+* `rete.addestramento(inputs, targets, epoche, dimensione_batch)`, addestra la rete sui Dati di Addestramento forniti.
+`inputs` contiene una lista di multipli dati, ciascuno composto da 784 Feature. Questa lista può avere anche un singolo
+elemento. L'argomento `epoche` determina la durata dell'addestramento in Epoche, mentre `dimensione_batch` determina
+quanti elementi fanno parte di ciascun Batch (ad esempio `dimensione_batch=5`, addestra la Rete su sotto-insiemi di 5
+dati alla volta)
+
+:::
+
+:::{.callout-important icon=false collapse=true}
+
+# Compiere Test per le Task
+
+Per poter misurare i risultati, puoi utilizzare:
+`import testing`
+
+Potrai così usare le seguenti funzioni:
+
+* `testing.valutaNeurone(neurone, X, y)`, la quale restituisce le misure del `neurone` calcolate usando i dati
+ `X` e `y`.
+* `testing.valuta_rete_neurale(rete, X, y)`, la quale restituisce le misure della `rete` calcolate usando i dati `X` e
+`y`.
+
+Nello specifico le misure calcolate da queste funzioni sono:
+
+* Errore medio : la media dell'errore calcolato su ciascun dato in `X`.
+* Numero predizioni corrette : il numero di predizioni che corrispondono al Label
+* Numero totale predizioni : il numero complessivo di predizioni effettuate
+* Accuratezza : $\frac{\text{Numero predizioni corrette}}{\text{Numero totale predizioni}}$
+
+Alcune misure sono incluse solo in certi casi:
+
+* Vero Positivo, Vero Negativo, Falso Positivo and Falso Negativo : inclusi nei test di neuroni e reti con un
+singolo output.
+* Matrice di Confusione : inclusa nei test di reti con multipli neuroni nell'ultimo Layer. Questa struttura, simile ad
+una tabella, mostra per ciascuna coppia $(\text{Label Predetto}, \text{Label Corretto})$ il numero di predizioni che
+hanno ottenuto come risultato $\text{Label Predetto}$ e che secondo i valori in `y` avrebbero dovuto ottenere risultato
+$\text{Label Corretto}$
+
+:::
+
+<iframe
+  src="../../jupyterlite/repl/index.html?toolbar=1&kernel=python&code=import%20numpy%20as%20np%3B%0Aimport%20matplotlib.pyplot%20as%20plt"
+  width="100%"
+  height="500">
+</iframe>
+
+:::{.callout-important icon=false collapse=true}
+
+# Scarica il tuo lavoro prima di continuare
+
+Nella Toolbar posizionata nella parte superiore della console che hai usato per affrontare il problema è presente un
+tasto Download per scaricare il codice da te scritto. \
+Il codice verrà altrimenti cancellato. \
+
+:::
+
+[Ritorna all'elenco dei materiali](resourceIndex.qmd)

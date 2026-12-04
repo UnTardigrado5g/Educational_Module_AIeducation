@@ -1,0 +1,240 @@
+---
+title: "Prerequisiti"
+---
+
+## Prerequisiti di Natura Matematica
+
+Per poter affrontare il materiale presentato su questo sito sono necessari alcuni prerequisiti di natura matematica. \
+Le brevi spiegazioni che trovi aprendo i riquadri NON sono spiegazioni esaustive, ma brevi spunti che puoi usare per
+rinfrescarti la memoria su argomenti che già conosci.\
+
+:::{.callout-important icon=false collapse=true}
+
+# Equazioni di Primo Grado in due Incognite
+
+Un'equazione di primo grado è un'uguaglianza tra due espressioni matematiche che contiene una o più incognite elevate al
+ massimo alla prima potenza. Risolvere un'equazione significa trovare i valori delle incognite che rendono vera l'uguaglianza.
+
+Ad esempio: \
+$2x+3=7$ \
+Oppure: \
+$3x-y=3$ \
+
+Nel percorso proposto da questo sito, ti interessa sopratutto conoscere le equazioni di primo grado in due incognite,
+ovverosia le equazioni nella forma:\
+$ax+by=c$ \
+dove $a$, $b$ e $c$ sono numeri reali (ovverosia, $\in R$), mentre $x$ e $y$ sono incognite.
+
+:::
+
+:::{.callout-important icon=false collapse=true}
+
+# Disequazioni di Primo Grado in due Incognite
+
+Una disequazione di primo grado è una disugualianza tra due espressioni matematiche che contiene una o più incognite
+elevate al massimo alla prima potenza. Risolvere una disequazione significa trovare i valori delle incognite che rendono
+vera la disugualianza, espressi nella forma di intervalli quando necessario.
+
+Ad esempio: \
+$2x+3>7$ \
+Oppure: \
+$3x-y<3$ \
+
+Nel percorso proposto da questo sito, ti interessa sopratutto conoscere le disequazioni di primo grado in due incognite,
+ovverosia le disequazioni nella forma:\
+$ax+by>c$ \
+Oppure: \
+$ax+by<c$ \
+dove $a$, $b$ e $c$ sono numeri reali (ovverosia, $\in R$), mentre $x$ e $y$ sono incognite.
+
+:::
+
+:::{.callout-important icon=false collapse=true}
+
+# Retta nel Piano e le sue equazioni
+
+Il piano cartesiano ci permette di rappresentare i punti su di esso attraverso coppie di coordinate $(x,y)$, dove $x$ e
+$y$ sono numeri reali (ovverosia, $x \in R$ e $y \in R$). Una retta è l'insieme di punti che soddisfano una relazione
+matematica esprimibile come un'equazione di primo grado in due variabili. \
+
+Un esempio: \
+$2x-2y=4$ \
+Che normalmente, quando si trattano le rette, incontri nella forma:\
+$y=x-2$\
+
+Per ripasso, i passaggi dalla prima alla seconda forma sono i seguenti: \
+$2x-2y=4$ \
+$2x=4+2y$ \
+$2x-4=2y$ \
+$x-2=y$ \
+$y=x-2$\
+
+Ricordiamo che l'equazione di una retta può essere espressa nella sua forma esplicita, ovverosia:\
+$y = mx + q$\
+dove $m$ e $q$ sono numeri reali, ovverosia $m \in R$ e $q \in R$. Alternativamente, una retta può essere espressa nella
+ sua forma implicita, ovverosia:\
+$ax + by + c = 0$
+
+
+:::
+
+## Prerequisiti di Programmazione
+
+Per poter affrontare il materiale presentato su questo sito sono necessarie alcune capacità nell'ambito della
+programmazione. Il linguaggio di programmazione di riferimento per questa esperienza è Python. \
+Le brevi spiegazioni che trovi aprendo i riquadri NON sono spiegazioni esaustive, ma brevi spunti che puoi usare per
+rinfrescarti la memoria su argomenti che già conosci.\
+
+:::{.callout-important icon=false collapse=true}
+
+# Variabili
+
+Per svolgere gli esercizi di programmazione, avrai bisogno di saper utilizzare le variabili e gli operatori aritmetici.\
+Quando parliamo di variabili stiamo parlando di nomi a cui viene associato un valore all'interno del programma. Il
+valore associato a ciascun nome, ovverosia a ciascuna variabile può cambiare nel tempo in base alle istruzioni eseguite
+dal programma. I valori assegnati alle variabili possono essere di vari tipi, come numeri interi, numeri reali, singoli
+caratteri, stringhe, etc...\
+Ad esempio:\
+```default
+a = -5
+b = 3.5
+c = 'c'
+d = 'Domodossola'
+```
+In questo esempio, `a`, `b`, `c` e `d` sono le variabili, ovverosia i nomi che utilizziamo per indicare dei valori.\
+Invece, `-5`, `3.5`, `'c'` e `'Domodossola'` sono i valori che vogliamo vengano associati a tali nomi e si tratta
+rispettivamente di un numero intero, un numero reale, un carattere ed una stringa.
+
+:::
+
+:::{.callout-important icon=false collapse=true}
+
+# Operatori Aritmetici
+
+Per svolgere gli esercizi di programmazione, avrai bisogno di saper utilizzare gli operatori aritmetici. Si tratta dei
+simboli che si riferiscono alle operazioni aritmetiche che conosci dalla matematica, ovverosia `+` per l'addizione, `-`
+per la sottrazione, `*` per la moltiplicazione, `/` per la divisione e `**` per l'elevamento a potenza.
+
+:::
+
+:::{.callout-important icon=false collapse=true}
+
+# Istruzioni condizionali (If) e operatori di confronto
+
+Per svolgere gli esercizi di programmazione, avrai bisogno di saper utilizzare le istruzioni condizionali e gli
+operatori di confronto. \
+Le istruzioni condizionali sono `if`, `elif` e `else`, mentre gli operatori di confronto sono `>`, `<`, `>=`, `<=`,
+`==` e `!=`. In particolare avrai bisogno di essere capace di utilizzare le istruzioni condizionali per costruire delle
+condizioni che userai nelle istruzioni condizionali. Ad esempio: \
+
+```default
+if (x<=0):
+    y = True
+elif (x==2):
+    y = True
+else:
+    y = False
+```
+
+Come puoi vedere, gli operatori di confronto sono stati usati assieme alle istruzioni condizionali per determinare quali
+ delle istruzioni indentate eseguire e quali no. Se il valore di `x` fosse `1`, quale sarebbe il valore di `y` dopo
+ l'esecuzione di queste istruzioni?
+
+
+:::
+
+:::{.callout-important icon=false collapse=true}
+
+# Liste ed Indici
+
+Per svolgere gli esercizi di programmazione, avrai bisogno di saper utilizzare le liste, un tipo di struttura dati che
+permette di assegnare multipli valori ad una singola variabile. \
+
+```default
+lista = [10,11,12,13]
+```
+
+Per poter utilizzare i dati memorizzati in una lista è necessario saper utilizzare gli indici. Un indice è un numero
+intero che determina quale elemento della lista viene utilizzato. Ad esempio: \
+
+```default
+result = lista[0] + lista[1]
+print(result)
+```
+
+In questo caso `lista[0]`, dove l'indice è 0, corrisponde al valore 10, mentre `lista[1]` corrisponde al valore 11. Il
+valore stampato in console sarà dunque 10+11 = 21. \
+Esistono modi pi avanzati per utilizzare gli indici, ma quello mostrato qua sopra è sufficiente per queste lezioni.
+
+:::
+
+:::{.callout-important icon=false collapse=true}
+
+# Cicli While e For
+
+Per svolgere gli esercizi di programmazione, avrai bisogno di saper utilizzare i cicli `while` ed i cicli `for`.\
+I cicli sono istruzioni di controllo che permettono di eseguire multiple volte lo stesso codice sulla base di una
+qualche condizione. \
+Il ciclo `while` richiede che tu definisca una condizione (ad esempio, usando gli operatori di confronto): il codice
+indentato verrà eseguito fino a quando la condizione non diventerà falsa. Se la condizione è già falsa prima della prima
+ esecuzione del ciclo, il ciclo verrà ignorato. Ad esempio, secondo te, quante volte verrà stampato Hello! dal seguente
+ codice? \
+
+```default
+x = 0
+while x<5:
+    print("Hello!")
+    x = x + 1
+
+```
+
+Il ciclo `for`, invece, può essere usato in due modi. \
+Se hai bisogno di eseguire un blocco di codice un determinato numero di volte, puoi usare il ciclo `for` assieme alla
+funzione `range()` nel seguente modo:\
+
+```default
+for i in range(4):
+    print(i)
+```
+
+Questo codice, ad esempio, stampa, uno alla volta, tutti i numeri da 0 a 3, per un totale di 4 numeri stampati.\
+Se invece hai una lista, od un altra struttura dati composta da più elementi, puoi usare `for` per eseguire un blocco di
+ codice per ciascun elemento in quella struttura dati.\
+```default
+xs = [0, 2, 4, 5, 7]
+for x in xs:
+    print(x)
+```
+
+:::
+
+:::{.callout-important icon=false collapse=true}
+
+# Definire ed Usare Funzioni
+
+Per svolgere gli esercizi di programmazione, avrai bisogno di saper definire ed utilizzare le funzioni.\
+Una funzione è definita nel seguente modo:
+```default
+def nome_della_funzione (parametro1, parametro2,...):
+    codice della funzione
+```
+Ricorda inoltre che le funzioni possono (ma non devono) ritornare uno o più valori quando chiamate. Per fare ciò si usa
+`return`. \
+Ad esempio:
+```default
+def somma(a, b):
+    sum = a+b
+    return sum
+```
+
+Per utilizzare una funzione è necessario "chiamarla", ovverosia istruire il programma ad utilizzare la funzione
+fornendogli il nome ed i parametri necessari. \
+Ad esempio:\
+```default
+x = 1
+y = 2
+
+risultato = somma(x,y)
+```
+:::
+

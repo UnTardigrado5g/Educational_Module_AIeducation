@@ -1,0 +1,76 @@
+---
+title: "Visualizzazione Interattiva #5"
+format:
+    html:
+        css:
+          - ../graphs.css
+          - ../variables.css
+        include-in-header:
+            text: |
+                <script src="../../jsAssets/plotly.js"></script>
+                <script src="../../jsAssets/introToDistance.js"></script>
+---
+
+## Visualizzazione Interattiva : Distanza dalla Retta e Combinazione Lineare
+
+Questa visualizzazione mette a confronto il calcolo della distanza di un punto dalla retta con il calcolo della
+combinazione lineare tra i parametri della retta, l'ascissa e l'ordinata del punto. \
+
+```{=html}
+<div id="introDistance" class="visual-container">
+  <div id="graphDistance" class="graph-plot"></div>
+  <div class="controls-box controls-arrange4">
+      <label class="slider-control">
+        a:
+        <input id="w1-slider" class="slider-range"
+               type="range"
+               min="-2"
+               max="2"
+               step="0.1"
+               value="1">
+        <span id="w1-value">1.0</span>
+      </label>
+      <label class="slider-control">
+        b:
+        <input id="w2-slider" class="slider-range"
+               type="range"
+               min="-2"
+               max="2"
+               step="0.1"
+               value="1">
+        <span id="w2-value">1.0</span>
+      </label>
+      <label class="slider-control">
+        c:
+        <input id="b-slider" class="slider-range"
+               type="range"
+               min="-8"
+               max="8"
+               step="0.2"
+               value="0">
+        <span id="b-value">0.0</span>
+      </label>
+      <button id="toggle-points" class="custom-button">Cambia Punto</button>
+  </div>
+  <div class="controls-box controls-arrangeSquare">
+      <p class="equation-display">
+        Equazione della Retta:
+        <strong id="equation">x + y = 0</strong>
+      </p>
+      <p class="equation-display">
+        Posizione del Punto (\(x_p\) , \(y_p\)):
+        <strong id="equationPoint">(,)</strong>
+      </p>
+      <p class="equation-display">
+        Valore della distanza (\(\frac{|ax_p + by_p + c|}{\sqrt{a^2+b^2}}\)):
+        <strong id="equationDistance"> </strong>
+      </p>
+      <p class="equation-display">
+        \(ax_p + by_p + c\) =
+        <strong id="equationProbability"> </strong>
+      </p>
+  </div>
+</div>
+```
+
+[Ritorna all'elenco dei materiali](resourceIndex.qmd)

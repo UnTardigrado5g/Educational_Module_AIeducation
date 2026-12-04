@@ -1,0 +1,443 @@
+---
+title: "Introduzione alle Reti Neurali"
+filters:
+    - quizdown
+format:
+    html:
+        include-after-body:
+            text: |
+                <script src="../../Playground/dist/lib.js"></script>
+                <script src="../../Playground/dist/bundle.js"></script>
+                <script src="../../jsAssets/plotly.js"></script>
+                <script src="../../jsAssets/linSep_Review0.js"></script>
+                <script src="../../jsAssets/linSep_Review1.js"></script>
+                <script src="../../jsAssets/xor_example.js"></script>
+                <script src="../../jsAssets/notes_6.js"></script>
+---
+
+## Problemi Non Linearmente Separabili
+
+Durante la Lezione 1, abbiamo introdotto due categorie di problemi:
+
+* Linearmente Separabili: risolvibili attraverso l'uso di Percettroni. Si tratta di problemi nei quali il risultato può
+essere determinato confrontando i dati in input con un iper-piano (ad esempio: la retta)
+* Non Linearmente Separabili: della cui risoluzione non abbiamo ancora parlato. Si tratta di problemi dove il risultato
+non può essere determinato confrontando i dati in input con un singolo iper-piano (ad esempio: una retta)
+
+Un problema che abbiamo introdotto è l'impossibilità di riconoscere quale tipo di problemi si stia affrontando prima di
+provare a risolverlo. Prendiamo ad esempio i grafici sottostanti: i valori in input sono rappresentati dai punti ed
+inizialmente non sappiamo se siano Linearmente Separabili. \
+Possiamo ovviamente verificare a che tipo appartenga il problema che dobbiamo risolvere e ciò ci richiede o di
+controllare manualmente (o visualmente come nei grafici sottostanti) oppure di usare una qualceh tecnica o domanda che
+compia la verifica per noi. \
+
+```{=html}
+<div class="visual-container">
+    <div class="shared-plot">
+      <div>
+        <h5>Linearmente Separabile</h5>
+        <div id="plot1" class="graph-plot"></div>
+      </div>
+      <div>
+        <h5>Non-Linearmente Separabile</h5>
+        <div id="plot2" class="graph-plot"></div>
+      </div>
+    </div>
+
+    <div class="controls-box controls-arrange6">
+      <button id="toggle-reveal1" class="custom-button">Mostra</button>
+      <p class="equation-display">
+        Equazione Retta:
+        <strong id="equation1">x + y = 0</strong>
+      </p>
+      <button id="toggle-reveal2" class="custom-button">Mostra</button>
+      <label class="slider-control">
+        w₁:
+        <input type="range" id="w1-slider" class="slider-range"
+               min="-5" max="5" step="0.1" value="1">
+        <span id="w1-value" class="slider-value">0.0</span>
+      </label>
+
+      <label class="slider-control">
+        w₂:
+        <input type="range" class="slider-range" id="w2-slider"
+               min="-5" max="5" step="0.1" value="1">
+        <span id="w2-value" class="slider-value">0.0</span>
+      </label>
+
+      <label class="slider-control">
+        b:
+        <input type="range" class="slider-range" id="b-slider"
+               min="-10" max="10" step="0.1" value="0">
+        <span id="b-value" class="slider-value">0.0</span>
+      </label>
+    </div>
+</div>
+```
+
+## Introduzione alle Reti Neurali
+
+La domanda che ci poniamo adesso è: possiamo utilizzare o modificare i Neuroni Artificiali in modo da risolvere i
+Problemi Non Linearmente Separabili? \
+
+Per rispondere a questa domanda prendiamo in considerazione alcuni esempi:
+
+```{=html}
+<div class="visual-container">
+    <div class="header-dropdown">
+      <label for="selector"><strong>Scegli l'Esempio:</strong></label>
+      <select id="selector" class="graph-dropdown">
+        <option value="V-shape" selected>Dati a V</option>
+        <option value="square" >Dati "Quadrati"</option>
+      </select>
+    </div>
+
+    <div id="plot" style="width: 100%; height: 600px;"></div>
+</div>
+```
+
+Come possiamo vedere, certi problemi che sarebbero irrisolvibili utilizzando una singola retta si potrebbero risolvere
+utilizzando multiple rette. \
+Questo ovviamente vale nei casi che sono rappresentabili in 2 dimensioni, ovvero nel caso di problemi che prevedono
+l'uso di 2 Feature. Quando abbiamo 3 o più feature, per risolvere problemi di questo tipo, dovremo utilizzare multipli
+iper-piani. \
+
+Se ci serve utilizzare più iperpiani, è ragionevole pensare che possiamo utilizzare multipli Neuroni Artificiali per
+rappresentarli e soprattutto per "imparare" quali siano gli iper-piani giusti. Determinare quali siano le rette giuste "a
+ mano" in 2 dimensioni può sembrare facile, ma quando le Feature sono 15, 30 o 100 può diventare molto complicato. \
+
+Per poter utilizzare più Neuroni Artificiali contemporaneamente dobbiamo trovare un meccanismo per combinarli in modo
+efficace. Prendiamo un esempio semplice: lo XOR, noto anche come OR esclusivo. Per affrontare questo problema, useremo
+una Rete Neurale semplice, composta da 3 Neuroni Artificiali.\
+
+:::{.callout-tip icon=false collapse=true}
+
+# L'Operatore XOR
+
+XOR è un noto operatore binario booleano, ovverosia una funzione matematica che prende due valori `True` o `False` e
+restituisce come risultato un valore `True` o `False`. \
+
+Nello specifico, XOR restituisce `True` se solo uno dei due argomenti è `True` mentre l'altro è `False`. Se entrambi gli
+ argomenti sono `True` o `False`, il risultato sarà `False`. Per uno schema di questo comportamento, consulta la tabella
+  qua sotto: \
+
+| Valore 1 | Valore 2 | Risultato XOR |
+|:--------:|:--------:|:-------:|
+| `True`   |  `True`  | `False` |
+| `True`   |  `False` | `True`  |
+| `False`  |  `True`  | `True`  |
+| `False`  | `False`  | `False` |
+
+:::
+
+:::{.callout-tip icon=false collapse=true}
+
+# DEFINIZIONE: Rete Neurale
+
+Una Rete Neurale è un insieme di Neuroni Artificiali organizzati in strati, tipicamente detti Layer. \
+I Neuroni di ciascun Layer ricevono i risultati del Layer precedente e li usano come Feature.\
+I risultati di ciascun Neurone sono "consegnati" ai Neuroni del Layer successivo. \
+L'ultimo strato di Neuroni è noto come Output Layer, dato che i loro risultati determinano l'output della intera Rete
+Neurale. \
+
+Una Rete Neurale è in grado di essere addestrata attraverso un procedimento apposito.\
+
+:::
+
+:::{.callout-warning icon=false}
+# TASK : Risolvere XOR a mano con tre neuroni
+
+Nei grafici qua sotto trovi rappresentati 3 Neuroni Artificiali, ciascuno con il proprio grafico, i propri Pesi, il
+proprio Bias e la propria Funzione di Attivazione. \
+
+![Organizzazione dei Neuroni](Xor_3Neurons_ManimCE_v0.21.0.png)
+
+In questa immagine puoi vedere uno schema di come sono organizzati i neuroni dei grafici sottostanti.
+
+* I dati in input vengono forniti come Feature di Neurone #1 e Neurone #2.
+* I risultati di Neurone 1 e Neurone 2 diventano le Feature di Neurone #3.
+* Neurone #3 fornisce il risultato finale.
+
+Il tuo obbiettivo è riuscire a risolvere il problema dello XOR. \
+I dati in input sono delle coppie `[True/False, True/false]`. Ricorda che il booleano `True` si converte nel numero
+reale `1.0` e che `False` si converte in `0`. \
+Dovrai manipolare i Pesi, i Bias e le Funzioni di Attivazione per trovare una combinazione che permetta a Neurone #3 di
+separare gli input rossi da quelli blu. Gli input rossi sono quelli per i quali XOR da risultato `True`. \
+Quando troverai una soluzione, la retta nel grafico di Neurone #3 diventerà verde.
+
+:::
+
+```{=html}
+<div id="neural-network-demo" class="visual-container graphs-container2">
+
+  <div class="single_graph">
+    <h5>Neurone #1</h5>
+    <div id="neo1" class="graph-plot"></div>
+  </div>
+
+  <div class="single_graph">
+    <h5>Neurone #2</h5>
+    <div id="neo2" class="graph-plot"></div>
+  </div>
+
+  <div class="single_graph">
+    <h5>Neurone #3</h5>
+    <div id="neo3" class="graph-plot"></div>
+  </div>
+
+  <div class="neuron-controls-area">
+    <div class="controls-box neuron-controls-box">
+
+      <div class="neuron-controls-grid">
+
+        <!-- NEURON 1 CONTROLS -->
+        <div class="neuron-control">
+          <h5>Pesi, Bias e Attivazione Neurone #1:</h5>
+
+          <label for="act1">Funzione di Attivazione:</label>
+          <select id="act1" class="graph-dropdown">
+            <option value="step">Step</option>
+            <option value="linear">Lineare</option>
+            <option value="sigmoid">Sigmoide</option>
+            <option value="tanh">Tangente Iperbolica</option>
+            <option value="relu">ReLU</option>
+          </select>
+
+          <label class="slider-control">
+            w₁:
+            <input type="range" id="w1-sl1" class="slider-range"
+              min="-1" max="5" step="0.1" value="1">
+            <span id="w1-val1" class="slider-value">1.0</span>
+          </label>
+
+          <label class="slider-control">
+            w₂:
+            <input type="range" id="w2-sl1" class="slider-range"
+              min="-1" max="5" step="0.1" value="1">
+            <span id="w2-val1" class="slider-value">1.0</span>
+          </label>
+
+          <label class="slider-control">
+            b:
+            <input type="range" id="b-sl1" class="slider-range"
+              min="-3" max="3" step="0.1" value="0">
+            <span id="b-val1" class="slider-value">0.0</span>
+          </label>
+        </div>
+
+        <!-- NEURON 2 CONTROLS -->
+        <div class="neuron-control">
+          <h5>Pesi, Bias e Attivazione Neurone #2:</h5>
+
+          <label for="act2">Funzione di Attivazione:</label>
+          <select id="act2" class="graph-dropdown">
+            <option value="step">Step</option>
+            <option value="linear">Lineare</option>
+            <option value="sigmoid">Sigmoide</option>
+            <option value="tanh">Tangente Iperbolica</option>
+            <option value="relu">ReLU</option>
+          </select>
+
+          <label class="slider-control">
+            w₁:
+            <input type="range" id="w1-sl2" class="slider-range"
+              min="-1" max="5" step="0.1" value="1">
+             <span id="w1-val2" class="slider-value">1.0</span>
+          </label>
+
+          <label class="slider-control">
+            w₂:
+            <input type="range" id="w2-sl2" class="slider-range"
+              min="-1" max="5" step="0.1" value="1">
+            <span id="w2-val2" class="slider-value">1.0</span>
+          </label>
+
+          <label class="slider-control">
+            b:
+            <input type="range" id="b-sl2" class="slider-range"
+              min="-3" max="3" step="0.1" value="0">
+            <span id="b-val2" class="slider-value">0.0</span>
+          </label>
+        </div>
+
+        <!-- NEURON 3 CONTROLS -->
+        <div class="neuron-control">
+          <h5>Pesi, Bias e Attivazione Neurone #3:</h5>
+
+          <label for="act3">Funzione di Attivazione:</label>
+          <select id="act3" class="graph-dropdown">
+            <option value="step">Step</option>
+            <option value="linear">Lineare</option>
+            <option value="sigmoid">Sigmoide</option>
+            <option value="tanh">Tangente Iperbolica</option>
+            <option value="relu">ReLU</option>
+          </select>
+
+          <label class="slider-control">
+            w₁:
+            <input type="range" id="w1-sl3" class="slider-range"
+              min="-1" max="5" step="0.1" value="1">
+            <span id="w1-val3" class="slider-value">1.0</span>
+          </label>
+
+          <label class="slider-control">
+            w₂:
+            <input type="range" id="w2-sl3" class="slider-range"
+              min="-1" max="5" step="0.1" value="1">
+            <span id="w2-val3" class="slider-value">1.0</span>
+          </label>
+
+          <label class="slider-control">
+            b:
+            <input type="range" id="b-sl3" class="slider-range"
+              min="-3" max="3" step="0.1" value="0">
+            <span id="b-val3" class="slider-value">0.0</span>
+          </label>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+```
+
+
+## Esperimenti con le Reti Neurali
+
+Ora che abbiamo visto un esempio semplice di uso di una Rete Neurale, possiamo provare a sperimentare con casi più
+complessi. Prima di iniziare, considera i seguenti punti:
+
+* In alto al centro-destra, puoi modificare Rateo di Addestramento e Funzione di Attivazione.
+* Lo spazio a sinistra, sotto la scritta Dati, ti permette di selezionare il tipo di dati su cui addestrare la rete.
+* Lo spazio a destra, sotto la scritta output, rappresenta graficamente i punti che fanno parte dei Dati di
+Addestramento, colorati in base al loro Label. La sfumatura di colore che vedi, rappresenta il risultato determinato
+dalla rete in quel punto.
+* Lo spazio a destra, oltre a rappresentare i risultati della Rete Neurale, rappresenta esso stesso un Neurone
+Artificiale: l'unico Neurone del Output Layer.
+* Nello strumento sottostante, Feature in input e Neuroni Artificiali sono rappresentati attraverso dei quadrati
+colorati di blu e arancione. Se passi il mouse su di essi vedrai una variazione nella colorazione dell'output. Questa
+variazione corrisponde al risultato che darebbe quello specifico Neurone se fosse un Neurone del Output Layer.
+* Se passi il mouse su una delle Feature in input, vedrai una sua rappresentazione grafica nello spazio dell'output a
+destra.
+* Se premi il tasto Run in alto a sinistra, il tool inizierà ad addestrare la Rete Neurale. Si fermerà solo se
+ripremerai il pulsante.
+* Se premi il tasto Reset in alto a sinistra, il tool "dimenticherà" l'addestramento già ricevuto dalla Rete Neurale.
+* Se premi il tasto Step in alto a sinistra, il tool addestrerà la Rete Neurale usando un singolo Dato di Addestramento.
+* A seguire, ti vengono proposte una serie di task da completare.
+
+:::{.callout-warning icon=false collapse=true}
+# TASK 1: Separazione Semplice
+
+Seleziona come Dati di Addestramento l'opzione in basso a sinistra tra quelle disponibili. \
+
+Prova ad addestrare la Rete Neurale usando questi dati e variando Funzione di Attivazione e Learning Rate.\
+Prova a prendere degli appunti riguardo le tue osservazioni.\
+
+:::
+
+:::{.callout-warning icon=false collapse=true}
+# TASK 2: I 4 Quadranti
+
+Seleziona come Dati di Addestramento l'opzione in alto a destra tra quelle disponibili. Dovrebbe fornirti dei dati che
+formani 4 "quadranti" di punti. Due quadranti dovrebbero essere arancioni e due dovrebbero essere blu.\
+
+Prova ad addestrare la Rete Neurale usando questi dati e variando Funzione di Attivazione e Learning Rate.\
+Se ti sembra necessario, aggiungi Layer di Neuroni e prova a trovare una soluzione. \
+Prova a prendere degli appunti riguardo le tue osservazioni.\
+
+:::
+
+:::{.callout-warning icon=false collapse=true}
+# TASK 3: Il Cerchio
+
+Seleziona come Dati di Addestramento l'opzione in alto a sinistra tra quelle disponibili. Dovrebbe fornirti dei dati
+disposti "a cerchio", ovvero con un insieme di punti blu al centro ed una corona di dati arancioni attorno.
+.\
+
+Prova ad addestrare la Rete Neurale usando questi dati e variando Funzione di Attivazione, Learning Rate, numero di
+Layer e numero di Neuroni in ciascun Layer.\
+Quanti Layer sono necessari per risolvere questo caso? Che "aspetto" ha la soluzione? Ricorda una forma geometrica? Se
+sì, che relazione c'è tra i numeri di Neuroni e Layer utilizzati? Ci sono altri fattori che ne influenzano l'aspetto?\
+Prova a prendere degli appunti riguardo le tue osservazioni.\
+
+:::
+
+:::{.callout-warning icon=false collapse=true}
+# TASK 4: La Spirale
+
+Seleziona come Dati di Addestramento l'opzione in basso a destra tra quelle disponibili. Dovrebbe fornirti dei dati
+disposti "a spirale", ovvero con i due gruppi di punti colorati disposti in curve distinte tra di loro.\
+
+Prova ad addestrare la Rete Neurale usando questi dati e variando Funzione di Attivazione, Rateo di Addestramento,
+numero di Layer e numero di Neuroni in ciascun Layer.\
+Mentre addestri la rete, se vedi che la visualizzazione dell'output inizia a "scattare", prova a diminuire il Rateo di
+Addestramento. \
+Prova a trovare la Funzione di Attivazione che meglio funziona per questi Dati. Perchè pensi funzioni bene? \
+Quanti Neuroni e quanti Layer servono per trovare una soluzione? Può essercene una che usa meno Neuroni? \
+Prova a passare il mouse sui Neuroni dell'ultimo Layer. Se le visualizzazioni di questi Neuroni sono molto simili al
+risultato finale, ci serve tenerli?\
+
+Prova a prendere degli appunti riguardo le tue osservazioni.\
+
+:::
+
+:::{.callout-warning icon=false collapse=true}
+
+# Spazio per gli appunti
+
+Durante lo svolgimento delle TASK, prova a prendere appunti su quello che noti. Quando hai finito, ricordati di salvare
+gli appunti che hai preso su qualche strumento apposito. Se non li salverai altrove, verranno persi quando chiuderai il
+sito.
+
+
+```{=html}
+<div class="notes-area">
+  <label for="my-notes"><strong>I tuoi appunti:</strong></label>
+
+  <textarea
+    id="my-notes"
+    placeholder="Scrivi qui i tuoi appunti..."
+  ></textarea>
+
+  <p id="save-status">Appunti salvati automaticamente.</p>
+</div>
+<style>
+.notes-area {
+  margin: 20px 0;
+}
+
+.notes-area textarea {
+  display: block;
+  width: 100%;
+  min-height: 100px;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  resize: vertical;
+  font-family: inherit;
+  font-size: 1rem;
+  background-color: var(--bs-body-bg);
+  color: var(--bs-body-color);
+}
+
+#save-status {
+  font-size: 0.8rem;
+  color: gray;
+  margin-top: 5px;
+}
+</style>
+```
+
+:::
+
+<iframe
+  src="../../Playground/dist/index.html?#activation=relu&batchSize=1&dataset=gauss&regDataset=reg-plane&learningRate=0.03&regularizationRate=0&noise=0&networkShape=&seed=0.57418&showTestData=false&discretize=false&percTrainData=50&percTrainData_hide=true&x=true&y=true&xTimesY_hide=true&xSquared_hide=true&ySquared_hide=true&cosX_hide=true&sinX_hide=true&cosY_hide=true&sinY_hide=true&collectStats=false&problem=classification&initZero=false&hideText=false&showTestData_hide=true&discretize_hide=true&regularizationRate_hide=true&regularization_hide=true&problem_hide=true&noise_hide=true&batchSize_hide=true"
+  width="100%"
+  height="800"
+  style="border: none;">
+</iframe>
+
+[Vai alla Prossima Lezione →](../7_digitsRecognition/lec7.qmd)
+
+[⟵ Ritorna all'Elenco delle Lezioni](../0_Intro/lessonsIndex.qmd)

@@ -1,0 +1,12 @@
+---
+title: "Immagine #2 "
+---
+
+## Immagine : I Componenti di un Percettrone con Due Feature e il suo Processo di Predizione
+
+Questa immagine mostra le componenti principali di un percettrone (parametri, funzione step) ed il processo che dati gli
+ input porta ad un risultato (detto predizione).
+
+![Rette simili con diverse equazioni](../2_Perceptron/SimplePerceptron_ManimCE_v0.21.0.png)
+
+[Ritorna all'elenco dei materiali](resourceIndex.qmd)

@@ -1,0 +1,37 @@
+---
+title: "Visualizzazione Interattiva #1"
+format:
+    html:
+        css:
+          - ../graphs.css
+          - ../variables.css
+        include-in-header:
+            text: |
+                <script src="../../jsAssets/plotly.js"></script>
+                <script src="../../jsAssets/differentSolutionsExample0.js"></script>
+---
+
+## Visualizzazione Interattiva : Diverse Soluzioni allo stesso Problema
+
+Questa visualizzazione fa riferimento al problema di classificazione della [Sagra del Formaggio](res-1-1.qmd). \
+Rappresenta tre possibili soluzioni al problema, due delle quali si basano sul utilizzo di multipli `if`, mentre la
+terza rappresenta l'utilizzo di un percettrone o neurone artificiale con parametri impostati a mano.\
+
+```{=html}
+<div id="graph-selector-demo" class="visual-container">
+  <div id="graph-selector-header" class="header-dropdown">
+    <label for="graph-select">
+      Scegli una soluzione:
+    </label>
+    <select id="graph-select" class="graph-dropdown">
+      <option value="solution1">Soluzione 1</option>
+      <option value="solution2">Soluzione 2</option>
+      <option value="solution3">Soluzione 3</option>
+    </select>
+  </div>
+  <div id="solution-graph" class="graph-plot"></div>
+</div>
+```
+
+
+[Ritorna all'elenco dei materiali](resourceIndex.qmd)
