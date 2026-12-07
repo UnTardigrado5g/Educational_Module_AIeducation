@@ -45,8 +45,8 @@ document.addEventListener("DOMContentLoaded", function () {
             marker: { size: 10, color: "#E87532" }
           },
           {
-            x: [-3, 3],
-            y: [-3, 3],
+            x: [-6, 6],
+            y: [-6, 6],
             mode: "lines",
             type: "scatter",
             name: "Retta separatrice",

@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.38">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -12,10 +12,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -74,7 +77,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../../site_libs/bootstrap/bootstrap-172ba59bd5e0b52282274ba0c0cc16fc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
@@ -111,7 +114,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 }</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -431,7 +434,7 @@ dati = mnist(selezione=n)</code></pre>
 <p>Per utilizzare il Neurone Modulare avrai bisogno di usare:</p>
 <ul>
 <li><code>import reteUtils as utils # contiene una serie di funzioni di attivazione e per il calcolo dell'errore</code></li>
-<li><code>import neuroneModulare as neurone # contiene l'implementazione di una Rete modulare</code></li>
+<li><code>import neuroneModulare as neurone # contiene l'implementazione di un Neurone modulare</code></li>
 </ul>
 <p>Nello specifico, puoi utilizzare:</p>
 <ul>
@@ -439,7 +442,7 @@ dati = mnist(selezione=n)</code></pre>
 <li><code>utils.attivazioneLineare(x)</code>, che fornisce la Funzione di Attivazione lineare.</li>
 <li><code>utils.attivazioneTangenteIperbolica(x)</code>, che fornisce la Funzione di Attivazione tangente iperbolica.</li>
 <li><code>utils.attivazioneReLU(x)</code>, che fornisce la Funzione di Attivazione ReLU.</li>
-<li><code>utils.erroreQuadratico(x)</code>, che fornisce la funzione per il calcolo dell’errore quadratico.</li>
+<li><code>utils.erroreSemplice(x)</code>, che fornisce la funzione per il calcolo dell’errore.</li>
 </ul>
 <p>Il Neurone Modulare può essere usato come segue:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> neuroneModulare <span class="im">as</span> nm</span>
@@ -511,7 +514,7 @@ dati = mnist(selezione=n)</code></pre>
 <p>Per poter misurare i risultati, puoi utilizzare: <code>import testing</code></p>
 <p>Potrai così usare le seguenti funzioni:</p>
 <ul>
-<li><code>testing.valutaNeurone(neurone, X, y)</code>, la quale restituisce le misure del <code>neurone</code> calcolate usando i dati <code>X</code> e <code>y</code>.</li>
+<li><code>testing.valuta_neurone(neurone, X, y)</code>, la quale restituisce le misure del <code>neurone</code> calcolate usando i dati <code>X</code> e <code>y</code>.</li>
 <li><code>testing.valuta_rete_neurale(rete, X, y)</code>, la quale restituisce le misure della <code>rete</code> calcolate usando i dati <code>X</code> e <code>y</code>.</li>
 </ul>
 <p>Nello specifico le misure calcolate da queste funzioni sono:</p>
@@ -824,7 +827,14 @@ Il codice verrà altrimenti cancellato.<br>
 </div>
 </div>
 </div>
-<p><a href="../../Lectures/0_Intro/lessonsIndex.html">⟵ Ritorna all’Elenco delle Lezioni</a></p>
+<div class="lesson-navigation">
+  <a class="nav-left" href="../../Lectures/6_IntroduzioneReti/lec6.html">
+    ⟵ Torna alla Lezione Precedente
+  </a>
+  <a class="nav-center" href="../../Lectures/0_Intro/lessonsIndex.html">
+    Ritorna all'Elenco delle Lezioni
+  </a>
+</div>
 
 
 </section>

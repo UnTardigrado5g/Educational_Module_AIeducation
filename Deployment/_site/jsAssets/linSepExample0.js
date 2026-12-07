@@ -13,8 +13,8 @@ document.addEventListener("DOMContentLoaded", function() {
     const equation = document.getElementById("equation");
 
     // Coordinate limits
-    const minX = -5;
-    const maxX = 5;
+    const minX = -6;
+    const maxX = 6;
     const minY = -5;
     const maxY = 5;
 
@@ -84,8 +84,8 @@ document.addEventListener("DOMContentLoaded", function() {
         function addIntersection(x, y) {
 
             if (
-                x < minX - 1e-9 || x > maxX + 1e-9 ||
-                y < minY - 1e-9 || y > maxY + 1e-9
+                x < (minX) - 1e-9 || x > (maxX) + 1e-9 ||
+                y < (minY) - 1e-9 || y > (maxY) + 1e-9
             ) {
                 return;
             }
@@ -98,8 +98,8 @@ document.addEventListener("DOMContentLoaded", function() {
 
             if (!alreadyExists) {
                 intersections.push([
-                    Math.max(minX, Math.min(maxX, x)),
-                    Math.max(minY, Math.min(maxY, y))
+                    Math.max(minX, Math.min((maxX), x)),
+                    Math.max(minY, Math.min((maxY), y))
                 ]);
             }
         }
@@ -108,13 +108,13 @@ document.addEventListener("DOMContentLoaded", function() {
         if (Math.abs(w2) > 1e-12) {
 
             addIntersection(
-                minX,
-                -(w1 * minX + b) / w2
+                (minX),
+                -(w1 * (minX) + b) / w2
             );
 
             addIntersection(
-                maxX,
-                -(w1 * maxX + b) / w2
+                (maxX),
+                -(w1 * (maxX) + b) / w2
             );
 
         }
@@ -123,13 +123,13 @@ document.addEventListener("DOMContentLoaded", function() {
         if (Math.abs(w1) > 1e-12) {
 
             addIntersection(
-                -(w2 * minY + b) / w1,
-                minY
+                -(w2 * (minY) + b) / w1,
+                (minY)
             );
 
             addIntersection(
-                -(w2 * maxY + b) / w1,
-                maxY
+                -(w2 * (maxY) + b) / w1,
+                (maxY)
             );
 
         }

@@ -587,4 +587,13 @@ Il codice verrà altrimenti cancellato. \
 
 :::
 
-[⟵ Ritorna all'Elenco delle Lezioni](../0_Intro/lessonsIndex.qmd)
+```{=html}
+<div class="lesson-navigation">
+  <a class="nav-left" href="../6_IntroduzioneReti/lec6.qmd">
+    ⟵ Torna alla Lezione Precedente
+  </a>
+  <a class="nav-center" href="../0_Intro/lessonsIndex.qmd">
+    Ritorna all'Elenco delle Lezioni
+  </a>
+</div>
+```

@@ -4,6 +4,7 @@ Development/_site
 Development/start_static.bat
 Development/jupyterlite/
 Development/jupyter/_output
+Development/node_modules
 
 # Python and Jupyter caches
 

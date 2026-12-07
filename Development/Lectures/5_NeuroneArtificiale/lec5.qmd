@@ -245,6 +245,9 @@ Un'altra possibile formula per l'errore è quella dell'Errore Quadratico:\
 
 $\text{Errore} = (\text{Label\_DatiAddestramento} - \text{Label\_PredettoDalNeurone})^2$
 
+Nota che questa seconda formula di errore è sempre positiva. Questo la rende non adatta ad essere utilizzata con il
+nostro neurone artificiale. Ci tornerà utile per far funzionare sistemi più complessi.
+
 :::
 
 :::{.callout-tip icon=false collapse=true}
@@ -423,8 +426,18 @@ Il codice verrà altrimenti cancellato. \
 
 :::
 
-[Vai alla Prossima Lezione →](../6_IntroduzioneReti/lec6.qmd)
-
-[⟵ Ritorna all'Elenco delle Lezioni](../0_Intro/lessonsIndex.qmd)
+```{=html}
+<div class="lesson-navigation">
+  <a class="nav-left" href="../4_FunzioniAttivazione/lec4.qmd">
+    ⟵ Torna alla Lezione Precedente
+  </a>
+  <a class="nav-center" href="../0_Intro/lessonsIndex.qmd">
+    Ritorna all'Elenco delle Lezioni
+  </a>
+  <a class="nav-right" href="../6_IntroduzioneReti/lec6.qmd">
+    Vai alla Prossima Lezione →
+  </a>
+</div>
+```
 
 

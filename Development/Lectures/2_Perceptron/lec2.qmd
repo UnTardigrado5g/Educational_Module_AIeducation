@@ -230,6 +230,16 @@ Il codice verrà altrimenti cancellato. \
 
 :::
 
-[Vai alla Prossima Lezione →](../3_Addestramento/lec3.qmd)
-
-[⟵ Ritorna all'Elenco delle Lezioni](../0_Intro/lessonsIndex.qmd)
+```{=html}
+<div class="lesson-navigation">
+  <a class="nav-left" href="../1_LinearSeparability/lec1.qmd">
+    ⟵ Torna alla Lezione Precedente
+  </a>
+  <a class="nav-center" href="../0_Intro/lessonsIndex.qmd">
+    Ritorna all'Elenco delle Lezioni
+  </a>
+  <a class="nav-right" href="../3_Addestramento/lec3.qmd">
+    Vai alla Prossima Lezione →
+  </a>
+</div>
+```

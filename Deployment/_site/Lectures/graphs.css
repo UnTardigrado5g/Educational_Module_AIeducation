@@ -518,7 +518,50 @@ NEURAL NETWORK FOR LEC6 :
   scrollbar-color: var(--color-accent) var(--color-accent-light);
 }
 
+/* LESSON NAVIGATION ELEMENT (End of lecture pages) */
 
+.lesson-navigation {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+  width: var(--width-full);
+  margin: var(--spacing-container) 0;
+  padding: var(--spacing-elements) var(--spacing-padding);
+
+  border: var(--border-navigation);
+  border-radius: var(--radius-element);
+  box-sizing: border-box;
+}
+
+.lesson-navigation a {
+  flex: 1;
+}
+
+.lesson-navigation .nav-left {
+  grid-column: 1;
+  text-align: left;
+}
+.lesson-navigation .nav-center {
+  grid-column: 2;
+  text-align: center;
+}
+.lesson-navigation .nav-right {
+  grid-column: 3;
+  text-align: right;
+}
+
+@media (max-width: 600px) {
+  .lesson-navigation {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-elements);
+  }
+
+  .lesson-navigation .nav-left,
+  .lesson-navigation .nav-center,
+  .lesson-navigation .nav-right {
+    grid-column: 1;
+  }
+}
 
 
 

@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.38">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -12,10 +12,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -74,7 +77,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../../site_libs/bootstrap/bootstrap-172ba59bd5e0b52282274ba0c0cc16fc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
@@ -114,7 +117,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../jsAssets/notes_3.js"></script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -494,7 +497,7 @@ La retta che abbiamo preso ad esempio diventa <span class="math inline">\(3x - 2
 </p>
 <ul>
 <li>Sostituiamo in <span class="math inline">\(2x + y - 10 &gt; 0\)</span> il punto <span class="math inline">\((2,5)\)</span>, ottenendo <span class="math inline">\(2*2 + 5 - 10 &gt; 0\)</span>, ovverosia <span class="math inline">\(-1 &gt; 0\)</span>. Siccome la disequazione è falsa ne segue che il Percettrone determina di non andare alla sagra, ossia <span class="math inline">\(risultatoPercettrone = 0\)</span>.</li>
-<li><span class="math inline">\(Errore = risultatoStorico - risultatoPercettron = 1 - 0 = 1\)</span></li>
+<li><span class="math inline">\(Errore = risultatoStorico - risultatoPercettrone = 1 - 0 = 1\)</span></li>
 </ul>
 <p>Vogliamo ora ruotare e traslare la retta rappresentata dal nostro Percettrone in modo da correggere il suo errore.<br>
 Proviamo ad utilizzare questo procedimento:</p>
@@ -510,10 +513,10 @@ Proviamo ad utilizzare questo procedimento:</p>
 <li><span class="math inline">\(b \leftarrow 1 + 1 * 5\)</span></li>
 <li><span class="math inline">\(c \leftarrow -10 + 1\)</span></li>
 </ul>
-<p>Otteniamo quindi i parametri di una nuova retta, ovverosia <span class="math inline">\(a = 6\)</span>, <span class="math inline">\(b = 6\)</span> e <span class="math inline">\(c = -9\)</span>. Controlliamo se questo procedimento ha corretto l’errore precedente. Ricalcoliamo l’Errore del Percettrone:<br>
+<p>Otteniamo quindi i parametri di una nuova retta, ovverosia <span class="math inline">\(a = 4\)</span>, <span class="math inline">\(b = 6\)</span> e <span class="math inline">\(c = -9\)</span>. Controlliamo se questo procedimento ha corretto l’errore precedente. Ricalcoliamo l’Errore del Percettrone:<br>
 </p>
 <ul>
-<li>Sostituiamo in <span class="math inline">\(6x + 6y - 9 &gt; 0\)</span> il punto <span class="math inline">\((2,5)\)</span>, ottenendo <span class="math inline">\(6*2 + 5*5 - 8 &gt; 0\)</span>, ovverosia <span class="math inline">\(29 &gt; 0\)</span>. Siccome la disequazione è vera ne segue che il Percettrone determina di andare alla sagra, ossia <span class="math inline">\(risultatoPercettrone = 1\)</span>.<br>
+<li>Sostituiamo in <span class="math inline">\(4x + 6y - 9 &gt; 0\)</span> il punto <span class="math inline">\((2,5)\)</span>, ottenendo <span class="math inline">\(4*2 + 6*5 - 9 &gt; 0\)</span>, ovverosia <span class="math inline">\(29 &gt; 0\)</span>. Siccome la disequazione è vera ne segue che il Percettrone determina di andare alla sagra, ossia <span class="math inline">\(risultatoPercettrone = 1\)</span>.<br>
 </li>
 <li><span class="math inline">\(Errore = risultatoStorico - risultatoPercettron = 1 - 1 = 0\)</span></li>
 </ul>
@@ -580,22 +583,22 @@ Una volta finito, puoi confrontare il tuo procedimento ed i tuoi risultati con q
 <div class="callout-body-container callout-body">
 <p>Calcoliamo l’Errore del Percettrone:</p>
 <ul>
-<li>Sostituiamo in <span class="math inline">\(6x + 6y - 9 &gt; 0\)</span> il punto <span class="math inline">\((1,2)\)</span>, ottenendo <span class="math inline">\(6*1 + 6*2 - 9 &gt; 0\)</span>, ovverosia <span class="math inline">\(9 &gt; 0\)</span>. Siccome la disequazione è vera ne segue che il Percettrone determina di andare alla sagra, ossia <span class="math inline">\(risultatoPercettrone = 1\)</span>.</li>
+<li>Sostituiamo in <span class="math inline">\(4x + 6y - 9 &gt; 0\)</span> il punto <span class="math inline">\((1,2)\)</span>, ottenendo <span class="math inline">\(4*1 + 6*2 - 9 &gt; 0\)</span>, ovverosia <span class="math inline">\(7 &gt; 0\)</span>. Siccome la disequazione è vera ne segue che il Percettrone determina di andare alla sagra, ossia <span class="math inline">\(risultatoPercettrone = 1\)</span>.</li>
 <li><span class="math inline">\(Errore = risultatoStorico - risultatoPercettron = 0 - 1 = -1\)</span></li>
 </ul>
 <p>Modifichiamo i parametri della retta:<br>
 </p>
 <ul>
-<li><span class="math inline">\(a \leftarrow 6 - 1 * 1\)</span></li>
+<li><span class="math inline">\(a \leftarrow 4 - 1 * 1\)</span></li>
 <li><span class="math inline">\(b \leftarrow 6 - 1 * 2\)</span></li>
 <li><span class="math inline">\(c \leftarrow -9 - 1\)</span></li>
 </ul>
 </div>
 </div>
 </div>
-<p>Eseguendo i calcoli, otteniamo i nuovi parametri: <span class="math inline">\(a = 5\)</span>, <span class="math inline">\(b = 4\)</span> e <span class="math inline">\(c = -10\)</span>. Verifichiamo abbiano corretto l’errore.</p>
+<p>Eseguendo i calcoli, otteniamo i nuovi parametri: <span class="math inline">\(a = 3\)</span>, <span class="math inline">\(b = 4\)</span> e <span class="math inline">\(c = -10\)</span>. Verifichiamo abbiano corretto l’errore.</p>
 <ul>
-<li>Sostituiamo in <span class="math inline">\(5x + 4y - 10 &gt; 0\)</span> il punto <span class="math inline">\((1,2)\)</span>, ottenendo <span class="math inline">\(5*1 + 4*2 - 10 &gt; 0\)</span>, ovverosia <span class="math inline">\(3 &gt; 0\)</span>. Siccome la disequazione è vera ne segue che il Percettrone determina di andare alla sagra, ossia <span class="math inline">\(risultatoPercettrone = 1\)</span>.</li>
+<li>Sostituiamo in <span class="math inline">\(3x + 4y - 10 &gt; 0\)</span> il punto <span class="math inline">\((1,2)\)</span>, ottenendo <span class="math inline">\(3*1 + 4*2 - 10 &gt; 0\)</span>, ovverosia <span class="math inline">\(1 &gt; 0\)</span>. Siccome la disequazione è vera ne segue che il Percettrone determina di andare alla sagra, ossia <span class="math inline">\(risultatoPercettrone = 1\)</span>.</li>
 <li><span class="math inline">\(Errore = risultatoStorico - risultatoPercettron = 0 - 1 = -1\)</span></li>
 </ul>
 <p>Sembra che abbiamo incontrato un problema con il nostro procedimento: la correzione applicata con il primo valore è troppo grande ed impedisce alla successiva correzione di essere efficace. Correggere questo difetto sarà il nostro ultimo passo prima di poter implementare un Percettrone che “impari” da solo.</p>
@@ -730,8 +733,17 @@ Il codice verrà altrimenti cancellato.<br>
 </div>
 </div>
 </div>
-<p><a href="../../Lectures/4_FunzioniAttivazione/lec4.html">Vai alla Prossima Lezione →</a></p>
-<p><a href="../../Lectures/0_Intro/lessonsIndex.html">⟵ Ritorna all’Elenco delle Lezioni</a></p>
+<div class="lesson-navigation">
+  <a class="nav-left" href="../../Lectures/2_Perceptron/lec2.html">
+    ⟵ Torna alla Lezione Precedente
+  </a>
+  <a class="nav-center" href="../../Lectures/0_Intro/lessonsIndex.html">
+    Ritorna all'Elenco delle Lezioni
+  </a>
+  <a class="nav-right" href="../../Lectures/4_FunzioniAttivazione/lec4.html">
+    Vai alla Prossima Lezione →
+  </a>
+</div>
 
 
 </section>

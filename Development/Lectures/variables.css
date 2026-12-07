@@ -12,6 +12,8 @@
   --color-accent: #356A8A;
   --color-accent-light: #EDF4F8;
 
+  --color-border-navigation: #D0D0D0;
+
   /* DIMENSIONS */
   --width-full: 100%;
   --width-graph: 600px;
@@ -38,6 +40,8 @@
   --border-container-left: 4px solid var(--color-primary);
   --border-controls: 2px solid var(--color-accent);
   --border-element: 2px solid var(--color-accent);
+
+  --border-navigation : 2px solid var(--color-border-navigation);
 
   --radius-container: 12px;
   --radius-element: 7px;

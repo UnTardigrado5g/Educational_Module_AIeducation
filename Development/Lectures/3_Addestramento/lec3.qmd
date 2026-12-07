@@ -276,7 +276,7 @@ Calcoliamo l'Errore del Percettrone:\
 
 * Sostituiamo in $2x + y - 10 > 0$ il punto $(2,5)$, ottenendo $2*2 + 5 - 10 > 0$, ovverosia $-1 > 0$. Siccome la
 disequazione è falsa ne segue che il Percettrone determina di non andare alla sagra, ossia $risultatoPercettrone = 0$.
-* $Errore = risultatoStorico - risultatoPercettron = 1 - 0 = 1$
+* $Errore = risultatoStorico - risultatoPercettrone = 1 - 0 = 1$
 
 Vogliamo ora ruotare e traslare la retta rappresentata dal nostro Percettrone in modo da correggere il suo errore.\
 Proviamo ad utilizzare questo procedimento:
@@ -291,10 +291,10 @@ Ed applichiamolo alla nostra retta: \
 * $b \leftarrow 1 + 1 * 5$
 * $c \leftarrow -10 + 1$
 
-Otteniamo quindi i parametri di una nuova retta, ovverosia $a = 6$, $b = 6$ e $c = -9$. Controlliamo se questo
+Otteniamo quindi i parametri di una nuova retta, ovverosia $a = 4$, $b = 6$ e $c = -9$. Controlliamo se questo
 procedimento ha corretto l'errore precedente. Ricalcoliamo l'Errore del Percettrone: \
 
-* Sostituiamo in $6x + 6y - 9 > 0$ il punto $(2,5)$, ottenendo $6*2 + 5*5 - 8 > 0$, ovverosia $29 > 0$. Siccome la
+* Sostituiamo in $4x + 6y - 9 > 0$ il punto $(2,5)$, ottenendo $4*2 + 6*5 - 9 > 0$, ovverosia $29 > 0$. Siccome la
 disequazione è vera ne segue che il Percettrone determina di andare alla sagra, ossia $risultatoPercettrone = 1$.\
 * $Errore = risultatoStorico - risultatoPercettron = 1 - 1 = 0$
 
@@ -355,21 +355,21 @@ titolo è "Calcolo Errore ed Aggiornamento Parametri".
 
 Calcoliamo l'Errore del Percettrone:
 
-* Sostituiamo in $6x + 6y - 9 > 0$ il punto $(1,2)$, ottenendo $6*1 + 6*2 - 9 > 0$, ovverosia $9 > 0$. Siccome la
+* Sostituiamo in $4x + 6y - 9 > 0$ il punto $(1,2)$, ottenendo $4*1 + 6*2 - 9 > 0$, ovverosia $7 > 0$. Siccome la
 disequazione è vera ne segue che il Percettrone determina di andare alla sagra, ossia $risultatoPercettrone = 1$.
 * $Errore = risultatoStorico - risultatoPercettron = 0 - 1 = -1$
 
 Modifichiamo i parametri della retta: \
 
-* $a \leftarrow 6 - 1 * 1$
+* $a \leftarrow 4 - 1 * 1$
 * $b \leftarrow 6 - 1 * 2$
 * $c \leftarrow -9 - 1$
 
 :::
 
-Eseguendo i calcoli, otteniamo i nuovi parametri: $a = 5$, $b = 4$ e $c = -10$. Verifichiamo abbiano corretto l'errore.
+Eseguendo i calcoli, otteniamo i nuovi parametri: $a = 3$, $b = 4$ e $c = -10$. Verifichiamo abbiano corretto l'errore.
 
-* Sostituiamo in $5x + 4y - 10 > 0$ il punto $(1,2)$, ottenendo $5*1 + 4*2 - 10 > 0$, ovverosia $3 > 0$. Siccome la
+* Sostituiamo in $3x + 4y - 10 > 0$ il punto $(1,2)$, ottenendo $3*1 + 4*2 - 10 > 0$, ovverosia $1 > 0$. Siccome la
 disequazione è vera ne segue che il Percettrone determina di andare alla sagra, ossia $risultatoPercettrone = 1$.
 * $Errore = risultatoStorico - risultatoPercettron = 0 - 1 = -1$
 
@@ -495,6 +495,16 @@ Il codice verrà altrimenti cancellato. \
 
 :::
 
-[Vai alla Prossima Lezione →](../4_FunzioniAttivazione/lec4.qmd)
-
-[⟵ Ritorna all'Elenco delle Lezioni](../0_Intro/lessonsIndex.qmd)
+```{=html}
+<div class="lesson-navigation">
+  <a class="nav-left" href="../2_Perceptron/lec2.qmd">
+    ⟵ Torna alla Lezione Precedente
+  </a>
+  <a class="nav-center" href="../0_Intro/lessonsIndex.qmd">
+    Ritorna all'Elenco delle Lezioni
+  </a>
+  <a class="nav-right" href="../4_FunzioniAttivazione/lec4.qmd">
+    Vai alla Prossima Lezione →
+  </a>
+</div>
+```

@@ -342,6 +342,16 @@ Il codice verrà altrimenti cancellato. \
 
 :::
 
-[Vai alla Prossima Lezione →](../5_NeuroneArtificiale/lec5.qmd)
-
-[⟵ Ritorna all'Elenco delle Lezioni](../0_Intro/lessonsIndex.qmd)
+```{=html}
+<div class="lesson-navigation">
+  <a class="nav-left" href="../3_Addestramento/lec3.qmd">
+    ⟵ Torna alla Lezione Precedente
+  </a>
+  <a class="nav-center" href="../0_Intro/lessonsIndex.qmd">
+    Ritorna all'Elenco delle Lezioni
+  </a>
+  <a class="nav-right" href="../5_NeuroneArtificiale/lec5.qmd">
+    Vai alla Prossima Lezione →
+  </a>
+</div>
+```

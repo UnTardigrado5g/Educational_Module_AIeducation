@@ -15,9 +15,9 @@ document.addEventListener("DOMContentLoaded", function() {
 
     // Graph boundaries
     const minX = -1;
-    const maxX = 8;
+    const maxX = 7;
     const minY = -1;
-    const maxY = 8;
+    const maxY = 7;
 
     // Common layout
     const layout = {
@@ -70,10 +70,10 @@ document.addEventListener("DOMContentLoaded", function() {
 
     // Bounds for shading
     const bounds = [
-        [minX, minY],
-        [maxX, minY],
-        [maxX, maxY],
-        [minX, maxY]
+        [minX-2, minY-2],
+        [maxX+2, minY-2],
+        [maxX+2, maxY+2],
+        [minX-2, maxY+2]
     ];
 
     // Create decision boundary trace
@@ -81,7 +81,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
         const x = Array.from(
             { length: 501 },
-            (_, i) => minX + i * (maxX - minX) / 500
+            (_, i) => (minX-2) + i * ((maxX+2) - (minX-2)) / 500
         );
 
         let lineX;
@@ -94,7 +94,7 @@ document.addEventListener("DOMContentLoaded", function() {
             lineY = x.map(value => {
                 const result = -(w1 * value + b) / w2;
 
-                return (result >= minY && result <= maxY)
+                return (result >= (minY-2) && result <= (maxY+2))
                     ? result
                     : null;
             });
@@ -105,13 +105,13 @@ document.addEventListener("DOMContentLoaded", function() {
 
             const x0 = -b / w1;
 
-            if (x0 < minX || x0 > maxX) {
+            if (x0 < (minX-2) || x0 > (maxX+2)) {
                 lineX = [];
                 lineY = [];
             }
             else {
                 lineX = [x0, x0];
-                lineY = [minY, maxY];
+                lineY = [(minY-2), (maxY+2)];
             }
 
         }

@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.38">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -12,10 +12,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -74,7 +77,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../../site_libs/bootstrap/bootstrap-172ba59bd5e0b52282274ba0c0cc16fc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
@@ -114,7 +117,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../jsAssets/introToActivation_simple.js"></script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -475,6 +478,7 @@ Dal punto di vista dell’implementazione, ha però senso considerarlo successiv
 Un’altra possibile formula per l’errore è quella dell’Errore Quadratico:<br>
 </p>
 <p><span class="math inline">\(\text{Errore} = (\text{Label\_DatiAddestramento} - \text{Label\_PredettoDalNeurone})^2\)</span></p>
+<p>Nota che questa seconda formula di errore è sempre positiva. Questo la rende non adatta ad essere utilizzata con il nostro neurone artificiale. Ci tornerà utile per far funzionare sistemi più complessi.</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip no-icon callout-titled">
@@ -702,8 +706,17 @@ Il codice verrà altrimenti cancellato.<br>
 </div>
 </div>
 </div>
-<p><a href="../../Lectures/6_IntroduzioneReti/lec6.html">Vai alla Prossima Lezione →</a></p>
-<p><a href="../../Lectures/0_Intro/lessonsIndex.html">⟵ Ritorna all’Elenco delle Lezioni</a></p>
+<div class="lesson-navigation">
+  <a class="nav-left" href="../../Lectures/4_FunzioniAttivazione/lec4.html">
+    ⟵ Torna alla Lezione Precedente
+  </a>
+  <a class="nav-center" href="../../Lectures/0_Intro/lessonsIndex.html">
+    Ritorna all'Elenco delle Lezioni
+  </a>
+  <a class="nav-right" href="../../Lectures/6_IntroduzioneReti/lec6.html">
+    Vai alla Prossima Lezione →
+  </a>
+</div>
 
 
 </section>

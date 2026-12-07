@@ -115,48 +115,53 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function getLineSegment(w1, w2, b) {
 
-        const min = -5;
-        const max = 5;
+        const minX = -6;
+        const maxX = 6;
+        const minY = -5;
+        const maxY = 5;
 
         const intersections = [];
 
         function addIntersection(x, y) {
 
             // Check that the intersection is inside the graph
-            if (x < min - 0.001 || x > max + 0.001 ||
-                y < min - 0.001 || y > max + 0.001) {
+            if (x < minX - 1e-9 || x > maxX + 1e-9 ||
+                y < minY - 1e-9 || y > maxY + 1e-9) {
                 return;
             }
 
             // Avoid duplicate intersections
             const exists = intersections.some(point =>
-                Math.abs(point[0] - x) < 0.001 &&
-                Math.abs(point[1] - y) < 0.001
+                Math.abs(point[0] - x) < 1e-9 &&
+                Math.abs(point[1] - y) < 1e-9
             );
 
             if (!exists) {
-                intersections.push([x, y]);
+                intersections.push([
+                    Math.max(minX, Math.min((maxX), x)),
+                    Math.max(minY, Math.min((maxY), y))
+                ]);
             }
         }
 
 
         // Vertical line: w1*x + b = 0
 
-        if (Math.abs(w2) < 0.001) {
+        if (Math.abs(w2) < 1e-9) {
 
-            if (Math.abs(w1) < 0.001) {
+            if (Math.abs(w1) < 1e-9) {
                 return null;
             }
 
             const x = -b / w1;
 
-            if (x < min || x > max) {
+            if (x < minX || x > maxX) {
                 return null;
             }
 
             return {
                 x: [x, x],
-                y: [min, max]
+                y: [minY, maxY]
             };
         }
 
@@ -164,26 +169,26 @@ document.addEventListener("DOMContentLoaded", function () {
         // Intersections with the left and right boundaries
 
         addIntersection(
-            min,
-            -(w1 * min + b) / w2
+            minX,
+            -(w1 * minX + b) / w2
         );
 
         addIntersection(
-            max,
-            -(w1 * max + b) / w2
+            maxX,
+            -(w1 * maxX + b) / w2
         );
 
 
         // Intersections with the bottom and top boundaries
 
         addIntersection(
-            -(w2 * min + b) / w1,
-            min
+            -(w2 * minY + b) / w1,
+            minY
         );
 
         addIntersection(
-            -(w2 * max + b) / w1,
-            max
+            -(w2 * maxY + b) / w1,
+            maxY
         );
 
 

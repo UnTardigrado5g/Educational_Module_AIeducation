@@ -337,8 +337,13 @@ Nelle prossime lezioni affronteremo più accuratamente i Problemi Linearmente Se
 questa criticità di cui abbiamo discusso. La riprenderemo in mano in un secondo momento, quando avremo gli strumenti
 per affrontarla.
 
-
-[Vai alla Prossima Lezione →](../2_Perceptron/lec2.qmd)
-
-[⟵ Ritorna all'Elenco delle Lezioni](../0_Intro/lessonsIndex.qmd)
-
+```{=html}
+<div class="lesson-navigation">
+  <a class="nav-center" href="../0_Intro/lessonsIndex.qmd">
+    Ritorna all'Elenco delle Lezioni
+  </a>
+  <a class="nav-right" href="../2_Perceptron/lec2.qmd">
+    Vai alla Prossima Lezione →
+  </a>
+</div>
+```
